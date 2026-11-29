@@ -4,8 +4,8 @@
   "description": "Portfolio of Daipayan Ghosal — Cybersecurity Analyst, IGA Architect & GenAI Builder",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0F0E",
-  "theme_color": "#0B0F0E",
+  "background_color": "#070D0A",
+  "theme_color": "#070D0A",
   "icons": [
     {
       "src": "favicon.svg",
