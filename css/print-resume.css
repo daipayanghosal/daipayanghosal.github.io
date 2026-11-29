@@ -79,7 +79,8 @@
   .cred-card,
   .contact-band,
   .vuln-visual-panel,
-  .kahon-wave-panel {
+  .kahon-wave-panel,
+  .lab-metrics-panel {
     background: transparent !important;
     box-shadow: none !important;
     border-color: #d1d5db !important;
