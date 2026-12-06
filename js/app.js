@@ -453,7 +453,7 @@
           if (copyLabel) {
             const original = copyLabel.dataset.original || copyLabel.textContent;
             copyLabel.dataset.original = original;
-            copyLabel.textContent = success ? 'Copied!' : email;
+            copyLabel.textContent = success ? 'Copied' : email;
             copyBtn.classList.add('copied');
             clearTimeout(copyBtn._copyTimer);
             copyBtn._copyTimer = setTimeout(() => {

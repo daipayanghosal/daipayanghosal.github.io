@@ -5,18 +5,17 @@
 
 @media print {
   .hud-nav,
-  .ambient-aura-layer,
   .side-navbar,
   .side-navbar-backdrop,
   .palette-overlay,
-  .hero-cover-wrap,
   .dossier-hero-actions,
+  .hero-links-bar,
+  .hero-risk-preview,
   .filter-pills,
   .project-actions-row,
   .dossier-contact-actions,
   .contact-external-links,
-  .skills-repos-strip,
-  .ledger-hint,
+  .repo-table-wrap,
   .copy-hint,
   footer {
     display: none !important;
@@ -25,7 +24,7 @@
   body,
   .dossier-root {
     background: #ffffff !important;
-    color: #111827 !important;
+    color: #171717 !important;
     padding: 0 !important;
     margin: 0 !important;
     font-size: 9.5pt !important;
@@ -37,99 +36,80 @@
     padding: 0 !important;
   }
 
-  .hero-profile-row {
-    margin-top: 0 !important;
-    padding: 0 !important;
-    margin-bottom: 10pt !important;
+  .hero-split-grid {
+    gap: 16pt !important;
   }
 
   .dossier-avatar-wrap {
-    width: 60pt !important;
-    height: 60pt !important;
-    background: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    border: 1pt solid #d1d5db !important;
+    width: 48pt !important;
+    height: 48pt !important;
+    border: 1pt solid #d4d4d8 !important;
   }
 
-  .dossier-avatar-img {
-    border: none !important;
-  }
-
-  .dossier-name {
-    font-size: 20pt !important;
-    color: #111827 !important;
-  }
-
-  .dossier-role-title {
-    background: none !important;
-    -webkit-background-clip: initial !important;
-    background-clip: initial !important;
-    color: #1f2937 !important;
-    -webkit-text-fill-color: #1f2937 !important;
+  .dossier-headline {
+    font-size: 18pt !important;
+    color: #171717 !important;
   }
 
   .project-bento-card,
+  .hero-telemetry-panel,
   .bento-stat-card,
-  .feature-bento-tile,
-  .ai-defense-card,
-  .skill-bento-card,
-  .timeline-card,
-  .research-card,
-  .cred-card,
+  .ai-defense-cell,
+  .capability-cell,
+  .timeline-row,
+  .research-row,
+  .cred-row,
   .contact-band,
   .vuln-visual-panel,
-  .kahon-wave-panel,
-  .lab-metrics-panel {
+  .project-stats-strip {
     background: transparent !important;
     box-shadow: none !important;
-    border-color: #d1d5db !important;
+    border-color: #d4d4d8 !important;
     page-break-inside: avoid;
   }
 
-  .project-desc,
   .dossier-hero-lead,
   .dossier-section-subtitle,
-  .tile-body p,
-  .ai-defense-card p,
-  .skill-bento-card p,
+  .project-desc,
+  .spec-desc,
+  .ai-defense-cell p,
+  .capability-cell p,
   .dossier-deliverables li,
   .bib-abstract,
   .cred-scope,
   .ledger-lbl,
-  .meta-chip {
-    color: #374151 !important;
-    background: transparent !important;
+  .exp-company-name {
+    color: #3f3f46 !important;
   }
 
   .project-title,
   .dossier-section-title,
   .ledger-val,
-  .tile-body h3,
-  .ai-card-head h3,
-  .skill-card-head h3,
+  .spec-meta h3,
+  .ai-cell-head h3,
+  .capability-cell h3,
   .dossier-role-name,
-  .exp-company-name,
   .bib-title,
   .cred-title,
   strong {
-    color: #111827 !important;
+    color: #171717 !important;
   }
 
+  .dossier-hero-section,
   .dossier-section {
     padding: 12pt 0 !important;
-    border-bottom: 1pt solid #e5e7eb !important;
+    border-bottom: 1pt solid #e4e4e7 !important;
   }
 
   .dossier-email-pill {
     border: none !important;
     padding: 0 !important;
-    color: #111827 !important;
+    color: #171717 !important;
     background: transparent !important;
   }
 
   a {
-    color: #111827 !important;
+    color: #171717 !important;
     text-decoration: underline !important;
   }
 }

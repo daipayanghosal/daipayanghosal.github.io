@@ -3,18 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://daipayanghosal.github.io/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://daipayanghosal.github.io/assets/profile.jpg</image:loc>
       <image:title>Daipayan Ghosal — Cybersecurity Analyst &amp; IGA Architect</image:title>
-      <image:caption>Daipayan Ghosal professional portrait</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://daipayanghosal.github.io/assets/cover.jpg</image:loc>
-      <image:title>Daipayan Ghosal Portfolio Landscape Cover</image:title>
-      <image:caption>Landscape mountain panorama cover</image:caption>
+      <image:caption>Daipayan Ghosal portrait</image:caption>
     </image:image>
   </url>
 </urlset>
