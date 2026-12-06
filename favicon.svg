@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#141415"/>
-  <path d="M32 13 L47 20 V33 C47 42 40.5 49.5 32 52.5 C23.5 49.5 17 42 17 33 V20 Z" fill="none" stroke="#10b981" stroke-width="2" stroke-linejoin="round"/>
-  <text x="32" y="37" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-weight="500" font-size="15" fill="#ededed" text-anchor="middle">DG</text>
+  <rect width="64" height="64" rx="8" fill="#0b0d14"/>
+  <path d="M32 13 L47 20 V33 C47 42 40.5 49.5 32 52.5 C23.5 49.5 17 42 17 33 V20 Z" fill="none" stroke="#00e5a3" stroke-width="2" stroke-linejoin="round"/>
+  <text x="32" y="37" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-weight="500" font-size="15" fill="#eef0f5" text-anchor="middle">DG</text>
 </svg>

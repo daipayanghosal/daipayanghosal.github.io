@@ -8,36 +8,49 @@
   .side-navbar,
   .side-navbar-backdrop,
   .palette-overlay,
+  .hero-art-layer,
+  .hero-art-scrim,
+  .hero-draft-grid,
+  .hero-reg-bar,
   .dossier-hero-actions,
   .hero-links-bar,
-  .hero-risk-preview,
+  .dock-risk-cell,
   .filter-pills,
   .project-actions-row,
   .dossier-contact-actions,
   .contact-external-links,
   .repo-table-wrap,
+  .section-jp-stamp,
+  .side-jp,
   .copy-hint,
   footer {
+    display: none !important;
+  }
+
+  .reticle-frame::before,
+  .reticle-frame::after {
     display: none !important;
   }
 
   body,
   .dossier-root {
     background: #ffffff !important;
-    color: #171717 !important;
+    color: #16181d !important;
     padding: 0 !important;
     margin: 0 !important;
     font-size: 9.5pt !important;
     line-height: 1.45 !important;
   }
 
-  .dossier-container {
+  .dossier-container,
+  .hero-stage-inner {
     max-width: 100% !important;
     padding: 0 !important;
   }
 
-  .hero-split-grid {
-    gap: 16pt !important;
+  .hero-upper-content {
+    max-width: 100% !important;
+    padding-bottom: 12pt !important;
   }
 
   .dossier-avatar-wrap {
@@ -48,12 +61,12 @@
 
   .dossier-headline {
     font-size: 18pt !important;
-    color: #171717 !important;
+    color: #16181d !important;
   }
 
+  .hero-telemetry-dock,
+  .dock-kpi-cell,
   .project-bento-card,
-  .hero-telemetry-panel,
-  .bento-stat-card,
   .ai-defense-cell,
   .capability-cell,
   .timeline-row,
@@ -66,6 +79,11 @@
     box-shadow: none !important;
     border-color: #d4d4d8 !important;
     page-break-inside: avoid;
+  }
+
+  .hero-telemetry-dock {
+    grid-template-columns: repeat(4, 1fr) !important;
+    border-bottom: 1pt solid #d4d4d8 !important;
   }
 
   .dossier-hero-lead,
@@ -92,7 +110,7 @@
   .bib-title,
   .cred-title,
   strong {
-    color: #171717 !important;
+    color: #16181d !important;
   }
 
   .dossier-hero-section,
@@ -104,12 +122,12 @@
   .dossier-email-pill {
     border: none !important;
     padding: 0 !important;
-    color: #171717 !important;
+    color: #16181d !important;
     background: transparent !important;
   }
 
   a {
-    color: #171717 !important;
+    color: #16181d !important;
     text-decoration: underline !important;
   }
 }

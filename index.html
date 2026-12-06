@@ -15,8 +15,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="assets/profile.jpg" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
 
   <!-- Geographic & Dublin Core -->
   <meta name="geo.region" content="IN-WB" />
@@ -71,7 +71,7 @@
           "@id": "https://daipayanghosal.github.io/#person"
         },
         "dateCreated": "2023-01-01T00:00:00+05:30",
-        "dateModified": "2026-12-07T01:15:00+05:30"
+        "dateModified": "2026-12-07T01:28:00+05:30"
       },
       {
         "@type": "Person",
@@ -260,10 +260,10 @@
     })();
   </script>
 
-  <!-- Technical Typography -->
+  <!-- Tactical Typography & CJK Japanese Registration Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css" />
@@ -356,17 +356,17 @@
       </div>
 
       <div>
-        <div class="side-nav-heading">Sections</div>
+        <div class="side-nav-heading">Directory // <span lang="ja">目次</span></div>
         <ul class="side-nav-list dossier-nav">
-          <li><a href="#dossier-hero" class="side-link active"><span class="side-num">00</span><span>Overview</span></a></li>
-          <li><a href="#dossier-projects" class="side-link"><span class="side-num">01</span><span>Selected work</span></a></li>
-          <li><a href="#dossier-iam" class="side-link"><span class="side-num">02</span><span>Identity governance</span></a></li>
-          <li><a href="#dossier-ai" class="side-link"><span class="side-num">03</span><span>AI security</span></a></li>
-          <li><a href="#dossier-skills" class="side-link"><span class="side-num">04</span><span>Technical toolkit</span></a></li>
-          <li><a href="#dossier-experience" class="side-link"><span class="side-num">05</span><span>Experience</span></a></li>
-          <li><a href="#dossier-research" class="side-link"><span class="side-num">06</span><span>Published research</span></a></li>
-          <li><a href="#dossier-credentials" class="side-link"><span class="side-num">07</span><span>Credentials</span></a></li>
-          <li><a href="#dossier-contact" class="side-link"><span class="side-num">08</span><span>Contact</span></a></li>
+          <li><a href="#dossier-hero" class="side-link active"><span class="side-num">00</span><span>Overview</span><span lang="ja" class="side-jp">概要</span></a></li>
+          <li><a href="#dossier-projects" class="side-link"><span class="side-num">01</span><span>Selected work</span><span lang="ja" class="side-jp">実装</span></a></li>
+          <li><a href="#dossier-iam" class="side-link"><span class="side-num">02</span><span>Identity governance</span><span lang="ja" class="side-jp">認証</span></a></li>
+          <li><a href="#dossier-ai" class="side-link"><span class="side-num">03</span><span>AI security</span><span lang="ja" class="side-jp">防衛</span></a></li>
+          <li><a href="#dossier-skills" class="side-link"><span class="side-num">04</span><span>Technical toolkit</span><span lang="ja" class="side-jp">技術</span></a></li>
+          <li><a href="#dossier-experience" class="side-link"><span class="side-num">05</span><span>Experience</span><span lang="ja" class="side-jp">経歴</span></a></li>
+          <li><a href="#dossier-research" class="side-link"><span class="side-num">06</span><span>Published research</span><span lang="ja" class="side-jp">論文</span></a></li>
+          <li><a href="#dossier-credentials" class="side-link"><span class="side-num">07</span><span>Credentials</span><span lang="ja" class="side-jp">資格</span></a></li>
+          <li><a href="#dossier-contact" class="side-link"><span class="side-num">08</span><span>Contact</span><span lang="ja" class="side-jp">通信</span></a></li>
         </ul>
       </div>
 
@@ -387,7 +387,7 @@
           <a href="https://github.com/daipayanghosal" target="_blank" rel="noopener">GitHub &#8599;</a>
         </div>
 
-        <div class="side-meta-loc">Kolkata, India · UTC+5:30</div>
+        <div class="side-meta-loc">22.57&#176;N 88.36&#176;E · Kolkata, IN</div>
       </div>
     </div>
   </aside>
@@ -398,118 +398,140 @@
        MAIN CONTENT
        ========================================================================== -->
   <div id="dossier-view" class="dossier-root">
-    <main class="dossier-container">
 
-      <!-- 00. HERO -->
-      <section id="dossier-hero" class="dossier-hero-section">
-        <div class="hero-split-grid">
-          <div class="hero-identity">
-            <div class="hero-person-row">
-              <div class="dossier-avatar-wrap">
-                <img
-                  src="assets/profile.jpg"
-                  alt="Portrait of Daipayan Ghosal"
-                  class="dossier-avatar-img"
-                  width="640"
-                  height="640"
-                  fetchpriority="high"
-                  decoding="async"
-                  onerror="this.src='https://avatars.githubusercontent.com/u/63237368?v=4'"
-                />
-              </div>
-              <div class="hero-person-meta">
-                <div class="hero-person-name">Daipayan Ghosal · Cybersecurity Analyst &amp; IGA Architect</div>
-                <div class="hero-availability">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span>Open for AI/Security/R&amp;D Roles · Kolkata, India</span>
-                </div>
-              </div>
+    <!-- 00. FULL-WIDTH ANIME CYBERPUNK HERO STAGE -->
+    <section id="dossier-hero" class="dossier-hero-section">
+      <div class="hero-draft-grid" aria-hidden="true"></div>
+
+      <div class="hero-art-layer" aria-hidden="true">
+        <img
+          src="assets/hero-cyber.webp"
+          alt="Cel-shaded midnight rooftop scene with an analyst beside a relay tower overlooking a misty futuristic city"
+          class="hero-art-img"
+          width="1376"
+          height="768"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="hero-art-scrim" aria-hidden="true"></div>
+
+      <div class="hero-stage-inner">
+        <div class="hero-upper-content">
+          <div class="hero-reg-bar">
+            <span class="hero-reg-code">SEC-09 // OP-DG</span>
+            <span>22.57&#176;N 88.36&#176;E</span>
+            <span lang="ja" class="hero-reg-jp">電脳防衛</span>
+          </div>
+
+          <div class="hero-person-row">
+            <div class="dossier-avatar-wrap">
+              <img
+                src="assets/profile.jpg"
+                alt="Portrait of Daipayan Ghosal"
+                class="dossier-avatar-img"
+                width="640"
+                height="640"
+                fetchpriority="high"
+                decoding="async"
+                onerror="this.src='https://avatars.githubusercontent.com/u/63237368?v=4'"
+              />
             </div>
-
-            <h1 class="dossier-headline">Enterprise identity governance &amp; adversarial AI defense</h1>
-
-            <p class="dossier-hero-lead">
-              Four years across Saviynt IGA, Okta lifecycle automation, and Checkmarx AppSec at Wipro. Building contextual risk scoring engines, LLM guardrails, and rapid web prototypes alongside four peer-reviewed papers.
-            </p>
-
-            <div class="dossier-hero-actions">
-              <a href="#dossier-projects" class="dossier-btn dossier-btn-primary">
-                <span>Explore builds</span>
-              </a>
-              <button onclick="window.print()" class="dossier-btn dossier-btn-outline">
-                <span>Download CV</span>
-              </button>
-            </div>
-
-            <div class="hero-links-bar">
-              <a href="https://github.com/daipayanghosal" target="_blank" rel="noopener" class="inline-link">GitHub &#8599;</a>
-              <a href="https://www.linkedin.com/in/daipayan-ghosal/" target="_blank" rel="noopener" class="inline-link">LinkedIn &#8599;</a>
-              <a href="https://scholar.google.com/citations?user=eT3-swYAAAAJ" target="_blank" rel="noopener" class="inline-link">Google Scholar &#8599;</a>
-              <a href="#dossier-contact" class="inline-link">daipayanghosal@outlook.com</a>
+            <div class="hero-person-meta">
+              <div class="hero-person-name">Daipayan Ghosal · Cybersecurity Analyst &amp; IGA Architect</div>
+              <div class="hero-availability">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Open for AI/Security/R&amp;D Roles · Kolkata, India</span>
+              </div>
             </div>
           </div>
 
-          <aside class="hero-telemetry-panel" aria-label="Career and risk scoring summary">
-            <div class="telemetry-panel-bar">
-              <span>Career &amp; verification summary</span>
-              <span class="telemetry-period-tag">2022–2026</span>
-            </div>
+          <h1 class="dossier-headline">Enterprise identity governance &amp; adversarial AI defense</h1>
 
-            <div class="hero-ledger">
-              <div class="bento-stat-card bento-stat-interactive" id="metric-experience-card" data-start="2022-06-01" title="Experience since June 2022">
-                <div class="ledger-val" id="metric-experience-val">4+ Yrs</div>
-                <div class="ledger-lbl">Enterprise IAM &amp; AppSec</div>
-                <div class="ledger-meta">Wipro · Jun 2022–Present</div>
-              </div>
+          <p class="dossier-hero-lead">
+            Four years across Saviynt IGA, Okta lifecycle automation, and Checkmarx AppSec at Wipro. Building contextual risk scoring engines, LLM guardrails, and rapid web prototypes alongside four peer-reviewed papers.
+          </p>
 
-              <div class="bento-stat-card">
-                <div class="ledger-val">4</div>
-                <div class="ledger-lbl">Peer-reviewed papers</div>
-                <div class="ledger-meta">Springer &amp; conferences</div>
-              </div>
+          <div class="dossier-hero-actions">
+            <a href="#dossier-projects" class="dossier-btn dossier-btn-primary">
+              <span>Explore builds</span>
+            </a>
+            <button onclick="window.print()" class="dossier-btn dossier-btn-outline">
+              <span>Download CV</span>
+            </button>
+          </div>
 
-              <div class="bento-stat-card">
-                <div class="ledger-val">L200</div>
-                <div class="ledger-lbl">Saviynt IGA Architect</div>
-                <div class="ledger-meta">Certified 2026</div>
-              </div>
-
-              <div class="bento-stat-card">
-                <div class="ledger-val">C|EH</div>
-                <div class="ledger-lbl">Certified Ethical Hacker</div>
-                <div class="ledger-meta">EC-Council v12 · 2023</div>
-              </div>
-            </div>
-
-            <div class="hero-risk-preview">
-              <div class="risk-preview-head">
-                <span>VulnInvestigator risk weighting</span>
-                <span class="risk-preview-metric">Kendall's &#964; = 0.57</span>
-              </div>
-              <div class="risk-stacked-bar" aria-label="Risk score factor weights: 35% CVSS, 30% CISA KEV, 20% Asset Criticality, 15% Network Exposure">
-                <div class="risk-seg-cvss" style="width: 35%;"></div>
-                <div class="risk-seg-kev" style="width: 30%;"></div>
-                <div class="risk-seg-asset" style="width: 20%;"></div>
-                <div class="risk-seg-exp" style="width: 15%;"></div>
-              </div>
-              <div class="risk-preview-legend">
-                <span>CVSS 35%</span>
-                <span>KEV 30%</span>
-                <span>Asset 20%</span>
-                <span>Exposure 15%</span>
-              </div>
-            </div>
-          </aside>
+          <div class="hero-links-bar">
+            <a href="https://github.com/daipayanghosal" target="_blank" rel="noopener" class="inline-link">GitHub &#8599;</a>
+            <a href="https://www.linkedin.com/in/daipayan-ghosal/" target="_blank" rel="noopener" class="inline-link">LinkedIn &#8599;</a>
+            <a href="https://scholar.google.com/citations?user=eT3-swYAAAAJ" target="_blank" rel="noopener" class="inline-link">Google Scholar &#8599;</a>
+            <a href="#dossier-contact" class="inline-link">daipayanghosal@outlook.com</a>
+          </div>
         </div>
-      </section>
+
+        <!-- Bottom Telemetry Dock -->
+        <aside class="hero-telemetry-dock reticle-frame" aria-label="Career and risk scoring telemetry">
+          <div class="dock-kpi-cell bento-stat-interactive" id="metric-experience-card" data-start="2022-06-01" title="Experience since June 2022">
+            <div class="ledger-val" id="metric-experience-val">4+ Yrs</div>
+            <div class="ledger-lbl">Enterprise IAM &amp; AppSec</div>
+            <div class="ledger-meta">Wipro · Jun 2022–Present</div>
+          </div>
+
+          <div class="dock-kpi-cell">
+            <div class="ledger-val">4</div>
+            <div class="ledger-lbl">Peer-reviewed papers</div>
+            <div class="ledger-meta">Springer &amp; conferences</div>
+          </div>
+
+          <div class="dock-kpi-cell">
+            <div class="ledger-val">L200</div>
+            <div class="ledger-lbl">Saviynt IGA Architect</div>
+            <div class="ledger-meta">Certified 2026</div>
+          </div>
+
+          <div class="dock-kpi-cell">
+            <div class="ledger-val">C|EH</div>
+            <div class="ledger-lbl">Certified Ethical Hacker</div>
+            <div class="ledger-meta">EC-Council v12 · 2023</div>
+          </div>
+
+          <div class="dock-risk-cell">
+            <div class="risk-preview-head">
+              <span>VulnInvestigator risk</span>
+              <span class="risk-preview-metric">Kendall's &#964; = 0.57</span>
+            </div>
+            <div class="risk-stacked-bar" aria-label="Risk score factor weights: 35% CVSS, 30% CISA KEV, 20% Asset Criticality, 15% Network Exposure">
+              <div class="risk-seg-cvss" style="width: 35%;"></div>
+              <div class="risk-seg-kev" style="width: 30%;"></div>
+              <div class="risk-seg-asset" style="width: 20%;"></div>
+              <div class="risk-seg-exp" style="width: 15%;"></div>
+            </div>
+            <div class="risk-preview-legend">
+              <span>CVSS 35%</span>
+              <span>KEV 30%</span>
+              <span>Asset 20%</span>
+              <span>Exposure 15%</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <main class="dossier-container">
 
       <!-- 01. SELECTED WORK -->
       <section id="dossier-projects" class="dossier-section">
         <div class="section-header-row">
-          <div>
-            <div class="section-kicker">01 / Selected work</div>
-            <h2 class="dossier-section-title">Shipped systems &amp; prototypes</h2>
-            <p class="dossier-section-subtitle">Contextual vulnerability scoring, adversarial LLM guardrails, hyperlocal climate tooling, and web utilities.</p>
+          <div class="section-head-lockup">
+            <span class="section-big-num" aria-hidden="true">01</span>
+            <div>
+              <div class="section-kicker-line">
+                <span class="section-kicker">Selected work</span>
+                <span lang="ja" class="section-jp-stamp">実装記録</span>
+              </div>
+              <h2 class="dossier-section-title">Shipped systems &amp; prototypes</h2>
+              <p class="dossier-section-subtitle">Contextual vulnerability scoring, adversarial LLM guardrails, hyperlocal climate tooling, and web utilities.</p>
+            </div>
           </div>
 
           <div class="filter-pills" role="group" aria-label="Filter builds">
@@ -562,7 +584,7 @@
               </div>
             </div>
 
-            <div class="vuln-visual-panel">
+            <div class="vuln-visual-panel reticle-frame">
               <div class="visual-panel-header">
                 <span>Risk weighting model</span>
                 <span class="visual-panel-metric">Kendall's &#964; = 0.57 · nDCG@10 = 0.58</span>
@@ -571,11 +593,11 @@
               <div class="weight-bars-group">
                 <div class="weight-bar-item">
                   <div class="weight-bar-label"><span>CVSS severity base</span><span>35%</span></div>
-                  <div class="weight-bar-track"><div class="weight-bar-fill" style="width: 35%;"></div></div>
+                  <div class="weight-bar-track"><div class="weight-bar-fill is-accent" style="width: 35%;"></div></div>
                 </div>
                 <div class="weight-bar-item">
                   <div class="weight-bar-label"><span>CISA KEV weaponization</span><span>30%</span></div>
-                  <div class="weight-bar-track"><div class="weight-bar-fill is-accent" style="width: 30%;"></div></div>
+                  <div class="weight-bar-track"><div class="weight-bar-fill is-hazard" style="width: 30%;"></div></div>
                 </div>
                 <div class="weight-bar-item">
                   <div class="weight-bar-label"><span>Asset criticality</span><span>20%</span></div>
@@ -783,10 +805,16 @@
       <!-- 02. IDENTITY & ACCESS GOVERNANCE -->
       <section id="dossier-iam" class="dossier-section">
         <div class="section-header-row">
-          <div>
-            <div class="section-kicker">02 / Enterprise architecture</div>
-            <h2 class="dossier-section-title">Identity &amp; access governance</h2>
-            <p class="dossier-section-subtitle">End-to-end IGA workflows, automated JML lifecycles, and ITGC-aligned least privilege.</p>
+          <div class="section-head-lockup">
+            <span class="section-big-num" aria-hidden="true">02</span>
+            <div>
+              <div class="section-kicker-line">
+                <span class="section-kicker">Enterprise architecture</span>
+                <span lang="ja" class="section-jp-stamp">認証基盤</span>
+              </div>
+              <h2 class="dossier-section-title">Identity &amp; access governance</h2>
+              <p class="dossier-section-subtitle">End-to-end IGA workflows, automated JML lifecycles, and ITGC-aligned least privilege.</p>
+            </div>
           </div>
         </div>
 
@@ -840,10 +868,16 @@
       <!-- 03. AI SECURITY & LLM DEFENSE -->
       <section id="dossier-ai" class="dossier-section">
         <div class="section-header-row">
-          <div>
-            <div class="section-kicker">03 / Applied threat research</div>
-            <h2 class="dossier-section-title">AI security &amp; LLM defense</h2>
-            <p class="dossier-section-subtitle">Evaluating prompt boundaries, agentic tool controls, and inference data protection.</p>
+          <div class="section-head-lockup">
+            <span class="section-big-num" aria-hidden="true">03</span>
+            <div>
+              <div class="section-kicker-line">
+                <span class="section-kicker">Applied threat research</span>
+                <span lang="ja" class="section-jp-stamp">防御機構</span>
+              </div>
+              <h2 class="dossier-section-title">AI security &amp; LLM defense</h2>
+              <p class="dossier-section-subtitle">Evaluating prompt boundaries, agentic tool controls, and inference data protection.</p>
+            </div>
           </div>
           <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener" class="inline-link">
             <span>OWASP LLM Top 10 &#8599;</span>
@@ -901,10 +935,16 @@
       <!-- 04. CORE TOOLKIT & APPLIED REPOS -->
       <section id="dossier-skills" class="dossier-section">
         <div class="section-header-row">
-          <div>
-            <div class="section-kicker">04 / Core toolkit</div>
-            <h2 class="dossier-section-title">Skills &amp; technical stack</h2>
-            <p class="dossier-section-subtitle">Enterprise security domains alongside rapid functional prototyping toolchains from GitHub builds.</p>
+          <div class="section-head-lockup">
+            <span class="section-big-num" aria-hidden="true">04</span>
+            <div>
+              <div class="section-kicker-line">
+                <span class="section-kicker">Core toolkit</span>
+                <span lang="ja" class="section-jp-stamp">技術一覧</span>
+              </div>
+              <h2 class="dossier-section-title">Skills &amp; technical stack</h2>
+              <p class="dossier-section-subtitle">Enterprise security domains alongside rapid functional prototyping toolchains from GitHub builds.</p>
+            </div>
           </div>
         </div>
 
@@ -978,10 +1018,16 @@
       <!-- 05. CAREER JOURNEY / EXPERIENCE -->
       <section id="dossier-experience" class="dossier-section">
         <div class="section-header-row">
-          <div>
-            <div class="section-kicker">05 / Career journey</div>
-            <h2 class="dossier-section-title">Professional experience</h2>
-            <p class="dossier-section-subtitle">Chronological experience across enterprise IAM, application security, and applied research.</p>
+          <div class="section-head-lockup">
+            <span class="section-big-num" aria-hidden="true">05</span>
+            <div>
+              <div class="section-kicker-line">
+                <span class="section-kicker">Career journey</span>
+                <span lang="ja" class="section-jp-stamp">職務経歴</span>
+              </div>
+              <h2 class="dossier-section-title">Professional experience</h2>
+              <p class="dossier-section-subtitle">Chronological experience across enterprise IAM, application security, and applied research.</p>
+            </div>
           </div>
         </div>
 
@@ -1041,10 +1087,16 @@
       <!-- 06. PUBLISHED RESEARCH -->
       <section id="dossier-research" class="dossier-section">
         <div class="section-header-row">
-          <div>
-            <div class="section-kicker">06 / Peer-reviewed publications</div>
-            <h2 class="dossier-section-title">Published research</h2>
-            <p class="dossier-section-subtitle">Springer Nature journals and international conference proceedings in computational intelligence.</p>
+          <div class="section-head-lockup">
+            <span class="section-big-num" aria-hidden="true">06</span>
+            <div>
+              <div class="section-kicker-line">
+                <span class="section-kicker">Peer-reviewed publications</span>
+                <span lang="ja" class="section-jp-stamp">研究論文</span>
+              </div>
+              <h2 class="dossier-section-title">Published research</h2>
+              <p class="dossier-section-subtitle">Springer Nature journals and international conference proceedings in computational intelligence.</p>
+            </div>
           </div>
           <a href="https://scholar.google.com/citations?user=eT3-swYAAAAJ" target="_blank" rel="noopener" class="inline-link">
             <span>Google Scholar &#8599;</span>
@@ -1097,10 +1149,16 @@
       <!-- 07. CREDENTIALS & EDUCATION -->
       <section id="dossier-credentials" class="dossier-section">
         <div class="section-header-row">
-          <div>
-            <div class="section-kicker">07 / Verified credentials</div>
-            <h2 class="dossier-section-title">Certifications &amp; education</h2>
-            <p class="dossier-section-subtitle">Industry security certifications and undergraduate computer applications degree.</p>
+          <div class="section-head-lockup">
+            <span class="section-big-num" aria-hidden="true">07</span>
+            <div>
+              <div class="section-kicker-line">
+                <span class="section-kicker">Verified credentials</span>
+                <span lang="ja" class="section-jp-stamp">認定資格</span>
+              </div>
+              <h2 class="dossier-section-title">Certifications &amp; education</h2>
+              <p class="dossier-section-subtitle">Industry security certifications and undergraduate computer applications degree.</p>
+            </div>
           </div>
         </div>
 
@@ -1145,9 +1203,12 @@
 
       <!-- 08. CONTACT BAND & FOOTER -->
       <section id="dossier-contact" class="dossier-section dossier-section-last">
-        <div class="contact-band">
+        <div class="contact-band reticle-frame">
           <div>
-            <div class="section-kicker">08 / Contact</div>
+            <div class="section-kicker-line">
+              <span class="section-kicker">08 / Contact</span>
+              <span lang="ja" class="section-jp-stamp">通信接続</span>
+            </div>
             <h2 class="dossier-section-title">Connect with Daipayan</h2>
             <p class="dossier-section-subtitle">
               Open for AI, Security &amp; R&amp;D roles — available for enterprise IAM/AppSec engineering, LLM security, and applied research collaborations.
@@ -1199,7 +1260,7 @@
        COMMAND PALETTE (⌘K)
        ========================================================================== -->
   <div id="palette-overlay" class="palette-overlay" role="dialog" aria-modal="true" aria-label="Command index">
-    <div class="palette-card">
+    <div class="palette-card reticle-frame">
       <div class="palette-input-wrap">
         <span class="palette-icon" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
