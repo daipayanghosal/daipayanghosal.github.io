@@ -4,6 +4,7 @@
    ========================================================================== */
 
 @media print {
+  .ambient-refraction-field,
   .hud-nav,
   .side-navbar,
   .side-navbar-backdrop,
