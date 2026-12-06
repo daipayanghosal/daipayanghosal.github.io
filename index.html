@@ -15,8 +15,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="assets/profile.jpg" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f5eb" media="(prefers-color-scheme: light)" />
 
   <!-- Geographic & Dublin Core -->
   <meta name="geo.region" content="IN-WB" />
@@ -71,7 +71,7 @@
           "@id": "https://daipayanghosal.github.io/#person"
         },
         "dateCreated": "2023-01-01T00:00:00+05:30",
-        "dateModified": "2026-12-07T01:28:00+05:30"
+        "dateModified": "2026-12-07T01:40:00+05:30"
       },
       {
         "@type": "Person",
@@ -260,10 +260,10 @@
     })();
   </script>
 
-  <!-- Tactical Typography & CJK Japanese Registration Script -->
+  <!-- Offbeat Typography: Syne + Bricolage Grotesque + Azeret Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Bricolage+Grotesk:wght@400;500;600&family=Syne:wght@500;600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css" />
@@ -356,17 +356,17 @@
       </div>
 
       <div>
-        <div class="side-nav-heading">Directory // <span lang="ja">目次</span></div>
+        <div class="side-nav-heading">Sections // Index</div>
         <ul class="side-nav-list dossier-nav">
-          <li><a href="#dossier-hero" class="side-link active"><span class="side-num">00</span><span>Overview</span><span lang="ja" class="side-jp">概要</span></a></li>
-          <li><a href="#dossier-projects" class="side-link"><span class="side-num">01</span><span>Selected work</span><span lang="ja" class="side-jp">実装</span></a></li>
-          <li><a href="#dossier-iam" class="side-link"><span class="side-num">02</span><span>Identity governance</span><span lang="ja" class="side-jp">認証</span></a></li>
-          <li><a href="#dossier-ai" class="side-link"><span class="side-num">03</span><span>AI security</span><span lang="ja" class="side-jp">防衛</span></a></li>
-          <li><a href="#dossier-skills" class="side-link"><span class="side-num">04</span><span>Technical toolkit</span><span lang="ja" class="side-jp">技術</span></a></li>
-          <li><a href="#dossier-experience" class="side-link"><span class="side-num">05</span><span>Experience</span><span lang="ja" class="side-jp">経歴</span></a></li>
-          <li><a href="#dossier-research" class="side-link"><span class="side-num">06</span><span>Published research</span><span lang="ja" class="side-jp">論文</span></a></li>
-          <li><a href="#dossier-credentials" class="side-link"><span class="side-num">07</span><span>Credentials</span><span lang="ja" class="side-jp">資格</span></a></li>
-          <li><a href="#dossier-contact" class="side-link"><span class="side-num">08</span><span>Contact</span><span lang="ja" class="side-jp">通信</span></a></li>
+          <li><a href="#dossier-hero" class="side-link active"><span class="side-num">00</span><span>Overview</span></a></li>
+          <li><a href="#dossier-projects" class="side-link"><span class="side-num">01</span><span>Selected work</span></a></li>
+          <li><a href="#dossier-iam" class="side-link"><span class="side-num">02</span><span>Identity governance</span></a></li>
+          <li><a href="#dossier-ai" class="side-link"><span class="side-num">03</span><span>AI security</span></a></li>
+          <li><a href="#dossier-skills" class="side-link"><span class="side-num">04</span><span>Technical toolkit</span></a></li>
+          <li><a href="#dossier-experience" class="side-link"><span class="side-num">05</span><span>Experience</span></a></li>
+          <li><a href="#dossier-research" class="side-link"><span class="side-num">06</span><span>Published research</span></a></li>
+          <li><a href="#dossier-credentials" class="side-link"><span class="side-num">07</span><span>Credentials</span></a></li>
+          <li><a href="#dossier-contact" class="side-link"><span class="side-num">08</span><span>Contact</span></a></li>
         </ul>
       </div>
 
@@ -399,18 +399,26 @@
        ========================================================================== -->
   <div id="dossier-view" class="dossier-root">
 
-    <!-- 00. FULL-WIDTH ANIME CYBERPUNK HERO STAGE -->
+    <!-- 00. DUAL-WALLPAPER HERO STAGE -->
     <section id="dossier-hero" class="dossier-hero-section">
       <div class="hero-draft-grid" aria-hidden="true"></div>
 
       <div class="hero-art-layer" aria-hidden="true">
         <img
           src="assets/hero-cyber.webp"
-          alt="Cel-shaded midnight rooftop scene with an analyst beside a relay tower overlooking a misty futuristic city"
-          class="hero-art-img"
+          alt="Rain-slick neon city anime rooftop skyline with an analyst standing beside a relay tower at night"
+          class="hero-art-img hero-art-dark"
           width="1376"
           height="768"
           fetchpriority="high"
+          decoding="async"
+        />
+        <img
+          src="assets/hero-sunny.webp"
+          alt="Sunlit coastal city rooftop meadow overlook with solar-cyber relay dish under towering summer cumulus clouds"
+          class="hero-art-img hero-art-light"
+          width="1376"
+          height="768"
           decoding="async"
         />
       </div>
@@ -421,7 +429,7 @@
           <div class="hero-reg-bar">
             <span class="hero-reg-code">SEC-09 // OP-DG</span>
             <span>22.57&#176;N 88.36&#176;E</span>
-            <span lang="ja" class="hero-reg-jp">電脳防衛</span>
+            <span>CYBER DEFENSE</span>
           </div>
 
           <div class="hero-person-row">
@@ -527,7 +535,7 @@
             <div>
               <div class="section-kicker-line">
                 <span class="section-kicker">Selected work</span>
-                <span lang="ja" class="section-jp-stamp">実装記録</span>
+                <span class="section-tag-code">LAB-01</span>
               </div>
               <h2 class="dossier-section-title">Shipped systems &amp; prototypes</h2>
               <p class="dossier-section-subtitle">Contextual vulnerability scoring, adversarial LLM guardrails, hyperlocal climate tooling, and web utilities.</p>
@@ -601,7 +609,7 @@
                 </div>
                 <div class="weight-bar-item">
                   <div class="weight-bar-label"><span>Asset criticality</span><span>20%</span></div>
-                  <div class="weight-bar-track"><div class="weight-bar-fill" style="width: 20%;"></div></div>
+                  <div class="weight-bar-track"><div class="weight-bar-fill is-warm" style="width: 20%;"></div></div>
                 </div>
                 <div class="weight-bar-item">
                   <div class="weight-bar-label"><span>Network exposure</span><span>15%</span></div>
@@ -810,7 +818,7 @@
             <div>
               <div class="section-kicker-line">
                 <span class="section-kicker">Enterprise architecture</span>
-                <span lang="ja" class="section-jp-stamp">認証基盤</span>
+                <span class="section-tag-code">IGA-02</span>
               </div>
               <h2 class="dossier-section-title">Identity &amp; access governance</h2>
               <p class="dossier-section-subtitle">End-to-end IGA workflows, automated JML lifecycles, and ITGC-aligned least privilege.</p>
@@ -873,7 +881,7 @@
             <div>
               <div class="section-kicker-line">
                 <span class="section-kicker">Applied threat research</span>
-                <span lang="ja" class="section-jp-stamp">防御機構</span>
+                <span class="section-tag-code">LLM-03</span>
               </div>
               <h2 class="dossier-section-title">AI security &amp; LLM defense</h2>
               <p class="dossier-section-subtitle">Evaluating prompt boundaries, agentic tool controls, and inference data protection.</p>
@@ -940,7 +948,7 @@
             <div>
               <div class="section-kicker-line">
                 <span class="section-kicker">Core toolkit</span>
-                <span lang="ja" class="section-jp-stamp">技術一覧</span>
+                <span class="section-tag-code">SYS-04</span>
               </div>
               <h2 class="dossier-section-title">Skills &amp; technical stack</h2>
               <p class="dossier-section-subtitle">Enterprise security domains alongside rapid functional prototyping toolchains from GitHub builds.</p>
@@ -1023,7 +1031,7 @@
             <div>
               <div class="section-kicker-line">
                 <span class="section-kicker">Career journey</span>
-                <span lang="ja" class="section-jp-stamp">職務経歴</span>
+                <span class="section-tag-code">EXP-05</span>
               </div>
               <h2 class="dossier-section-title">Professional experience</h2>
               <p class="dossier-section-subtitle">Chronological experience across enterprise IAM, application security, and applied research.</p>
@@ -1092,7 +1100,7 @@
             <div>
               <div class="section-kicker-line">
                 <span class="section-kicker">Peer-reviewed publications</span>
-                <span lang="ja" class="section-jp-stamp">研究論文</span>
+                <span class="section-tag-code">PUB-06</span>
               </div>
               <h2 class="dossier-section-title">Published research</h2>
               <p class="dossier-section-subtitle">Springer Nature journals and international conference proceedings in computational intelligence.</p>
@@ -1154,7 +1162,7 @@
             <div>
               <div class="section-kicker-line">
                 <span class="section-kicker">Verified credentials</span>
-                <span lang="ja" class="section-jp-stamp">認定資格</span>
+                <span class="section-tag-code">CRD-07</span>
               </div>
               <h2 class="dossier-section-title">Certifications &amp; education</h2>
               <p class="dossier-section-subtitle">Industry security certifications and undergraduate computer applications degree.</p>
@@ -1207,7 +1215,7 @@
           <div>
             <div class="section-kicker-line">
               <span class="section-kicker">08 / Contact</span>
-              <span lang="ja" class="section-jp-stamp">通信接続</span>
+              <span class="section-tag-code">LINK-08</span>
             </div>
             <h2 class="dossier-section-title">Connect with Daipayan</h2>
             <p class="dossier-section-subtitle">

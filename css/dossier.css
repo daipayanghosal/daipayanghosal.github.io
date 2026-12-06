@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DAIPAYAN GHOSAL — TACTICAL CYBERPUNK DOSSIER LAYOUT
-   4px grid, L-bracket corner reticles, dual-theme hero art integration
+   DAIPAYAN GHOSAL — PORTFOLIO LAYOUT & DUAL-WALLPAPER THEME
+   4px grid, L-bracket corner reticles, neon city dark / Miyazaki sunny light
    ========================================================================== */
 
 .dossier-root {
@@ -21,7 +21,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--status-live);
   display: inline-block;
   flex-shrink: 0;
 }
@@ -128,7 +128,7 @@
 }
 
 /* ==========================================================================
-   00. HERO STAGE (FULL-WIDTH SCENE + SECTION 9 TELEMETRY DOCK)
+   00. HERO STAGE (NEON CITY NIGHT / SUNNY MIYAZAKI SOLARPUNK DAY)
    ========================================================================== */
 
 .dossier-hero-section {
@@ -139,7 +139,6 @@
   background: var(--bg-canvas);
 }
 
-/* Subtle architectural coordinate baseline inside hero */
 .hero-draft-grid {
   position: absolute;
   inset: 0;
@@ -147,59 +146,71 @@
     linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
   background-size: 64px 64px;
-  opacity: 0.35;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 90%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 90%);
+  opacity: 0.28;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 88%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 88%);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Full-bleed hero illustration stage anchored right */
+/* Full-bleed dual hero artwork stage */
 .hero-art-layer {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(100%, 1440px);
-  margin: 0 auto;
   left: 0;
+  width: min(100%, 1520px);
+  margin: 0 auto;
   pointer-events: none;
   z-index: 1;
 }
 
 .hero-art-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right 22%;
+  object-position: right 28%;
   display: block;
-  opacity: 0.94;
   mask-image:
-    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 26%, rgba(0, 0, 0, 0.96) 56%, rgba(0, 0, 0, 0.92) 92%, transparent 100%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 1) 58%, transparent 100%);
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 28%, rgba(0, 0, 0, 0.98) 54%, rgba(0, 0, 0, 0.92) 94%, transparent 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 1) 60%, transparent 100%);
   -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 26%, rgba(0, 0, 0, 0.96) 56%, rgba(0, 0, 0, 0.92) 92%, transparent 100%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 1) 58%, transparent 100%);
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 28%, rgba(0, 0, 0, 0.98) 54%, rgba(0, 0, 0, 0.92) 94%, transparent 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 1) 60%, transparent 100%);
   mask-composite: intersect;
   -webkit-mask-composite: source-in;
+  transition: opacity 200ms var(--ease-out);
 }
 
-/* Light mode: architectural manga ink treatment on warm vellum paper */
-html[data-theme="light"] .hero-art-img {
-  filter: grayscale(100%) invert(0.90) contrast(1.22);
-  mix-blend-mode: multiply;
-  opacity: 0.48;
+.hero-art-dark {
+  opacity: 0.96;
 }
 
-/* Edge scrim ensuring calm left reading field across viewports */
+.hero-art-light {
+  opacity: 0;
+}
+
+html[data-theme="light"] .hero-art-dark {
+  opacity: 0;
+}
+
+html[data-theme="light"] .hero-art-light {
+  opacity: 0.96;
+  object-position: right 22%;
+}
+
+/* Smooth directional scrim so left typography reads with >= 10:1 contrast */
 .hero-art-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
     var(--bg-canvas) 0%,
-    rgba(11, 13, 20, 0.78) 38%,
-    rgba(11, 13, 20, 0.16) 66%,
+    rgba(7, 12, 22, 0.86) 36%,
+    rgba(7, 12, 22, 0.16) 62%,
     transparent 100%
   );
   pointer-events: none;
@@ -210,8 +221,8 @@ html[data-theme="light"] .hero-art-scrim {
   background: linear-gradient(
     90deg,
     var(--bg-canvas) 0%,
-    rgba(244, 241, 234, 0.85) 38%,
-    rgba(244, 241, 234, 0.18) 66%,
+    rgba(247, 245, 235, 0.90) 36%,
+    rgba(247, 245, 235, 0.24) 60%,
     transparent 100%
   );
 }
@@ -229,14 +240,14 @@ html[data-theme="light"] .hero-art-scrim {
   padding-bottom: 48px;
 }
 
-/* Tactical Operator Registry Bar */
+/* Telemetry Coordinates Stamp */
 .hero-reg-bar {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
   margin-bottom: 20px;
   padding: 4px 10px;
@@ -248,11 +259,6 @@ html[data-theme="light"] .hero-art-scrim {
 .hero-reg-code {
   color: var(--accent-ink);
   font-weight: 500;
-}
-
-.hero-reg-jp {
-  color: var(--text-secondary);
-  font-size: 11px;
 }
 
 .hero-person-row {
@@ -289,7 +295,7 @@ html[data-theme="light"] .hero-art-scrim {
 .hero-person-name {
   font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -304,10 +310,10 @@ html[data-theme="light"] .hero-art-scrim {
 
 .dossier-headline {
   font-family: var(--font-display);
-  font-size: clamp(36px, 4.5vw, 56px);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: clamp(32px, 4.1vw, 50px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
   margin-bottom: 20px;
 }
@@ -337,7 +343,7 @@ html[data-theme="light"] .hero-art-scrim {
   border-top: 1px solid var(--border-hairline);
 }
 
-/* Rising Bottom Telemetry Dock (unobstructed artwork above) */
+/* Bottom Telemetry Dock */
 .hero-telemetry-dock {
   background: var(--border-hairline);
   border: 1px solid var(--border-medium);
@@ -368,9 +374,9 @@ html[data-theme="light"] .hero-art-scrim {
 
 .ledger-val {
   font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
@@ -409,7 +415,7 @@ html[data-theme="light"] .hero-art-scrim {
 
 .risk-preview-metric {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--accent-ink);
 }
 
@@ -426,11 +432,11 @@ html[data-theme="light"] .hero-art-scrim {
 }
 
 .risk-seg-kev {
-  background: var(--vermilion);
+  background: var(--hazard);
 }
 
 .risk-seg-asset {
-  background: var(--text-secondary);
+  background: var(--warm-signal);
 }
 
 .risk-seg-exp {
@@ -480,8 +486,8 @@ html[data-theme="light"] .hero-art-scrim {
 
 .section-big-num {
   font-family: var(--font-display);
-  font-size: 40px;
-  font-weight: 400;
+  font-size: 38px;
+  font-weight: 500;
   line-height: 0.92;
   letter-spacing: -0.04em;
   color: var(--text-muted);
@@ -504,9 +510,9 @@ html[data-theme="light"] .hero-art-scrim {
   color: var(--accent-ink);
 }
 
-.section-jp-stamp {
+.section-tag-code {
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 500;
   color: var(--text-muted);
   padding: 1px 6px;
   border: 1px solid var(--border-hairline);
@@ -516,8 +522,8 @@ html[data-theme="light"] .hero-art-scrim {
 
 .dossier-section-title {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 32px);
-  font-weight: 500;
+  font-size: clamp(24px, 2.8vw, 30px);
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--text-primary);
@@ -644,7 +650,7 @@ html[data-theme="light"] .hero-art-scrim {
 .project-title {
   font-family: var(--font-display);
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 8px;
 }
@@ -668,7 +674,7 @@ html[data-theme="light"] .hero-art-scrim {
   background: var(--bg-canvas);
   border: 1px solid var(--border-hairline);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-secondary);
 }
 
@@ -701,7 +707,7 @@ html[data-theme="light"] .hero-art-scrim {
 
 .visual-panel-metric {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--accent-ink);
 }
 
@@ -747,7 +753,11 @@ html[data-theme="light"] .hero-art-scrim {
 }
 
 .weight-bar-fill.is-hazard {
-  background: var(--vermilion);
+  background: var(--hazard);
+}
+
+.weight-bar-fill.is-warm {
+  background: var(--warm-signal);
 }
 
 /* Clean Tabular Mini Metrics (LLM Threat Lab & Kahon) */
@@ -826,14 +836,14 @@ html[data-theme="light"] .hero-art-scrim {
 .spec-meta h3 {
   font-family: var(--font-display);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .spec-tools {
   padding-left: 34px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
@@ -880,7 +890,7 @@ html[data-theme="light"] .hero-art-scrim {
 .ai-cell-head h3 {
   font-family: var(--font-display);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -917,7 +927,7 @@ html[data-theme="light"] .hero-art-scrim {
 .capability-cell h3 {
   font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -947,13 +957,13 @@ html[data-theme="light"] .hero-art-scrim {
 .repo-table-title {
   font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .repo-table-note {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
@@ -978,19 +988,19 @@ html[data-theme="light"] .hero-art-scrim {
 .repo-stack-name {
   font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .repo-stack-scope {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
 .repo-stack-tools {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-secondary);
 }
 
@@ -1022,7 +1032,7 @@ html[data-theme="light"] .hero-art-scrim {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-primary);
 }
 
@@ -1034,7 +1044,7 @@ html[data-theme="light"] .hero-art-scrim {
 .dossier-role-name {
   font-family: var(--font-display);
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 16px;
 }
@@ -1102,7 +1112,7 @@ html[data-theme="light"] .hero-art-scrim {
 
 .bib-year {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
   padding-top: 2px;
 }
@@ -1115,14 +1125,14 @@ html[data-theme="light"] .hero-art-scrim {
 
 .bib-venue {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--accent-ink);
 }
 
 .bib-title {
   font-family: var(--font-display);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--text-primary);
 }
@@ -1136,7 +1146,7 @@ html[data-theme="light"] .hero-art-scrim {
 
 .dossier-link-doi {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-secondary);
   white-space: nowrap;
   padding: 4px 10px;
@@ -1180,7 +1190,7 @@ html[data-theme="light"] .hero-art-scrim {
 .cred-title {
   font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -1192,7 +1202,7 @@ html[data-theme="light"] .hero-art-scrim {
 .cred-meta-right {
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
@@ -1228,7 +1238,7 @@ html[data-theme="light"] .hero-art-scrim {
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
 }
@@ -1249,7 +1259,7 @@ html[data-theme="light"] .hero-art-scrim {
 }
 
 .copy-hint {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--accent-ink);
   padding-left: 10px;
   border-left: 1px solid var(--border-hairline);
@@ -1294,8 +1304,12 @@ html[data-theme="light"] .hero-art-scrim {
    ========================================================================== */
 
 @media (max-width: 960px) {
-  .hero-art-layer {
-    opacity: 0.55;
+  .hero-art-dark {
+    opacity: 0.58;
+  }
+
+  html[data-theme="light"] .hero-art-light {
+    opacity: 0.62;
   }
 
   .hero-telemetry-dock {
@@ -1363,7 +1377,6 @@ html[data-theme="light"] .hero-art-scrim {
   .hero-art-layer {
     height: 300px;
     bottom: auto;
-    opacity: 0.72;
   }
 
   .hero-art-img {
@@ -1373,11 +1386,11 @@ html[data-theme="light"] .hero-art-scrim {
   }
 
   .hero-art-scrim {
-    background: linear-gradient(to bottom, rgba(11, 13, 20, 0.35) 0%, var(--bg-canvas) 82%);
+    background: linear-gradient(to bottom, rgba(7, 12, 22, 0.42) 0%, var(--bg-canvas) 84%);
   }
 
   html[data-theme="light"] .hero-art-scrim {
-    background: linear-gradient(to bottom, rgba(244, 241, 234, 0.35) 0%, var(--bg-canvas) 82%);
+    background: linear-gradient(to bottom, rgba(247, 245, 235, 0.40) 0%, var(--bg-canvas) 84%);
   }
 
   .hero-upper-content {
@@ -1397,7 +1410,7 @@ html[data-theme="light"] .hero-art-scrim {
   }
 
   .section-big-num {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .project-bento-card,
@@ -1475,7 +1488,7 @@ html[data-theme="light"] .hero-art-scrim {
   .dossier-email-pill {
     width: 100%;
     justify-content: space-between;
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .email-address {

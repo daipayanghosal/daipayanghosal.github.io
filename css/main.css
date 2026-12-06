@@ -1,39 +1,41 @@
 /* ==========================================================================
-   DAIPAYAN GHOSAL — TACTICAL OTAKU-CYBERPUNK DESIGN SYSTEM
-   Night Ink terminal (dark) / Drafting Ivory paper (light)
+   DAIPAYAN GHOSAL — DESIGN SYSTEM & DUAL WALLPAPER THEMING
+   Dark: Neon City Rain (#070c16 / #00e5ff / #ff4757)
+   Light: Sunny Miyazaki Solarpunk (#f7f5eb / #0369a1 / #c2410c)
    ========================================================================== */
 
 :root {
-  --bg-sidebar: #07080d;
-  --bg-canvas: #0b0d14;
-  --bg-surface: #11141c;
-  --bg-elevated: #171c28;
-  --bg-hover: rgba(238, 240, 245, 0.045);
+  --bg-sidebar: #04070e;
+  --bg-canvas: #070c16;
+  --bg-surface: #0e1525;
+  --bg-elevated: #152038;
+  --bg-hover: rgba(238, 244, 255, 0.05);
 
-  --border-hairline: rgba(238, 240, 245, 0.09);
-  --border-medium: rgba(238, 240, 245, 0.20);
+  --border-hairline: rgba(226, 238, 255, 0.10);
+  --border-medium: rgba(0, 229, 255, 0.24);
 
-  --text-primary: #eef0f5;
-  --text-secondary: #a3a9b8;
-  --text-muted: #767e92;
+  --text-primary: #eef4ff;
+  --text-secondary: #a2b2d1;
+  --text-muted: #7082a4;
 
-  --accent: #00e5a3;
-  --accent-ink: #2ef2b8;
-  --accent-soft: rgba(0, 229, 163, 0.10);
-  --accent-border: rgba(0, 229, 163, 0.34);
+  --accent: #00e5ff;
+  --accent-ink: #38ecff;
+  --accent-soft: rgba(0, 229, 255, 0.10);
+  --accent-border: rgba(0, 229, 255, 0.34);
 
-  --vermilion: #ff4d3d;
-  --vermilion-soft: rgba(255, 77, 61, 0.12);
+  --status-live: #00e5a3;
+  --hazard: #ff4757;
+  --warm-signal: #ffb347;
 
-  --btn-primary-bg: #eef0f5;
-  --btn-primary-text: #0b0d14;
+  --btn-primary-bg: #eef4ff;
+  --btn-primary-text: #070c16;
 
-  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
   --shadow-card: none;
-  --shadow-floating: 0 20px 48px rgba(0, 0, 0, 0.60);
+  --shadow-floating: 0 20px 48px rgba(0, 0, 0, 0.65);
 
-  --nav-backdrop: rgba(11, 13, 20, 0.90);
-  --backdrop-scrim: rgba(7, 8, 13, 0.74);
+  --nav-backdrop: rgba(7, 12, 22, 0.88);
+  --backdrop-scrim: rgba(4, 7, 14, 0.76);
 
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -41,10 +43,9 @@
   --radius-lg: 8px;
   --radius-xl: 12px;
 
-  --font-display: 'Space Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-jp: 'Noto Sans JP', 'IBM Plex Sans', sans-serif;
+  --font-display: 'Syne', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, monospace;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-height: 64px;
@@ -52,36 +53,37 @@
 }
 
 html[data-theme="light"] {
-  --bg-sidebar: #eae6dc;
-  --bg-canvas: #f4f1ea;
-  --bg-surface: #fbf9f4;
-  --bg-elevated: #e7e2d6;
-  --bg-hover: rgba(22, 24, 29, 0.045);
+  --bg-sidebar: #ebe8d8;
+  --bg-canvas: #f7f5eb;
+  --bg-surface: #fdfcf7;
+  --bg-elevated: #ece8d9;
+  --bg-hover: rgba(18, 32, 45, 0.045);
 
-  --border-hairline: rgba(22, 24, 29, 0.10);
-  --border-medium: rgba(22, 24, 29, 0.22);
+  --border-hairline: rgba(18, 32, 45, 0.10);
+  --border-medium: rgba(3, 105, 161, 0.24);
 
-  --text-primary: #16181d;
-  --text-secondary: #484d59;
-  --text-muted: #686e7d;
+  --text-primary: #12202d;
+  --text-secondary: #3c4f61;
+  --text-muted: #5d7082;
 
-  --accent: #047857;
-  --accent-ink: #065f46;
-  --accent-soft: rgba(4, 120, 87, 0.09);
-  --accent-border: rgba(4, 120, 87, 0.30);
+  --accent: #0284c7;
+  --accent-ink: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.09);
+  --accent-border: rgba(3, 105, 161, 0.30);
 
-  --vermilion: #c93124;
-  --vermilion-soft: rgba(201, 49, 36, 0.09);
+  --status-live: #15803d;
+  --hazard: #c2410c;
+  --warm-signal: #b45309;
 
-  --btn-primary-bg: #16181d;
-  --btn-primary-text: #fbf9f4;
+  --btn-primary-bg: #12202d;
+  --btn-primary-text: #fdfcf7;
 
-  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.90);
-  --shadow-card: 0 1px 2px rgba(22, 24, 29, 0.06);
-  --shadow-floating: 0 12px 32px rgba(22, 24, 29, 0.12);
+  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 1px 2px rgba(18, 32, 45, 0.06);
+  --shadow-floating: 0 12px 32px rgba(18, 32, 45, 0.14);
 
-  --nav-backdrop: rgba(244, 241, 234, 0.92);
-  --backdrop-scrim: rgba(22, 24, 29, 0.40);
+  --nav-backdrop: rgba(247, 245, 235, 0.90);
+  --backdrop-scrim: rgba(18, 32, 45, 0.38);
 }
 
 *, *::before, *::after {
@@ -113,7 +115,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-variant-numeric: tabular-nums;
-  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
   position: relative;
 }
 
@@ -141,15 +143,6 @@ button {
   border-radius: var(--radius-xs);
 }
 
-/* Inline Japanese Registration Typography (CJK Spec Compliant) */
-[lang="ja"],
-.jp-tag {
-  font-family: var(--font-jp);
-  letter-spacing: 0;
-  font-style: normal;
-  line-break: strict;
-}
-
 /* ==========================================================================
    TOP NAVIGATION BAR
    ========================================================================== */
@@ -168,7 +161,7 @@ button {
   contain: layout style;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
 
 .hud-container {
@@ -233,7 +226,7 @@ button {
   background: var(--bg-surface);
   color: var(--accent-ink);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
   flex-shrink: 0;
 }
@@ -241,7 +234,7 @@ button {
 .brand-text {
   font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-primary);
 }
@@ -448,7 +441,7 @@ html[data-theme="light"] .theme-icon-moon {
 .side-name {
   font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -520,17 +513,11 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 .side-num {
-  width: 24px;
+  width: 28px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.side-jp {
-  margin-left: auto;
   font-size: 11px;
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .side-nav-footer {
@@ -594,7 +581,7 @@ html[data-theme="light"] .theme-icon-moon {
 
 .side-meta-loc {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
@@ -714,7 +701,7 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 .palette-item-badge {
-  width: 32px;
+  width: 34px;
   text-align: center;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -748,7 +735,7 @@ html[data-theme="light"] .theme-icon-moon {
   align-items: center;
   gap: 16px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
   background: var(--bg-canvas);
 }

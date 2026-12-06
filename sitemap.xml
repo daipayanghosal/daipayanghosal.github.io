@@ -13,8 +13,13 @@
     </image:image>
     <image:image>
       <image:loc>https://daipayanghosal.github.io/assets/hero-cyber.webp</image:loc>
-      <image:title>Midnight cyberpunk skyline portfolio illustration</image:title>
-      <image:caption>Anime cel-shaded midnight rooftop and skyline illustration</image:caption>
+      <image:title>Neon city rooftop cyberpunk skyline hero illustration</image:title>
+      <image:caption>Cel-shaded midnight Neo-Tokyo rooftop overlook</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://daipayanghosal.github.io/assets/hero-sunny.webp</image:loc>
+      <image:title>Sunlit coastal cyber harbor solarpunk light theme illustration</image:title>
+      <image:caption>Hand-painted sunlit terrace overlooking coastal futuristic harbor</image:caption>
     </image:image>
   </url>
 </urlset>
