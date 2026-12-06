@@ -1,47 +1,49 @@
 /* ==========================================================================
-   DAIPAYAN GHOSAL — DESIGN SYSTEM & DUAL WALLPAPER THEMING
-   Dark: Neon City Rain (#070c16 / #00e5ff / #ff4757)
-   Light: Sunny Miyazaki Solarpunk (#f7f5eb / #0369a1 / #c2410c)
+   DAIPAYAN GHOSAL — DESIGN SYSTEM & DUAL WALLPAPER TOKENS
+   Dark: Neon City Rain (#060a13 / #00e5ff / #ff4757 / #ffb347)
+   Light: Sunny Miyazaki Sky Paper (#f3f7f9 / #ffffff / #0284c7 / #c2410c)
    ========================================================================== */
 
 :root {
-  --bg-sidebar: #04070e;
-  --bg-canvas: #070c16;
-  --bg-surface: #0e1525;
-  --bg-elevated: #152038;
-  --bg-hover: rgba(238, 244, 255, 0.05);
+  --bg-sidebar: #04070d;
+  --bg-canvas: #060a13;
+  --bg-surface: #0e1627;
+  --bg-elevated: #16223a;
+  --bg-inset: #080d18;
+  --bg-hover: rgba(239, 245, 255, 0.05);
 
-  --border-hairline: rgba(226, 238, 255, 0.10);
-  --border-medium: rgba(0, 229, 255, 0.24);
+  --border-hairline: rgba(226, 238, 255, 0.09);
+  --border-medium: rgba(0, 229, 255, 0.28);
 
-  --text-primary: #eef4ff;
-  --text-secondary: #a2b2d1;
-  --text-muted: #7082a4;
+  --text-primary: #eff5ff;
+  --text-secondary: #a8b7d4;
+  --text-muted: #7285a8;
 
   --accent: #00e5ff;
-  --accent-ink: #38ecff;
-  --accent-soft: rgba(0, 229, 255, 0.10);
-  --accent-border: rgba(0, 229, 255, 0.34);
+  --accent-ink: #3eedff;
+  --accent-soft: rgba(0, 229, 255, 0.11);
+  --accent-border: rgba(0, 229, 255, 0.36);
 
   --status-live: #00e5a3;
   --hazard: #ff4757;
   --warm-signal: #ffb347;
 
-  --btn-primary-bg: #eef4ff;
-  --btn-primary-text: #070c16;
+  --btn-primary-bg: #eff5ff;
+  --btn-primary-text: #060a13;
 
   --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
   --shadow-card: none;
-  --shadow-floating: 0 20px 48px rgba(0, 0, 0, 0.65);
+  --shadow-window: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --shadow-floating: 0 20px 48px rgba(0, 0, 0, 0.72);
 
-  --nav-backdrop: rgba(7, 12, 22, 0.88);
-  --backdrop-scrim: rgba(4, 7, 14, 0.76);
+  --nav-backdrop: rgba(6, 10, 19, 0.88);
+  --backdrop-scrim: rgba(4, 7, 13, 0.78);
 
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 
   --font-display: 'Syne', 'Bricolage Grotesque', system-ui, sans-serif;
   --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
@@ -49,41 +51,43 @@
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-height: 64px;
-  --container-max: 1180px;
+  --container-max: 1200px;
 }
 
 html[data-theme="light"] {
-  --bg-sidebar: #ebe8d8;
-  --bg-canvas: #f7f5eb;
-  --bg-surface: #fdfcf7;
-  --bg-elevated: #ece8d9;
-  --bg-hover: rgba(18, 32, 45, 0.045);
+  --bg-sidebar: #eaf0f4;
+  --bg-canvas: #f3f7f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e8eff4;
+  --bg-inset: #eef4f7;
+  --bg-hover: rgba(15, 31, 46, 0.045);
 
-  --border-hairline: rgba(18, 32, 45, 0.10);
-  --border-medium: rgba(3, 105, 161, 0.24);
+  --border-hairline: rgba(15, 31, 46, 0.10);
+  --border-medium: rgba(2, 132, 199, 0.28);
 
-  --text-primary: #12202d;
-  --text-secondary: #3c4f61;
-  --text-muted: #5d7082;
+  --text-primary: #0f1f2e;
+  --text-secondary: #394d60;
+  --text-muted: #5a6f82;
 
   --accent: #0284c7;
   --accent-ink: #0369a1;
   --accent-soft: rgba(2, 132, 199, 0.09);
-  --accent-border: rgba(3, 105, 161, 0.30);
+  --accent-border: rgba(2, 132, 199, 0.32);
 
   --status-live: #15803d;
   --hazard: #c2410c;
-  --warm-signal: #b45309;
+  --warm-signal: #d97706;
 
-  --btn-primary-bg: #12202d;
-  --btn-primary-text: #fdfcf7;
+  --btn-primary-bg: #0f1f2e;
+  --btn-primary-text: #ffffff;
 
-  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --shadow-card: 0 1px 2px rgba(18, 32, 45, 0.06);
-  --shadow-floating: 0 12px 32px rgba(18, 32, 45, 0.14);
+  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-card: 0 1px 2px rgba(15, 31, 46, 0.05);
+  --shadow-window: 0 18px 44px rgba(15, 31, 46, 0.12);
+  --shadow-floating: 0 16px 36px rgba(15, 31, 46, 0.15);
 
-  --nav-backdrop: rgba(247, 245, 235, 0.90);
-  --backdrop-scrim: rgba(18, 32, 45, 0.38);
+  --nav-backdrop: rgba(243, 247, 249, 0.90);
+  --backdrop-scrim: rgba(15, 31, 46, 0.38);
 }
 
 *, *::before, *::after {
@@ -144,7 +148,7 @@ button {
 }
 
 /* ==========================================================================
-   TOP NAVIGATION BAR
+   TOP NAVIGATION BAR (QUIET CHROME)
    ========================================================================== */
 
 .hud-nav {
@@ -168,7 +172,7 @@ button {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -226,16 +230,15 @@ button {
   background: var(--bg-surface);
   color: var(--accent-ink);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   flex-shrink: 0;
 }
 
 .brand-text {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -403,7 +406,7 @@ html[data-theme="light"] .theme-icon-moon {
   flex-direction: column;
   overflow-y: auto;
   scrollbar-width: thin;
-  padding: 20px;
+  padding: 16px;
 }
 
 .side-navbar-header {
@@ -439,9 +442,9 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 .side-name {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -515,7 +518,7 @@ html[data-theme="light"] .theme-icon-moon {
 .side-num {
   width: 28px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   flex-shrink: 0;
 }
@@ -581,7 +584,7 @@ html[data-theme="light"] .theme-icon-moon {
 
 .side-meta-loc {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
@@ -708,7 +711,7 @@ html[data-theme="light"] .theme-icon-moon {
   font-weight: 500;
   padding: 2px 4px;
   border-radius: var(--radius-xs);
-  background: var(--bg-canvas);
+  background: var(--bg-inset);
   border: 1px solid var(--border-hairline);
   color: var(--text-muted);
 }
@@ -722,7 +725,7 @@ html[data-theme="light"] .theme-icon-moon {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-muted);
-  background: var(--bg-canvas);
+  background: var(--bg-inset);
   padding: 2px 6px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-hairline);
@@ -735,14 +738,18 @@ html[data-theme="light"] .theme-icon-moon {
   align-items: center;
   gap: 16px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
-  background: var(--bg-canvas);
+  background: var(--bg-inset);
 }
 
 @media (max-width: 960px) {
   .hud-links {
     display: none;
+  }
+
+  .hud-container {
+    padding: 0 24px;
   }
 }
 
@@ -757,7 +764,7 @@ html[data-theme="light"] .theme-icon-moon {
   }
 
   .hud-cv-btn {
-    padding: 0 10px;
+    padding: 0 12px;
     font-size: 12px;
   }
 

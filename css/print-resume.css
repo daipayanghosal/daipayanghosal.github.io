@@ -10,17 +10,13 @@
   .palette-overlay,
   .hero-art-layer,
   .hero-art-scrim,
-  .hero-draft-grid,
-  .hero-reg-bar,
   .dossier-hero-actions,
-  .hero-links-bar,
-  .dock-risk-cell,
+  .workbench-split,
   .filter-pills,
+  .project-preview-box,
   .project-actions-row,
   .dossier-contact-actions,
   .contact-external-links,
-  .repo-table-wrap,
-  .section-tag-code,
   .copy-hint,
   footer {
     display: none !important;
@@ -49,12 +45,12 @@
 
   .hero-upper-content {
     max-width: 100% !important;
-    padding-bottom: 12pt !important;
+    padding: 0 0 12pt 0 !important;
   }
 
   .dossier-avatar-wrap {
-    width: 48pt !important;
-    height: 48pt !important;
+    width: 44pt !important;
+    height: 44pt !important;
     border: 1pt solid #d4d4d8 !important;
   }
 
@@ -63,48 +59,46 @@
     color: #16181d !important;
   }
 
-  .hero-telemetry-dock,
-  .dock-kpi-cell,
+  .hero-workbench-window,
+  .workbench-kpi-bar,
   .project-bento-card,
-  .ai-defense-cell,
-  .capability-cell,
-  .timeline-row,
+  .arch-pipeline-card,
+  .guardrail-gate,
+  .timeline-entry,
   .research-row,
   .cred-row,
-  .contact-band,
-  .vuln-visual-panel,
-  .project-stats-strip {
+  .contact-band {
     background: transparent !important;
     box-shadow: none !important;
     border-color: #d4d4d8 !important;
     page-break-inside: avoid;
   }
 
-  .hero-telemetry-dock {
+  .workbench-kpi-bar {
     grid-template-columns: repeat(4, 1fr) !important;
+    border-top: 1pt solid #d4d4d8 !important;
     border-bottom: 1pt solid #d4d4d8 !important;
+  }
+
+  .exp-sticky-rail {
+    position: static !important;
   }
 
   .dossier-hero-lead,
   .dossier-section-subtitle,
   .project-desc,
-  .spec-desc,
-  .ai-defense-cell p,
-  .capability-cell p,
+  .arch-node-desc,
   .dossier-deliverables li,
   .bib-abstract,
   .cred-scope,
-  .ledger-lbl,
+  .workbench-kpi-lbl,
   .exp-company-name {
     color: #3f3f46 !important;
   }
 
   .project-title,
   .dossier-section-title,
-  .ledger-val,
-  .spec-meta h3,
-  .ai-cell-head h3,
-  .capability-cell h3,
+  .workbench-kpi-val,
   .dossier-role-name,
   .bib-title,
   .cred-title,
