@@ -4,13 +4,11 @@
    ========================================================================== */
 
 @media print {
-  .ambient-refraction-field,
+  .site-wallpaper-stage,
   .hud-nav,
   .side-navbar,
   .side-navbar-backdrop,
   .palette-overlay,
-  .hero-art-layer,
-  .hero-art-scrim,
   .dossier-hero-actions,
   .workbench-split,
   .filter-pills,
@@ -24,7 +22,8 @@
   }
 
   .reticle-frame::before,
-  .reticle-frame::after {
+  .reticle-frame::after,
+  .liquid-rim::before {
     display: none !important;
   }
 
@@ -44,9 +43,13 @@
     padding: 0 !important;
   }
 
-  .hero-upper-content {
+  .hero-glass-card {
     max-width: 100% !important;
     padding: 0 0 12pt 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
   }
 
   .dossier-avatar-wrap {
@@ -62,15 +65,19 @@
 
   .hero-workbench-window,
   .workbench-kpi-bar,
+  .section-header-glass,
   .project-bento-card,
   .arch-pipeline-card,
   .guardrail-gate,
-  .timeline-entry,
-  .research-row,
-  .cred-row,
+  .skills-glass-sheet,
+  .exp-sticky-rail,
+  .timeline-entry-card,
+  .research-glass-list,
+  .creds-glass-sheet,
   .contact-band {
     background: transparent !important;
     box-shadow: none !important;
+    backdrop-filter: none !important;
     border-color: #d4d4d8 !important;
     page-break-inside: avoid;
   }

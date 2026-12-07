@@ -1,40 +1,85 @@
 /* ==========================================================================
-   DAIPAYAN GHOSAL — LIQUID GLASS PORTFOLIO ARCHITECTURE
-   Optical lens refraction · Specular bevel rim · Dual wallpaper atmospheres
+   DAIPAYAN GHOSAL — APPLE LIQUID GLASS FULL-BLEED PORTFOLIO
+   Full-viewport animated wallpaper · Prismatic rim refraction · Multi-accent
    ========================================================================== */
 
 .dossier-root {
   position: relative;
   min-height: 100vh;
-  padding-top: var(--nav-height);
+  padding-top: calc(var(--nav-height) + 12px);
   padding-bottom: 64px;
 }
 
-/* Fixed Ambient Refraction Field: gives scrolling liquid-glass cards real depth */
-.ambient-refraction-field {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  contain: strict;
-  background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(circle at 84% 18%, rgba(0, 229, 255, 0.11) 0%, transparent 46%),
-    radial-gradient(circle at 14% 58%, rgba(255, 179, 71, 0.065) 0%, transparent 44%),
-    radial-gradient(circle at 76% 86%, rgba(0, 229, 163, 0.06) 0%, transparent 42%),
-    linear-gradient(to right, rgba(226, 238, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 238, 255, 0.032) 1px, transparent 1px);
-  background-size: auto, auto, auto, 72px 72px, 72px 72px;
+/* ==========================================================================
+   FULL-BLEED LIVING WALLPAPER STAGE (COVERS ENTIRE VIEWPORT BEHIND ALL CARDS)
+   ========================================================================== */
+
+@keyframes wallpaperBreathe {
+  0% {
+    transform: scale3d(1.03, 1.03, 1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale3d(1.08, 1.08, 1) translate3d(-1.1%, -0.7%, 0);
+  }
+  100% {
+    transform: scale3d(1.04, 1.04, 1) translate3d(0.7%, -0.4%, 0);
+  }
 }
 
-html[data-theme="light"] .ambient-refraction-field {
-  background-image:
-    radial-gradient(circle at 82% 20%, rgba(14, 165, 233, 0.16) 0%, transparent 48%),
-    radial-gradient(circle at 18% 55%, rgba(21, 128, 61, 0.09) 0%, transparent 45%),
-    radial-gradient(circle at 74% 85%, rgba(194, 65, 12, 0.06) 0%, transparent 42%),
-    linear-gradient(to right, rgba(15, 31, 46, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 31, 46, 0.045) 1px, transparent 1px);
-  background-size: auto, auto, auto, 72px 72px, 72px 72px;
+.site-wallpaper-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  background: var(--bg-canvas);
+}
+
+.site-wallpaper-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 28%;
+  display: block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: wallpaperBreathe 34s ease-in-out infinite alternate;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.wallpaper-dark { opacity: 1; }
+.wallpaper-light { opacity: 0; object-position: 58% 24%; }
+
+html[data-theme="light"] .wallpaper-dark { opacity: 0; }
+html[data-theme="light"] .wallpaper-light { opacity: 1; }
+
+/* Subtle depth veil keeping both artworks rich across every glass card */
+.site-wallpaper-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(255, 77, 158, 0.08) 0%, transparent 55%),
+    rgba(5, 9, 18, 0.14);
+}
+
+html[data-theme="light"] .site-wallpaper-veil {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(2, 132, 199, 0.07) 0%, transparent 55%),
+    radial-gradient(circle at 82% 82%, rgba(217, 119, 6, 0.06) 0%, transparent 55%),
+    rgba(255, 255, 255, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-wallpaper-img {
+    animation: none;
+    transform: none;
+  }
 }
 
 .dossier-container {
@@ -45,20 +90,64 @@ html[data-theme="light"] .ambient-refraction-field {
   padding: 0 32px;
 }
 
-/* Single Small Status Indicator (Quiet, Zero Glow) */
+/* ==========================================================================
+   APPLE LIQUID GLASS SURFACE PRIMITIVES & MULTI-COLOR ACCENT MODIFIERS
+   ========================================================================== */
+
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+}
+
+/* Optional subtle prismatic chromatic outer edge via CSS mask */
+.liquid-rim {
+  position: relative;
+}
+
+.liquid-rim::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 180ms var(--ease-out);
+}
+
+.liquid-rim:hover::before {
+  opacity: 1;
+}
+
+/* Multi-Accent Scoped Variables (--tone-color & --tone-soft) */
+.tone-cyan { --tone-color: var(--accent-ink); --tone-bar: var(--accent); --tone-soft: var(--accent-soft); }
+.tone-rose { --tone-color: var(--accent-2); --tone-bar: var(--accent-2); --tone-soft: var(--accent-2-soft); }
+.tone-amber { --tone-color: var(--accent-3); --tone-bar: var(--accent-3); --tone-soft: var(--accent-3-soft); }
+.tone-violet { --tone-color: var(--accent-4); --tone-bar: var(--accent-4); --tone-soft: var(--accent-4-soft); }
+.tone-emerald { --tone-color: var(--status-live); --tone-bar: var(--status-live); --tone-soft: rgba(0, 229, 163, 0.14); }
+.tone-coral { --tone-color: var(--hazard); --tone-bar: var(--hazard); --tone-soft: rgba(255, 71, 87, 0.14); }
+
+/* Single Small Status Indicator */
 .status-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--status-live);
   display: inline-block;
   flex-shrink: 0;
 }
 
-/* Signature Motif: 1px Machined L-Bracket Corner Reticles (sharp telemetry frames) */
+/* Sharp Technical Corner Brackets (strictly on sharp telemetry slots) */
 .reticle-frame {
   position: relative;
-  border-radius: 2px !important;
+  border-radius: var(--radius-xs) !important;
 }
 
 .reticle-frame::before,
@@ -74,19 +163,19 @@ html[data-theme="light"] .ambient-refraction-field {
 .reticle-frame::before {
   top: -1px;
   left: -1px;
-  border-top: 1px solid var(--accent);
-  border-left: 1px solid var(--accent);
+  border-top: 1.5px solid var(--tone-bar, var(--accent));
+  border-left: 1.5px solid var(--tone-bar, var(--accent));
 }
 
 .reticle-frame::after {
   bottom: -1px;
   right: -1px;
-  border-bottom: 1px solid var(--accent);
-  border-right: 1px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent-2);
+  border-right: 1.5px solid var(--accent-2);
 }
 
 /* ==========================================================================
-   BUTTONS & LINKS
+   BUTTONS & CAPSULES
    ========================================================================== */
 
 .dossier-btn {
@@ -95,8 +184,8 @@ html[data-theme="light"] .ambient-refraction-field {
   justify-content: center;
   gap: 8px;
   height: 44px;
-  padding: 0 20px;
-  border-radius: var(--radius-sm);
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -106,7 +195,7 @@ html[data-theme="light"] .ambient-refraction-field {
 }
 
 .dossier-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .dossier-btn-primary {
@@ -116,13 +205,13 @@ html[data-theme="light"] .ambient-refraction-field {
 }
 
 .dossier-btn-primary:hover {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .dossier-btn-outline {
-  background: var(--glass-card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg-inset);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--text-primary);
   border-color: var(--glass-border);
   box-shadow: var(--glass-specular);
@@ -130,7 +219,7 @@ html[data-theme="light"] .ambient-refraction-field {
 
 .dossier-btn-outline:hover {
   background: var(--bg-elevated);
-  border-color: var(--glass-border-hover);
+  border-color: var(--tone-bar, var(--glass-border-hover));
 }
 
 .dossier-btn-sm {
@@ -149,85 +238,33 @@ html[data-theme="light"] .ambient-refraction-field {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 14px;
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border-hairline);
-  padding-bottom: 2px;
-  transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
 }
 
 .inline-link:hover {
-  color: var(--text-primary);
-  border-color: var(--accent);
+  background: var(--bg-elevated);
+  border-color: var(--tone-bar, var(--glass-border-hover));
 }
 
 /* ==========================================================================
-   00. SCENE HERO & TRANSPARENT LIQUID GLASS WORKBENCH
+   00. FULL-SCREEN HERO WINDOWS OVER LIVING WALLPAPER
    ========================================================================== */
 
 .dossier-hero-section {
   position: relative;
   z-index: 2;
   width: 100%;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.hero-art-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero-art-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right 26%;
-  display: block;
-  mask-image:
-    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.24) 20%, rgba(0, 0, 0, 0.98) 46%, rgba(0, 0, 0, 1) 100%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 1) 78%, transparent 100%);
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.24) 20%, rgba(0, 0, 0, 0.98) 46%, rgba(0, 0, 0, 1) 100%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 1) 78%, transparent 100%);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
-  transition: opacity 200ms var(--ease-out);
-}
-
-.hero-art-dark { opacity: 0.98; }
-.hero-art-light { opacity: 0; }
-html[data-theme="light"] .hero-art-dark { opacity: 0; }
-html[data-theme="light"] .hero-art-light { opacity: 0.98; object-position: right 20%; }
-
-/* Left-edge scrim preserving vivid Neon City / Miyazaki glow right behind the glass workbench */
-.hero-art-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    var(--bg-canvas) 0%,
-    rgba(6, 10, 19, 0.80) 28%,
-    rgba(6, 10, 19, 0.08) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-html[data-theme="light"] .hero-art-scrim {
-  background: linear-gradient(
-    90deg,
-    var(--bg-canvas) 0%,
-    rgba(238, 244, 248, 0.84) 28%,
-    rgba(238, 244, 248, 0.14) 50%,
-    transparent 100%
-  );
+  padding-bottom: 32px;
 }
 
 .hero-stage-inner {
@@ -235,19 +272,29 @@ html[data-theme="light"] .hero-art-scrim {
   z-index: 2;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 56px 32px 0;
+  padding: 20px 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.hero-upper-content {
-  max-width: 610px;
-  padding-bottom: 44px;
+/* Primary Floating Hero Liquid Glass Card */
+.hero-glass-card {
+  max-width: 630px;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  background: var(--glass-strong-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
 }
 
 .hero-person-row {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .dossier-avatar-wrap {
@@ -255,9 +302,8 @@ html[data-theme="light"] .hero-art-scrim {
   height: 56px;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--glass-border-hover);
-  background: var(--bg-surface);
-  box-shadow: var(--glass-specular);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--inset-highlight);
   flex-shrink: 0;
 }
 
@@ -292,21 +338,21 @@ html[data-theme="light"] .hero-art-scrim {
 
 .dossier-headline {
   font-family: var(--font-display);
-  font-size: clamp(44px, 5vw, 64px);
+  font-size: clamp(40px, 4.6vw, 60px);
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--text-primary);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .dossier-hero-lead {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.56;
   color: var(--text-secondary);
-  max-width: 46ch;
-  margin-bottom: 28px;
+  max-width: 48ch;
+  margin-bottom: 24px;
 }
 
 .dossier-hero-actions {
@@ -316,14 +362,13 @@ html[data-theme="light"] .hero-art-scrim {
   gap: 12px;
 }
 
-/* Rising Transparent Liquid Glass Workbench over the Artwork Horizon */
+/* Secondary Floating Liquid Glass Workbench Window */
 .hero-workbench-window {
-  background: var(--glass-workbench-bg);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
-  border-bottom: none;
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  border-radius: var(--radius-lg);
   box-shadow: var(--glass-specular), var(--shadow-window);
   overflow: hidden;
 }
@@ -346,6 +391,7 @@ html[data-theme="light"] .hero-art-scrim {
   min-width: 0;
 }
 
+/* Chromatic macOS-inspired window status dots matching multi-color spectrum */
 .workbench-dots {
   display: inline-flex;
   align-items: center;
@@ -354,16 +400,14 @@ html[data-theme="light"] .hero-art-scrim {
 }
 
 .workbench-dots span {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid var(--glass-border);
 }
 
-html[data-theme="light"] .workbench-dots span {
-  background: rgba(15, 31, 46, 0.12);
-}
+.workbench-dots span:nth-child(1) { background: var(--hazard); }
+.workbench-dots span:nth-child(2) { background: var(--accent-3); }
+.workbench-dots span:nth-child(3) { background: var(--status-live); }
 
 .workbench-title {
   font-family: var(--font-mono);
@@ -398,17 +442,10 @@ html[data-theme="light"] .workbench-dots span {
   transition: background-color 140ms var(--ease-out);
 }
 
-.workbench-kpi-cell:last-child {
-  border-right: none;
-}
+.workbench-kpi-cell:last-child { border-right: none; }
 
-.bento-stat-interactive {
-  cursor: pointer;
-}
-
-.bento-stat-interactive:hover {
-  background: var(--bg-hover);
-}
+.bento-stat-interactive { cursor: pointer; }
+.bento-stat-interactive:hover { background: var(--bg-hover); }
 
 .workbench-kpi-val {
   font-family: var(--font-display);
@@ -416,7 +453,7 @@ html[data-theme="light"] .workbench-dots span {
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.015em;
-  color: var(--text-primary);
+  color: var(--tone-color, var(--text-primary));
   font-variant-numeric: tabular-nums;
 }
 
@@ -428,16 +465,8 @@ html[data-theme="light"] .workbench-dots span {
   gap: 2px;
 }
 
-.workbench-kpi-lbl {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.workbench-kpi-sub {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-}
+.workbench-kpi-lbl { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.workbench-kpi-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
 
 .workbench-split {
   display: grid;
@@ -453,9 +482,7 @@ html[data-theme="light"] .workbench-dots span {
   gap: 12px;
 }
 
-.workbench-pane:last-child {
-  border-right: none;
-}
+.workbench-pane:last-child { border-right: none; }
 
 .pane-head-row {
   display: flex;
@@ -463,13 +490,14 @@ html[data-theme="light"] .workbench-dots span {
   justify-content: space-between;
   gap: 12px;
   font-size: 13px;
-  color: var(--text-secondary);
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
 .pane-head-meta {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--accent-ink);
+  color: var(--tone-color, var(--accent-ink));
 }
 
 .jml-mini-chain {
@@ -492,13 +520,13 @@ html[data-theme="light"] .workbench-dots span {
 .jml-mini-node strong {
   font-size: 13px;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--tone-color, var(--text-primary));
 }
 
 .jml-mini-node span {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .jml-mini-foot {
@@ -507,7 +535,7 @@ html[data-theme="light"] .workbench-dots span {
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding-top: 4px;
 }
 
@@ -515,14 +543,9 @@ html[data-theme="light"] .workbench-dots span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--text-secondary);
 }
 
-.triage-mini-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.triage-mini-rows { display: flex; flex-direction: column; gap: 8px; }
 
 .triage-mini-row {
   display: grid;
@@ -537,11 +560,7 @@ html[data-theme="light"] .workbench-dots span {
   font-size: 12px;
 }
 
-.triage-cve {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-primary);
-}
+.triage-cve { font-family: var(--font-mono); font-size: 12px; color: var(--text-primary); }
 
 .triage-sys {
   color: var(--text-secondary);
@@ -560,44 +579,44 @@ html[data-theme="light"] .workbench-dots span {
   color: var(--text-primary);
 }
 
-.score-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
+.score-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 .score-dot.is-hazard { background: var(--hazard); }
 .score-dot.is-warm { background: var(--warm-signal); }
 
 /* ==========================================================================
-   ARCHITECTURAL SECTION HEADERS
+   FLOATING FROSTED SECTION HEADERS
    ========================================================================== */
 
 .dossier-section {
-  padding: 80px 0;
-  border-bottom: 1px solid var(--border-hairline);
+  padding: 40px 0;
   contain: layout style;
 }
 
 .dossier-section-last {
-  border-bottom: none;
-  padding-bottom: 32px;
+  padding-bottom: 16px;
 }
 
 .section-header-row {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
-.section-head-lockup {
-  display: flex;
+.section-header-glass {
+  display: inline-flex;
   align-items: flex-start;
   gap: 20px;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  max-width: 720px;
 }
 
 .section-big-num {
@@ -606,7 +625,7 @@ html[data-theme="light"] .workbench-dots span {
   font-weight: 400;
   line-height: 0.88;
   letter-spacing: -0.02em;
-  color: var(--text-muted);
+  color: var(--tone-color, var(--text-muted));
   font-variant-numeric: tabular-nums;
   padding-top: 2px;
   user-select: none;
@@ -616,7 +635,7 @@ html[data-theme="light"] .workbench-dots span {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
-  color: var(--accent-ink);
+  color: var(--tone-color, var(--accent-ink));
   margin-bottom: 4px;
   display: block;
 }
@@ -634,13 +653,13 @@ html[data-theme="light"] .workbench-dots span {
 .dossier-section-subtitle {
   font-size: 15px;
   color: var(--text-secondary);
-  max-width: 58ch;
+  max-width: 56ch;
   line-height: 1.55;
   margin-top: 8px;
 }
 
 /* ==========================================================================
-   01. SELECTED WORK — TRANSPARENT LIQUID GLASS CARDS + CODED PREVIEWS
+   01. SELECTED WORK — MULTI-ACCENT LIQUID GLASS CARDS
    ========================================================================== */
 
 .filter-pills {
@@ -648,18 +667,18 @@ html[data-theme="light"] .workbench-dots span {
   align-items: center;
   gap: 4px;
   padding: 4px;
-  background: var(--glass-card-bg);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-specular);
-  border-radius: var(--radius-sm);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  border-radius: var(--radius-pill);
 }
 
 .filter-pill-btn {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: var(--radius-xs);
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
@@ -667,9 +686,7 @@ html[data-theme="light"] .workbench-dots span {
   transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 
-.filter-pill-btn:hover:not(.active) {
-  color: var(--text-primary);
-}
+.filter-pill-btn:hover:not(.active) { color: var(--text-primary); }
 
 .filter-pill-btn.active {
   background: var(--bg-elevated);
@@ -685,7 +702,7 @@ html[data-theme="light"] .workbench-dots span {
 
 .project-bento-card {
   grid-column: span 6;
-  background: var(--glass-card-bg);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
@@ -700,12 +717,10 @@ html[data-theme="light"] .workbench-dots span {
 }
 
 .project-bento-card:hover {
-  border-color: var(--glass-border-hover);
+  border-color: var(--tone-bar, var(--glass-border-hover));
 }
 
-.project-bento-card.is-hidden {
-  display: none;
-}
+.project-bento-card.is-hidden { display: none; }
 
 .project-bento-wide {
   grid-column: span 12;
@@ -736,13 +751,10 @@ html[data-theme="light"] .workbench-dots span {
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--tone-color, var(--text-secondary));
 }
 
-.project-kind-row svg {
-  color: var(--text-secondary);
-  flex-shrink: 0;
-}
+.project-kind-row svg { color: var(--tone-color, var(--text-secondary)); flex-shrink: 0; }
 
 .project-status {
   display: inline-flex;
@@ -761,11 +773,7 @@ html[data-theme="light"] .workbench-dots span {
   margin-bottom: 8px;
 }
 
-.project-desc {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
+.project-desc { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
 
 .project-stack-line {
   font-family: var(--font-mono);
@@ -801,21 +809,18 @@ html[data-theme="light"] .workbench-dots span {
   gap: 12px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
-.preview-metric-accent {
-  color: var(--accent-ink);
-}
+.preview-metric-accent { color: var(--tone-color, var(--accent-ink)); }
 
-/* 1. VulnInvestigator Triage Matrix + Model Bars */
 .cve-table {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: var(--bg-surface);
+  background: var(--bg-inset);
 }
 
 .cve-table-row {
@@ -834,7 +839,6 @@ html[data-theme="light"] .workbench-dots span {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-muted);
-  background: var(--bg-inset);
   padding: 8px 12px;
 }
 
@@ -862,7 +866,7 @@ html[data-theme="light"] .workbench-dots span {
 .risk-seg-cvss { background: var(--accent); }
 .risk-seg-kev { background: var(--hazard); }
 .risk-seg-asset { background: var(--warm-signal); }
-.risk-seg-exp { background: var(--bg-elevated); }
+.risk-seg-exp { background: var(--accent-4); }
 
 .risk-legend-row {
   display: flex;
@@ -872,10 +876,10 @@ html[data-theme="light"] .workbench-dots span {
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
-/* 2. LLM Adversarial Threat Lab Trace */
+/* Guardrail Trace */
 .trace-lines {
   display: flex;
   flex-direction: column;
@@ -890,13 +894,13 @@ html[data-theme="light"] .workbench-dots span {
   gap: 10px;
   padding: 8px 10px;
   border-radius: var(--radius-xs);
-  background: var(--bg-surface);
+  background: var(--bg-inset);
   border: 1px solid var(--glass-border);
   align-items: center;
 }
 
-.trace-key { color: var(--text-muted); }
-.trace-key.is-warn { color: var(--hazard); }
+.trace-key { color: var(--accent-4); }
+.trace-key.is-warn { color: var(--accent-2); }
 .trace-key.is-pass { color: var(--status-live); }
 
 .trace-val {
@@ -918,11 +922,11 @@ html[data-theme="light"] .workbench-dots span {
   padding-top: 4px;
 }
 
-.trace-metrics-foot strong { color: var(--accent-ink); font-weight: 500; }
+.trace-metrics-foot strong { color: var(--tone-color, var(--accent-2)); font-weight: 500; }
 
-/* 3. NirvanAir Telemetry Curve */
+/* NirvanAir SVG Curve */
 .aqi-svg-wrap {
-  background: var(--bg-surface);
+  background: var(--bg-inset);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-xs);
   padding: 12px 12px 8px;
@@ -936,27 +940,23 @@ html[data-theme="light"] .workbench-dots span {
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
-/* 4. Kahon Audio Sanctuary Player Preview */
-.audio-deck-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
+/* Kahon Deck Preview */
+.audio-deck-row { display: flex; align-items: center; gap: 14px; }
 
 .audio-cover-swatch {
   width: 52px;
   height: 52px;
   border-radius: var(--radius-sm);
-  background: var(--bg-surface);
+  background: linear-gradient(135deg, var(--accent-3-soft), var(--accent-2-soft));
   border: 1px solid var(--glass-border);
   box-shadow: var(--inset-highlight);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--warm-signal);
+  color: var(--accent-3);
   flex-shrink: 0;
 }
 
@@ -977,22 +977,21 @@ html[data-theme="light"] .workbench-dots span {
   text-overflow: ellipsis;
 }
 
-.audio-track-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
+.audio-track-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
 .audio-bars-svg { width: 64px; height: 24px; flex-shrink: 0; }
 
 .audio-progress-track {
-  height: 4px;
-  border-radius: var(--radius-xs);
-  background: var(--bg-elevated);
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-inset);
   overflow: hidden;
 }
 
-.audio-progress-fill { width: 64%; height: 100%; background: var(--warm-signal); }
+.audio-progress-fill {
+  width: 64%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-3), var(--accent-2));
+}
 
 .audio-stats-line {
   display: flex;
@@ -1003,9 +1002,9 @@ html[data-theme="light"] .workbench-dots span {
   color: var(--text-secondary);
 }
 
-/* 5. ChronoCanvas Code & Phonetic Studio Preview */
+/* ChronoCanvas Workspace Preview */
 .editor-mini-surface {
-  background: var(--bg-surface);
+  background: var(--bg-inset);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-xs);
   padding: 12px;
@@ -1027,20 +1026,22 @@ html[data-theme="light"] .workbench-dots span {
 }
 
 .editor-code-snippet {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.5;
   overflow-x: auto;
   white-space: nowrap;
 }
 
-.editor-code-snippet span { color: var(--accent-ink); }
+.editor-code-snippet .tok-kw { color: var(--accent-4); }
+.editor-code-snippet .tok-fn { color: var(--accent-2); }
+.editor-code-snippet .tok-num { color: var(--accent-3); }
 
 /* ==========================================================================
-   02 & 03. SYSTEMS ARCHITECTURE — LIQUID GLASS PIPELINES
+   02 & 03. SYSTEMS ARCHITECTURE — MULTI-ACCENT GLASS PIPELINES
    ========================================================================== */
 
 .arch-pipeline-card {
-  background: var(--glass-card-bg);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
@@ -1065,17 +1066,14 @@ html[data-theme="light"] .workbench-dots span {
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+  transition: border-color 160ms var(--ease-out);
 }
 
-.arch-node-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+.arch-flow-node:hover { border-color: var(--tone-bar, var(--glass-border-hover)); }
 
-.arch-node-step { font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink); }
-.arch-node-arrow { color: var(--text-muted); flex-shrink: 0; }
+.arch-node-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.arch-node-step { font-family: var(--font-mono); font-size: 12px; color: var(--tone-color, var(--accent-ink)); font-weight: 500; }
+.arch-node-arrow { color: var(--tone-color, var(--text-muted)); flex-shrink: 0; }
 .arch-flow-node:last-child .arch-node-arrow { display: none; }
 
 .arch-node-title { font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
@@ -1084,7 +1082,7 @@ html[data-theme="light"] .workbench-dots span {
 .arch-node-tools {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding-top: 12px;
   border-top: 1px solid var(--border-hairline);
 }
@@ -1093,23 +1091,19 @@ html[data-theme="light"] .workbench-dots span {
 .ai-split-layout {
   display: grid;
   grid-template-columns: 0.78fr 1.22fr;
-  gap: 40px;
+  gap: 28px;
   align-items: start;
 }
 
-.ai-gate-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.ai-gate-stack { display: flex; flex-direction: column; gap: 12px; }
 
 .guardrail-gate {
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: 72px 1fr auto;
   align-items: start;
   gap: 16px;
   padding: 20px;
-  background: var(--glass-card-bg);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
@@ -1118,27 +1112,36 @@ html[data-theme="light"] .workbench-dots span {
   transition: border-color 160ms var(--ease-out);
 }
 
-.guardrail-gate:hover { border-color: var(--glass-border-hover); }
+.guardrail-gate:hover { border-color: var(--tone-bar, var(--glass-border-hover)); }
 
-.gate-index { font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink); padding-top: 2px; }
+.gate-index { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--tone-color, var(--accent-ink)); padding-top: 2px; }
 .gate-body h3 { font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
 .gate-body p { font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
-.gate-state { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.gate-state { font-family: var(--font-mono); font-size: 11px; color: var(--tone-color, var(--text-muted)); white-space: nowrap; }
 
 /* ==========================================================================
-   04. SKILLS & REPOS — OPEN BARE-CANVAS INDEX
+   04. SKILLS & REPOS — UNIFIED LIQUID GLASS SHEET
    ========================================================================== */
+
+.skills-glass-sheet {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
 
 .skills-open-columns {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
-  padding: 24px 0 40px;
-  border-top: 1px solid var(--border-hairline);
+  padding-bottom: 32px;
 }
 
 .skills-open-col { display: flex; flex-direction: column; gap: 16px; }
-.skills-col-label { font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink); }
+.skills-col-label { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--tone-color, var(--accent-ink)); }
 .skills-col-group { display: flex; flex-direction: column; gap: 6px; }
 .skills-col-group h3 { font-size: 16px; font-weight: 500; color: var(--text-primary); }
 .skills-col-group p { font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
@@ -1149,7 +1152,7 @@ html[data-theme="light"] .workbench-dots span {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 0;
+  padding: 16px 0 12px;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-muted);
@@ -1159,30 +1162,48 @@ html[data-theme="light"] .workbench-dots span {
   display: grid;
   grid-template-columns: 200px 180px 1fr;
   gap: 16px;
-  padding: 14px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--border-hairline);
   align-items: center;
-  transition: background-color 140ms var(--ease-out);
 }
 
-.repo-open-row:last-child { border-bottom: 1px solid var(--border-hairline); }
 .repo-open-name { font-size: 15px; font-weight: 500; color: var(--text-primary); }
-.repo-open-scope { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.repo-open-scope { font-family: var(--font-mono); font-size: 12px; color: var(--tone-color, var(--accent-ink)); }
 .repo-open-tools { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
 
 /* ==========================================================================
-   05. EXPERIENCE — ASYMMETRIC STICKY RAIL & SPINE
+   05. EXPERIENCE — STICKY GLASS RAIL & TIMELINE GLASS CARDS
    ========================================================================== */
 
 .exp-asymmetric-grid {
   display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 48px;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
   align-items: start;
 }
 
-.exp-sticky-rail { position: sticky; top: 96px; }
-.exp-sticky-rail .section-head-lockup { flex-direction: column; gap: 12px; }
+.exp-sticky-rail {
+  position: sticky;
+  top: 88px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+}
+
+.exp-sticky-rail .section-header-glass {
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  flex-direction: column;
+  gap: 12px;
+}
 
 .exp-rail-summary {
   margin-top: 20px;
@@ -1190,37 +1211,27 @@ html[data-theme="light"] .workbench-dots span {
   border-top: 1px solid var(--border-hairline);
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
 .timeline-spine {
-  position: relative;
-  padding-left: 28px;
-  border-left: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 20px;
 }
 
-.timeline-entry { position: relative; }
-
-.timeline-node {
-  position: absolute;
-  left: -33px;
-  top: 6px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--bg-canvas);
-  border: 2px solid var(--text-muted);
-}
-
-.timeline-node.is-current {
-  background: var(--status-live);
-  border-color: var(--status-live);
+.timeline-entry-card {
+  position: relative;
+  padding: 24px 24px 24px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
 }
 
 .exp-period-line {
@@ -1231,9 +1242,18 @@ html[data-theme="light"] .workbench-dots span {
   margin-bottom: 6px;
 }
 
-.exp-period { font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink); }
+.exp-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tone-color, var(--accent-ink));
+}
+
 .exp-company-name { font-size: 14px; color: var(--text-secondary); }
-.dossier-role-name { font-size: 20px; font-weight: 500; color: var(--text-primary); margin-bottom: 16px; }
+.dossier-role-name { font-size: 20px; font-weight: 500; color: var(--text-primary); margin-bottom: 14px; }
 
 .dossier-deliverables { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 
@@ -1252,66 +1272,88 @@ html[data-theme="light"] .workbench-dots span {
   position: absolute;
   left: 0;
   top: 9px;
-  width: 4px;
-  height: 4px;
-  border-radius: 1px;
-  background: var(--accent);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tone-bar, var(--accent));
 }
 
 /* ==========================================================================
-   06. PUBLISHED RESEARCH — OPEN EDITORIAL CITATIONS
+   06. PUBLISHED RESEARCH — FROSTED EDITORIAL GLASS SHEET
    ========================================================================== */
 
-.research-open-list { border-top: 1px solid var(--border-hairline); }
+.research-glass-list {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  padding: 8px 28px;
+}
 
 .research-row {
   display: grid;
-  grid-template-columns: 88px 1fr auto;
-  gap: 28px;
-  padding: 24px 0;
+  grid-template-columns: 76px 1fr auto;
+  gap: 24px;
+  padding: 20px 0;
   border-bottom: 1px solid var(--border-hairline);
   align-items: start;
 }
 
-.bib-year { font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); padding-top: 2px; }
+.research-row:last-child { border-bottom: none; }
+
+.bib-year { font-family: var(--font-mono); font-size: 14px; color: var(--tone-color, var(--text-muted)); padding-top: 2px; }
 .bib-content { display: flex; flex-direction: column; gap: 6px; }
-.bib-venue { font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink); }
+.bib-venue { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--tone-color, var(--accent-ink)); }
 .bib-title { font-size: 17px; font-weight: 500; line-height: 1.4; color: var(--text-primary); }
 .bib-abstract { font-size: 14px; line-height: 1.55; color: var(--text-secondary); max-width: 66ch; }
 
 .dossier-link-doi {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   white-space: nowrap;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--border-hairline);
-  transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-inset);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--inset-highlight);
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
 }
 
-.dossier-link-doi:hover { color: var(--text-primary); border-color: var(--accent); }
+.dossier-link-doi:hover { background: var(--bg-elevated); border-color: var(--tone-bar, var(--accent)); }
 
 /* ==========================================================================
-   07. CREDENTIALS — EDITORIAL TWO-COLUMN LEDGER
+   07. CREDENTIALS — FROSTED LIQUID GLASS TWO-COLUMN LEDGER
    ========================================================================== */
+
+.creds-glass-sheet {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+}
 
 .credentials-two-col {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px 40px;
-  border-top: 1px solid var(--border-hairline);
-  padding-top: 24px;
+  gap: 16px 32px;
 }
 
 .cred-row {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 16px 0 16px 16px;
-  border-left: 2px solid var(--border-hairline);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1px solid var(--glass-border);
+  border-left: 3px solid var(--tone-bar, var(--border-hairline));
 }
-
-.cred-row-primary { border-left-color: var(--accent); }
 
 .cred-head-line {
   display: flex;
@@ -1321,19 +1363,19 @@ html[data-theme="light"] .workbench-dots span {
 }
 
 .cred-title { font-size: 15px; font-weight: 500; color: var(--text-primary); }
-.cred-meta-right { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.cred-meta-right { font-family: var(--font-mono); font-size: 12px; color: var(--tone-color, var(--text-muted)); white-space: nowrap; }
 .cred-scope { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
 
 /* ==========================================================================
-   08. CONTACT TERMINAL & FOOTER (LIQUID GLASS CARD)
+   08. CONTACT TERMINAL & GLASS FOOTER
    ========================================================================== */
 
 .contact-band {
-  background: var(--glass-workbench-bg);
+  background: var(--glass-strong-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: 32px;
   box-shadow: var(--glass-specular), var(--glass-shadow);
   display: grid;
@@ -1347,12 +1389,12 @@ html[data-theme="light"] .workbench-dots span {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 40px;
-  padding: 0 16px;
+  height: 42px;
+  padding: 0 18px;
   background: var(--bg-inset);
   border: 1px solid var(--glass-border);
   box-shadow: var(--inset-highlight);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 12px;
@@ -1360,23 +1402,18 @@ html[data-theme="light"] .workbench-dots span {
   transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
 }
 
-.dossier-email-pill svg { color: var(--text-muted); flex-shrink: 0; }
+.dossier-email-pill svg { color: var(--accent-ink); flex-shrink: 0; }
 .dossier-email-pill:hover { border-color: var(--glass-border-hover); background: var(--bg-elevated); }
 .dossier-email-pill.copied { border-color: var(--accent-border); background: var(--accent-soft); }
 
 .copy-hint {
   font-size: 11px;
-  color: var(--accent-ink);
+  color: var(--accent-2);
   padding-left: 10px;
   border-left: 1px solid var(--border-hairline);
 }
 
-.contact-actions-col {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: flex-start;
-}
+.contact-actions-col { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 
 .dossier-contact-actions {
   display: flex;
@@ -1389,20 +1426,25 @@ html[data-theme="light"] .workbench-dots span {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 10px;
 }
 
 .dossier-footer {
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-hairline);
+  margin-top: 24px;
+  padding: 16px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ==========================================================================
@@ -1412,15 +1454,13 @@ html[data-theme="light"] .workbench-dots span {
 @media (max-width: 960px) {
   .dossier-container,
   .hero-stage-inner {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
-  .hero-art-dark { opacity: 0.56; }
-  html[data-theme="light"] .hero-art-light { opacity: 0.60; }
+  .hero-glass-card { max-width: 100%; }
 
   .workbench-kpi-bar { grid-template-columns: repeat(2, 1fr); }
-
   .workbench-kpi-cell:nth-child(2n) { border-right: none; }
   .workbench-kpi-cell:nth-child(-n+2) { border-bottom: 1px solid var(--border-hairline); }
 
@@ -1430,16 +1470,11 @@ html[data-theme="light"] .workbench-dots span {
   .exp-asymmetric-grid,
   .contact-band {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
   }
 
-  .workbench-pane {
-    border-right: none;
-    border-bottom: 1px solid var(--border-hairline);
-  }
-
+  .workbench-pane { border-right: none; border-bottom: 1px solid var(--border-hairline); }
   .workbench-pane:last-child { border-bottom: none; }
-
   .exp-sticky-rail { position: static; }
 
   .arch-flow-grid,
@@ -1462,32 +1497,19 @@ html[data-theme="light"] .workbench-dots span {
 }
 
 @media (max-width: 640px) {
+  .dossier-root {
+    padding-top: calc(64px + 12px);
+  }
+
   .dossier-container,
   .hero-stage-inner {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
-  .hero-stage-inner { padding-top: 32px; }
-
-  .hero-art-layer { height: 300px; bottom: auto; }
-
-  .hero-art-img {
-    object-position: 82% top;
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 20%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 20%, transparent 100%);
-  }
-
-  .hero-art-scrim {
-    background: linear-gradient(to bottom, rgba(6, 10, 19, 0.40) 0%, var(--bg-canvas) 84%);
-  }
-
-  html[data-theme="light"] .hero-art-scrim {
-    background: linear-gradient(to bottom, rgba(238, 244, 248, 0.42) 0%, var(--bg-canvas) 84%);
-  }
-
-  .hero-upper-content { padding-bottom: 32px; }
-  .dossier-hero-lead { font-size: 16px; }
+  .hero-stage-inner { padding-top: 12px; gap: 16px; }
+  .hero-glass-card { padding: 20px; border-radius: var(--radius-lg); }
+  .dossier-hero-lead { font-size: 15px; }
   .workbench-chrome-right { display: none; }
 
   .workbench-kpi-bar,
@@ -1519,21 +1541,35 @@ html[data-theme="light"] .workbench-dots span {
     padding: 16px;
   }
 
-  .dossier-section { padding: 48px 0; }
-  .section-head-lockup { gap: 12px; }
+  .dossier-section { padding: 28px 0; }
+
+  .section-header-glass {
+    padding: 16px;
+    gap: 12px;
+    border-radius: var(--radius-md);
+  }
+
   .section-big-num { font-size: 32px; }
 
   .project-bento-card,
   .contact-band,
-  .arch-pipeline-card {
+  .arch-pipeline-card,
+  .skills-glass-sheet,
+  .exp-sticky-rail,
+  .timeline-entry-card,
+  .research-glass-list,
+  .creds-glass-sheet {
+    padding: 16px;
+  }
+
+  .dossier-footer {
+    border-radius: var(--radius-md);
     padding: 16px;
   }
 
   .repo-open-row { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
   .research-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
   .dossier-link-doi { grid-column: 1; }
-  .timeline-spine { padding-left: 20px; }
-  .timeline-node { left: -25px; }
 
   .dossier-hero-actions,
   .dossier-contact-actions {
