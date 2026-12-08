@@ -1098,6 +1098,7 @@
       points: [
         "Oct 2025 – Present · Cyber Security Analyst (IAM), Wipro Limited: Saviynt EIC RBAC & SoD policies, Workday-Okta JML provisioning, ServiceNow ITGC.",
         "Jun 2022 – Oct 2025 · Cyber Security Analyst (AppSec & DevSecOps), Wipro Limited: Checkmarx SAST reviews, CI/CD security gating, CEH v12 (2023) & Qualys VMDR (2024).",
+        "2023 – 2027 · Master of Technology (M.Tech · WILP), Birla Institute of Technology & Science (BITS Pilani) — Ongoing.",
         "2021 – 2023 · Published AI & Vision Researcher: 4 peer-reviewed Springer Nature & conference publications.",
         "2019 – 2022 · Bachelor of Computer Applications (BCA), Midnapore College (Autonomous) — 81.75%."
       ],
@@ -1201,7 +1202,7 @@
         "2023 · Springer Neural Comput. Appl. 35(21): Chaotic fitness-dependent quasi-reflected Aquila optimizer for superpixel WBC segmentation (DOI: 10.1007/s00521-023-08486-0).",
         "2022 · Springer CCIS Int. Symp. on AI: Concrete Crack Segmentation Using Histogram Based Fast Clustering and Morphological Operators (DOI: 10.1007/978-3-031-22485-0_28).",
         "2022 · Pleiades / Springer Pattern Recognition 32: Comparative study among clustering techniques for leaf segmentation in rosette plants (DOI: 10.1134/S1054661821040118).",
-        "2021 · Univ. of Maribor Press 7th Student CS Conf.: Leaf Segmentation of Rosette Plants using Rough K-Means in CIELab Color Space."
+        "2021 · Univ. of Maribor Press 7th Student CS Conf.: Leaf Segmentation of Rosette Plants using Rough K-Means in CIELab Color Space (DOI: 10.18690/978-961-286-516-0.5)."
       ],
       links: [
         { label: "Google Scholar profile", url: "https://scholar.google.com/citations?user=eT3-swYAAAAJ" },

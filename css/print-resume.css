@@ -24,7 +24,8 @@
   }
 
   .hero-stage,
-  .playground-section,
+  .shelf-stage,
+  .work-stage,
   .site-footer,
   .floating-capsule,
   .modal-backdrop,
@@ -34,8 +35,31 @@
 
   .print-resume-ledger {
     display: block !important;
-    color: #111827 !important;
+    color: #222222 !important;
+    border-left: 1px solid #d6d6d6;
+    border-right: 1px solid #d6d6d6;
+    padding: 0 14px;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .print-resume-ledger h1 {
+    background: #222222 !important;
+    color: #ffffff !important;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 16pt;
+    margin: 0 0 8px;
+  }
+
+  .print-resume-ledger h2 {
+    border-bottom: 1px solid #d6d6d6;
+    padding-bottom: 3px;
+    margin: 12px -14px 6px;
+    padding-left: 14px;
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #ed7454 !important;
   }
 
   .print-header {
