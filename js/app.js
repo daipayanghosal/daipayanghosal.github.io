@@ -353,7 +353,7 @@
     if (panelPlay) panelPlay.hidden = !isPlay;
     if (metaHint) {
       metaHint.textContent = isPlay
-        ? "6 unencrypted side quests"
+        ? "8 unencrypted side quests"
         : "8 shipped systems & credentials";
     }
   }

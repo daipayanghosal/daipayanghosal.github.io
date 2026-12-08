@@ -780,7 +780,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 1px 9px;
+  padding: 2px 9px;
   border-radius: 8px;
   background: #f4f4f5;
   border: 1px solid var(--border-hairline);
@@ -788,6 +788,31 @@ button {
   font-weight: 500;
   color: var(--ink-strong);
   vertical-align: 1px;
+}
+
+.inline-badge-chip img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.brand-logo-marquee {
+  height: 18px;
+  width: auto;
+  max-width: 56px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .inline-badge-chip.is-wipro {
@@ -883,17 +908,18 @@ button {
 
 .marquee-item {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13.5px;
   letter-spacing: 0.03em;
   display: inline-flex;
   align-items: center;
-  gap: 28px;
+  gap: 8px;
 }
 
 .marquee-item::after {
   content: "/";
   color: rgba(24, 24, 27, 0.35);
   font-weight: 400;
+  margin-left: 16px;
 }
 
 @keyframes marquee-scroll {
