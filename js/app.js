@@ -357,9 +357,9 @@
   if (ballField && ballEl && shadowEl) {
     const quips = [
       "ghatal maidan mid-field energy.",
-      "clean tackles & zero unauthorized logins.",
+      "top-bins free kick incoming.",
       "i have a bright future. behind a paywall.",
-      "drag and throw the ball across the card!"
+      "grab and throw the ball across the card!"
     ];
     let quipIdx = 0;
 
@@ -594,7 +594,7 @@
     if (panelPlay) panelPlay.hidden = !isPlay;
     if (metaHint) {
       metaHint.textContent = isPlay
-        ? "8 unencrypted side quests"
+        ? "8 side quests & unfiltered chaos"
         : "8 shipped systems & credentials";
     }
   }
@@ -622,10 +622,10 @@
   const promoBtn = document.getElementById("btn-paywall-promo");
   if (promoBtn) {
     const promoStates = [
-      "status: 402 payment required",
+      "declined: spent it all on biriyani and coffee",
       "error: promo code CHAI_PLZ expired in 2012",
-      "error: wallet currently encrypted too",
-      "hint: send offer letter to bypass paywall"
+      "free trial expired before i learned to play wonderwall",
+      "please insert two plates of fuchka to unlock"
     ];
     let pIdx = 0;
     promoBtn.addEventListener("click", function () {
@@ -638,10 +638,10 @@
   const bruteOut = document.getElementById("encrypted-terminal-out");
   if (bruteBtn && bruteOut) {
     const attempts = [
-      "> trying passphrase 'chai_biscuit'... failed (padding oracle)",
-      "> trying passphrase 'ctrl_alt_del'... failed (access denied)",
-      "> trying passphrase 'sunday_football'... partial key accepted",
-      "> result: still encrypted. vibes intact."
+      "step 1: make chai. step 2: drop guitar pick inside the acoustic hole.",
+      "status: still nocturnal, surviving solely on vibes and deadlines.",
+      "spoiler: nobody actually knows what they are doing past Tuesday.",
+      "agenda updated: sunday football + arguing about hogwarts houses."
     ];
     let bIdx = 0;
     bruteBtn.addEventListener("click", function () {
