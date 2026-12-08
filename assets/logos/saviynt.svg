@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Saviynt">
-  <defs>
-    <linearGradient id="savGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6D28FE"/>
-      <stop offset="100%" stop-color="#F5822A"/>
-    </linearGradient>
-  </defs>
-  <path fill="url(#savGrad)" d="M12 1.5L21 6.7v10.6L12 22.5 3 17.3V6.7L12 1.5zm0 3.2L6.2 8.1v3.7l5.8-3.3 5.8 3.3V8.1L12 4.7zm0 7.1l-5.8 3.3v1.1L12 19.5l5.8-3.3v-1.1L12 11.8z"/>
-</svg>

@@ -53,7 +53,7 @@
         "about": { "@id": "https://daipayanghosal.github.io/#person" },
         "mainEntity": { "@id": "https://daipayanghosal.github.io/#person" },
         "dateCreated": "2023-01-01T00:00:00+05:30",
-        "dateModified": "2026-12-08T23:40:00+05:30"
+        "dateModified": "2026-12-09T00:00:00+05:30"
       },
       {
         "@type": "Person",
@@ -152,7 +152,6 @@
       <div class="hero-backdrop-scrim"></div>
     </div>
 
-    <!-- Minimal Backdrop Switcher Bar -->
     <header class="stage-top-bar">
       <div class="stage-brand-badge">
         <span class="stage-status-dot" aria-hidden="true"></span>
@@ -187,22 +186,30 @@
       </div>
     </header>
 
-    <!-- Resizable Split Workspace -->
     <div class="hero-split-grid" id="hero-split-grid">
 
-      <!-- LEFT COLUMN: INTERACTIVE WHATSAPP CHAT -->
+      <!-- LEFT COLUMN: WHATSAPP INTERACTIVE CHAT -->
       <aside class="chat-panel" id="chat-panel" aria-label="Interactive chat with Daipayan">
         <div class="chat-stream" id="chat-stream">
           <div class="chat-row is-out">
-            <button type="button" class="chat-react-btn" id="btn-chat-react" title="React to message" aria-label="React to message">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-                <line x1="9" y1="9" x2="9.01" y2="9"></line>
-                <line x1="15" y1="9" x2="15.01" y2="9"></line>
-              </svg>
-            </button>
-            <div class="chat-bubble">
+            <div class="chat-react-wrap">
+              <div class="chat-picker" id="chat-picker" role="menu" aria-label="Pick reaction">
+                <button type="button" class="picker-emoji-btn" role="menuitem">👍</button>
+                <button type="button" class="picker-emoji-btn" role="menuitem">❤️</button>
+                <button type="button" class="picker-emoji-btn" role="menuitem">😂</button>
+                <button type="button" class="picker-emoji-btn" role="menuitem">🤯</button>
+                <button type="button" class="picker-emoji-btn" role="menuitem">🔥</button>
+              </div>
+              <button type="button" class="chat-react-btn" id="btn-chat-react" title="React to message" aria-label="React to message">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                  <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                  <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="chat-bubble" id="first-out-bubble">
               <span>wyd</span>
               <span class="chat-bubble-meta">
                 22:45
@@ -232,7 +239,7 @@
             </div>
           </div>
 
-          <!-- Resume PDF Preview & Direct Download -->
+          <!-- Resume PDF Preview & Download -->
           <div class="chat-row is-in">
             <div class="chat-bubble chat-bubble-doc">
               <div class="doc-preview-sheet" aria-hidden="true">
@@ -288,16 +295,14 @@
           </div>
         </div>
 
-        <!-- Clickable Prompt Chips -->
         <div class="chat-prompt-rail" aria-label="Quick chat questions">
-          <button type="button" class="chat-prompt-chip is-primary" data-prompt="about">know more about me</button>
+          <button type="button" class="chat-prompt-chip" data-prompt="about">know more about me</button>
           <button type="button" class="chat-prompt-chip" data-prompt="joke">tell a joke</button>
           <button type="button" class="chat-prompt-chip" data-prompt="kahon">@kahonstory?</button>
           <button type="button" class="chat-prompt-chip" data-prompt="cert">certs</button>
           <button type="button" class="chat-prompt-chip" data-prompt="backdrop">next backdrop</button>
         </div>
 
-        <!-- Bottom Composer -->
         <form class="chat-composer" id="chat-composer">
           <label for="chat-input" class="sr-only">Write a quick email to Daipayan</label>
           <input
@@ -328,19 +333,27 @@
         <div class="split-resizer-bar" aria-hidden="true"></div>
       </div>
 
-      <!-- RIGHT COLUMN: WHITE EDITORIAL BIO SHEET -->
+      <!-- RIGHT COLUMN: WHITE BIO CARD + OFFICIAL INLINE LOGOS + PHYSICS FOOTBALL + TICKER -->
       <main class="bio-card" id="bio-card">
         <div class="bio-card-body">
           <div class="bio-top-row">
-            <div class="bio-portrait-wrap">
-              <div class="bio-portrait-frame">
-                <img
-                  src="assets/profile-card.webp"
-                  alt="Portrait of Daipayan Ghosal wearing glasses and a cream jacket"
-                  class="bio-portrait-img"
-                  width="640"
-                  height="640"
-                />
+            <div class="selfie-box" tabindex="0">
+              <div class="selfie-stars-wrap">
+                <svg class="selfie-star selfie-star--pink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 1l2.8 7.5L22 12l-7.2 3.5L12 23l-2.8-7.5L2 12l7.2-3.5L12 1z"/>
+                </svg>
+                <svg class="selfie-star selfie-star--gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.2 6.8H21l-5.5 4 2.1 6.8-5.6-4.1-5.6 4.1 2.1-6.8-5.5-4h6.8L12 2z"/>
+                </svg>
+                <div class="bio-portrait-frame">
+                  <img
+                    src="assets/profile-card.webp"
+                    alt="Portrait of Daipayan Ghosal wearing glasses and a cream jacket"
+                    class="bio-portrait-img"
+                    width="640"
+                    height="640"
+                  />
+                </div>
               </div>
               <a href="https://www.instagram.com/awjana.uronto.bostu/" target="_blank" rel="noopener" class="bio-handle-tag">@awjana.uronto.bostu</a>
             </div>
@@ -360,21 +373,21 @@
             </p>
 
             <p>
-              before i guarded cloud identities, i was a kid prying open <strong>broken PCs</strong>, modding <strong>games</strong>,
-              following <span class="inline-badge-chip"><img src="assets/logos/pogomad.svg" alt="" /> POGO M.A.D</span> &amp; <strong>Oswald</strong>, and endlessly debating
-              <span class="inline-badge-chip"><img src="assets/icons/slytherin-emblem.svg" alt="" /> Harry Potter</span>,
-              <span class="inline-badge-chip"><img src="assets/icons/powerrangers-emblem.svg" alt="" /> Power Rangers</span>,
-              <span class="inline-badge-chip"><img src="assets/icons/marvel-emblem.svg" alt="" /> Avengers</span> &amp;
-              <span class="inline-badge-chip"><img src="assets/icons/barca-crest.svg" alt="" /> football</span>.
+              before i guarded identities, i was a kid prying open <strong>broken PCs</strong>, modding <strong>games</strong>,
+              following <span class="inline-logo-sticker is-tall" title="POGO"><img src="assets/logos/pogo-official.svg" alt="POGO" /></span> <strong>M.A.D</strong> &amp; <strong>Oswald</strong>, and endlessly debating
+              <span class="nowrap-logo"><span class="inline-logo-sticker is-tall" title="Harry Potter"><img src="assets/logos/harrypotter-official.svg" alt="Harry Potter" /></span>,</span>
+              <span class="nowrap-logo"><span class="inline-logo-sticker is-tall" title="Power Rangers"><img src="assets/logos/powerrangers-official.svg" alt="Power Rangers" /></span>,</span>
+              <span class="inline-logo-sticker" title="Avengers"><img src="assets/logos/avengers-official.svg" alt="Avengers" /></span> &amp;
+              <strong>football</strong> <span class="inline-logo-sticker" title="FC Barcelona"><img src="assets/logos/fcbarca-official.png" alt="FC Barcelona" /></span>.
             </p>
 
             <p>
               these days, i untangle <strong>enterprise IAM &amp; AppSec</strong> at
-              <span class="inline-badge-chip is-wipro"><img src="assets/logos/wipro-brand.svg" alt="Wipro" style="width: auto; height: 15px;" /> wipro</span> — wiring
-              <span class="inline-badge-chip"><img src="assets/logos/saviynt.svg" alt="" /> Saviynt EIC</span>,
-              <span class="inline-badge-chip"><img src="assets/logos/okta.svg" alt="" /> Okta JML</span>,
-              <span class="inline-badge-chip"><img src="assets/logos/checkmarx.svg" alt="" /> Checkmarx</span> &amp; <strong>LLM guardrails</strong>, plus midnight stories at
-              <a href="https://kahonstory.com" target="_blank" rel="noopener" class="inline-badge-chip is-kahon"><img src="assets/logos/kahon.svg" alt="" /> @kahonstory</a>.
+              <span class="inline-logo-sticker is-tall" title="Wipro"><img src="assets/logos/wipro-brand.svg" alt="Wipro" /></span> — wiring
+              <span class="nowrap-logo"><span class="inline-logo-sticker is-wordmark" title="Saviynt"><img src="assets/logos/saviynt-official.svg" alt="Saviynt" /></span>,</span>
+              <span class="inline-logo-sticker is-wordmark" title="Okta"><img src="assets/logos/okta-official.svg" alt="Okta" /></span> &amp;
+              <span class="nowrap-logo"><span class="inline-logo-sticker is-wordmark" title="Checkmarx"><img src="assets/logos/checkmarx-official.svg" alt="Checkmarx" /></span>,</span> plus hardening <strong>LLM guardrails</strong> &amp; midnight stories at
+              <a href="https://kahonstory.com" target="_blank" rel="noopener" class="inline-kahon-tag"><img src="assets/logos/kahon-official.png" alt="" /><span>@kahonstory</span></a>.
             </p>
 
             <p>
@@ -384,38 +397,49 @@
           </div>
         </div>
 
-        <!-- Corner Vintage Leather Football Prop -->
-        <button
-          type="button"
-          class="bio-corner-prop"
-          id="prop-football"
-          title="Kick the football"
-          aria-label="Playful vintage leather football prop"
-        >
-          <img src="assets/prop-football.png" alt="Vintage brown leather football" />
-        </button>
+        <!-- Physics Field for Draggable / Tossable Vintage Football -->
+        <div class="ball-field" id="ball-field">
+          <div class="ball-shadow" id="ball-shadow" aria-hidden="true"></div>
+          <div
+            class="ball"
+            id="prop-football"
+            role="button"
+            tabindex="0"
+            title="Grab and toss or click to kick"
+            aria-label="Interactive physics leather football"
+          >
+            <img src="assets/prop-football.png" alt="Vintage brown leather football" draggable="false" />
+          </div>
+        </div>
 
-        <!-- Canary Yellow Marquee Strip with Genuine Brand Logos -->
+        <!-- Canary Yellow Ticker: Pure Official Logos + Pointer Grab Momentum -->
         <div class="marquee-bar" aria-label="Organizations and credentials ticker">
           <div class="marquee-prefix">WORKED WITH</div>
-          <div class="marquee-viewport">
-            <div class="marquee-track">
-              <span class="marquee-item"><img src="assets/logos/wipro-brand.svg" alt="" class="brand-logo-marquee" /><span>WIPRO LIMITED</span></span>
-              <span class="marquee-item"><img src="assets/logos/saviynt.svg" alt="" class="brand-logo" /><span>SAVIYNT EIC</span></span>
-              <span class="marquee-item"><img src="assets/logos/okta.svg" alt="" class="brand-logo" /><span>OKTA IAM</span></span>
-              <span class="marquee-item"><img src="assets/logos/qualys.svg" alt="" class="brand-logo" /><span>QUALYS VMDR</span></span>
-              <span class="marquee-item"><img src="assets/logos/eccouncil.svg" alt="" class="brand-logo" /><span>EC-COUNCIL CEH v12</span></span>
-              <span class="marquee-item"><img src="assets/logos/microsoft.svg" alt="" class="brand-logo" /><span>MICROSOFT SC-200</span></span>
-              <span class="marquee-item"><img src="assets/logos/springer.svg" alt="" class="brand-logo" /><span>SPRINGER RESEARCH</span></span>
-              <span class="marquee-item"><img src="assets/logos/kahon.svg" alt="" class="brand-logo" /><span>KAHON AUDIO</span></span>
-              <span class="marquee-item"><img src="assets/logos/wipro-brand.svg" alt="" class="brand-logo-marquee" /><span>WIPRO LIMITED</span></span>
-              <span class="marquee-item"><img src="assets/logos/saviynt.svg" alt="" class="brand-logo" /><span>SAVIYNT EIC</span></span>
-              <span class="marquee-item"><img src="assets/logos/okta.svg" alt="" class="brand-logo" /><span>OKTA IAM</span></span>
-              <span class="marquee-item"><img src="assets/logos/qualys.svg" alt="" class="brand-logo" /><span>QUALYS VMDR</span></span>
-              <span class="marquee-item"><img src="assets/logos/eccouncil.svg" alt="" class="brand-logo" /><span>EC-COUNCIL CEH v12</span></span>
-              <span class="marquee-item"><img src="assets/logos/microsoft.svg" alt="" class="brand-logo" /><span>MICROSOFT SC-200</span></span>
-              <span class="marquee-item"><img src="assets/logos/springer.svg" alt="" class="brand-logo" /><span>SPRINGER RESEARCH</span></span>
-              <span class="marquee-item"><img src="assets/logos/kahon.svg" alt="" class="brand-logo" /><span>KAHON AUDIO</span></span>
+          <div class="marquee-viewport" id="marquee-viewport">
+            <div class="marquee-track" id="marquee-track">
+              <img src="assets/logos/wipro-brand.svg" alt="Wipro Limited" class="ticker-logo is-tall" draggable="false" />
+              <img src="assets/logos/saviynt-official.svg" alt="Saviynt" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/okta-official.svg" alt="Okta" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/qualys-official.svg" alt="Qualys" class="ticker-logo" draggable="false" />
+              <img src="assets/logos/eccouncil-official.png" alt="EC-Council" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/microsoft-official.svg" alt="Microsoft" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/workday-official.svg" alt="Workday" class="ticker-logo is-tall" draggable="false" />
+              <img src="assets/logos/servicenow-brand.svg" alt="ServiceNow" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/checkmarx-official.svg" alt="Checkmarx" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/springer-official.svg" alt="Springer Nature" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/kahon-official.png" alt="Kahon Story" class="ticker-logo is-kahon" draggable="false" />
+
+              <img src="assets/logos/wipro-brand.svg" alt="" aria-hidden="true" class="ticker-logo is-tall" draggable="false" />
+              <img src="assets/logos/saviynt-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/okta-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/qualys-official.svg" alt="" aria-hidden="true" class="ticker-logo" draggable="false" />
+              <img src="assets/logos/eccouncil-official.png" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/microsoft-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/workday-official.svg" alt="" aria-hidden="true" class="ticker-logo is-tall" draggable="false" />
+              <img src="assets/logos/servicenow-brand.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/checkmarx-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/springer-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
+              <img src="assets/logos/kahon-official.png" alt="" aria-hidden="true" class="ticker-logo is-kahon" draggable="false" />
             </div>
           </div>
         </div>
@@ -424,7 +448,7 @@
   </section>
 
   <!-- ========================================================================
-       BELOW THE FOLD: ALL WORK <-> SOME PLAY SWITCHER & BENTO PLAYGROUND
+       BELOW THE FOLD: ALL WORK <-> SOME PLAY JOYSTICK LEVER SWITCHER
        ======================================================================== -->
   <section class="playground-section" id="workspace" aria-label="Selected work and side quests">
     <div class="mode-switcher-bar">
@@ -433,13 +457,21 @@
 
         <button
           type="button"
-          class="arcade-switch"
+          class="pin-switch"
           id="arcade-toggle"
           aria-pressed="false"
           aria-label="Switch between all work and some play"
         >
-          <span class="arcade-track-slot" aria-hidden="true"></span>
-          <span class="arcade-stick-knob" aria-hidden="true"></span>
+          <svg viewBox="0 0 76 48" fill="none" aria-hidden="true">
+            <rect x="6" y="34" width="64" height="10" rx="5" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="1.5" />
+            <rect x="18" y="37" width="40" height="4" rx="2" fill="#27272A" />
+            <g class="pin-lever-group">
+              <line x1="38" y1="36" x2="38" y2="12" stroke="#52525B" stroke-width="4" stroke-linecap="round" />
+              <circle class="pin-knob-ping" cx="38" cy="10" r="9" fill="none" stroke="#8B5CF6" stroke-width="1.6" />
+              <circle cx="38" cy="10" r="8.5" fill="#E11D48" stroke="#9F1239" stroke-width="1.2" />
+              <circle cx="35.5" cy="7.5" r="2.2" fill="#FDA4AF" />
+            </g>
+          </svg>
         </button>
 
         <button type="button" class="mode-label-btn is-play" id="btn-tab-play">some play</button>
@@ -452,11 +484,11 @@
     <div class="bento-panel" id="panel-work">
       <div class="bento-grid">
 
-        <!-- 1. VulnInvestigator (Wide Feature Card) -->
+        <!-- 1. VulnInvestigator -->
         <article class="work-card is-wide" data-modal="vulninvestigator" tabindex="0">
           <div>
             <div class="work-card-head">
-              <span class="work-tag"><span class="work-dot" aria-hidden="true"></span><img src="assets/logos/googlegemini.svg" alt="" class="brand-logo" /><span>Threat intelligence</span></span>
+              <span class="work-tag"><span class="work-dot" aria-hidden="true"></span><img src="assets/logos/googlegemini.svg" alt="" class="brand-chip-img is-sq" /><span>Threat intelligence</span></span>
               <span class="work-tag">2025 – 2026</span>
             </div>
             <h2 class="work-title">VulnInvestigator</h2>
@@ -465,14 +497,14 @@
             </p>
             <div class="work-footer" style="margin-top: 16px;">
               <div class="work-stack-pills">
-                <span class="work-stack-item"><img src="assets/logos/react.svg" alt="" class="brand-logo" />React</span>
-                <span class="work-stack-item"><img src="assets/logos/typescript.svg" alt="" class="brand-logo" />TS</span>
-                <span class="work-stack-item"><img src="assets/logos/python.svg" alt="" class="brand-logo" />Python</span>
-                <span class="work-stack-item"><img src="assets/logos/googlegemini.svg" alt="" class="brand-logo" />Gemini</span>
+                <span class="work-stack-item"><img src="assets/logos/react.svg" alt="" class="brand-chip-img is-sq" />React</span>
+                <span class="work-stack-item"><img src="assets/logos/typescript.svg" alt="" class="brand-chip-img is-sq" />TS</span>
+                <span class="work-stack-item"><img src="assets/logos/python.svg" alt="" class="brand-chip-img is-sq" />Python</span>
+                <span class="work-stack-item"><img src="assets/logos/googlegemini.svg" alt="" class="brand-chip-img is-sq" />Gemini</span>
               </div>
               <div class="work-links">
                 <a href="https://daipayanghosal.github.io/VulnInvestigator/" target="_blank" rel="noopener" class="mini-link-btn">Live app</a>
-                <a href="https://github.com/daipayanghosal/VulnInvestigator" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/github.svg" alt="" class="brand-logo" />GitHub</a>
+                <a href="https://github.com/daipayanghosal/VulnInvestigator" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/github.svg" alt="" class="brand-chip-img is-sq" />GitHub</a>
               </div>
             </div>
           </div>
@@ -508,7 +540,7 @@
         <article class="work-card" data-modal="threat-lab" tabindex="0">
           <div>
             <div class="work-card-head">
-              <span class="work-tag"><img src="assets/logos/owasp.svg" alt="" class="brand-logo" /><span>AI Red &amp; Blue Team</span></span>
+              <span class="work-tag"><img src="assets/logos/owasp.svg" alt="" class="brand-chip-img is-sq" /><span>AI Red &amp; Blue Team</span></span>
               <span class="work-tag">OWASP LLM Top 10</span>
             </div>
             <h2 class="work-title">LLM Adversarial Threat Lab</h2>
@@ -534,12 +566,12 @@
 
           <div class="work-footer">
             <div class="work-stack-pills">
-              <span class="work-stack-item"><img src="assets/logos/python.svg" alt="" class="brand-logo" />Python</span>
-              <span class="work-stack-item"><img src="assets/logos/fastapi.svg" alt="" class="brand-logo" />FastAPI</span>
-              <span class="work-stack-item"><img src="assets/logos/react.svg" alt="" class="brand-logo" />React</span>
+              <span class="work-stack-item"><img src="assets/logos/python.svg" alt="" class="brand-chip-img is-sq" />Python</span>
+              <span class="work-stack-item"><img src="assets/logos/fastapi.svg" alt="" class="brand-chip-img is-sq" />FastAPI</span>
+              <span class="work-stack-item"><img src="assets/logos/react.svg" alt="" class="brand-chip-img is-sq" />React</span>
             </div>
             <div class="work-links">
-              <a href="https://github.com/daipayanghosal/llm-adversarial-threat-lab" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/github.svg" alt="" class="brand-logo" />GitHub</a>
+              <a href="https://github.com/daipayanghosal/llm-adversarial-threat-lab" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/github.svg" alt="" class="brand-chip-img is-sq" />GitHub</a>
             </div>
           </div>
         </article>
@@ -548,7 +580,7 @@
         <article class="work-card" data-modal="wipro-iam" tabindex="0">
           <div>
             <div class="work-card-head">
-              <span class="work-tag"><span class="work-dot" aria-hidden="true"></span><img src="assets/logos/wipro-brand.svg" alt="" style="width: auto; height: 14px;" /><span>Wipro Limited</span></span>
+              <span class="work-tag"><span class="work-dot" aria-hidden="true"></span><img src="assets/logos/wipro-brand.svg" alt="Wipro" class="brand-chip-img" /></span>
               <span class="work-tag">Oct 2025 – Present</span>
             </div>
             <h2 class="work-title">Enterprise IAM &amp; IGA Architecture</h2>
@@ -560,16 +592,16 @@
           <div class="mockup-surface" aria-hidden="true">
             <div class="jml-flow-row">
               <div class="jml-box">
-                <div class="jml-box-head"><img src="assets/logos/workday.svg" alt="" class="brand-logo" /><strong>Workday HR</strong></div>
+                <div class="jml-box-head"><img src="assets/logos/workday-official.svg" alt="Workday" class="brand-chip-img" style="height: 20px;" /></div>
                 <span>JML events</span>
               </div>
               <div class="jml-box">
-                <div class="jml-box-head"><img src="assets/logos/saviynt.svg" alt="" class="brand-logo" /><strong>Saviynt EIC</strong></div>
+                <div class="jml-box-head"><img src="assets/logos/saviynt-official.svg" alt="Saviynt" class="brand-chip-img" style="height: 13px;" /></div>
                 <span>RBAC &amp; SoD</span>
               </div>
               <div class="jml-box">
-                <div class="jml-box-head"><img src="assets/logos/okta.svg" alt="" class="brand-logo" /><strong>Okta / SNOW</strong></div>
-                <span>ITGC trail</span>
+                <div class="jml-box-head"><img src="assets/logos/okta-official.svg" alt="Okta" class="brand-chip-img" style="height: 13px;" /></div>
+                <span>ITGC SNOW</span>
               </div>
             </div>
           </div>
@@ -584,7 +616,7 @@
         <article class="work-card" data-modal="wipro-appsec" tabindex="0">
           <div>
             <div class="work-card-head">
-              <span class="work-tag"><img src="assets/logos/wipro-brand.svg" alt="" style="width: auto; height: 14px;" /><span>Wipro Limited</span></span>
+              <span class="work-tag"><img src="assets/logos/wipro-brand.svg" alt="Wipro" class="brand-chip-img" /></span>
               <span class="work-tag">Jun 2022 – Oct 2025</span>
             </div>
             <h2 class="work-title">AppSec, Checkmarx SAST &amp; DevSecOps</h2>
@@ -596,9 +628,9 @@
           <div class="mockup-surface" aria-hidden="true">
             <div class="mockup-bar"><span>SDLC delivery gate</span><span>CI/CD verified</span></div>
             <div class="cred-chip-cloud">
-              <span class="cred-chip"><img src="assets/logos/checkmarx.svg" alt="" class="brand-logo" />Checkmarx SAST</span>
-              <span class="cred-chip"><img src="assets/logos/qualys.svg" alt="" class="brand-logo" />Qualys VMDR</span>
-              <span class="cred-chip"><img src="assets/logos/servicenow-brand.svg" alt="" style="width: auto; height: 11px;" />ITGC &amp; SOP</span>
+              <span class="cred-chip"><img src="assets/logos/checkmarx-official.svg" alt="Checkmarx" class="brand-chip-img" style="height: 12px;" /></span>
+              <span class="cred-chip"><img src="assets/logos/qualys-official.svg" alt="Qualys" class="brand-chip-img" /></span>
+              <span class="cred-chip"><img src="assets/logos/servicenow-brand.svg" alt="ServiceNow" class="brand-chip-img" style="height: 11px;" /></span>
             </div>
           </div>
 
@@ -612,7 +644,7 @@
         <article class="work-card" data-modal="kahon" tabindex="0">
           <div>
             <div class="work-card-head">
-              <span class="work-tag"><span class="work-dot" aria-hidden="true"></span><img src="assets/logos/kahon.svg" alt="" class="brand-logo" /><span>Audio story player</span></span>
+              <span class="work-tag"><span class="work-dot" aria-hidden="true"></span><img src="assets/logos/kahon-official.png" alt="" class="brand-chip-img is-kahon" /><span>Audio story player</span></span>
               <span class="work-tag">@kahonstory</span>
             </div>
             <h2 class="work-title">Kahon Audio Sanctuary</h2>
@@ -624,7 +656,7 @@
           <div class="mockup-audio-player" aria-hidden="true">
             <div class="audio-header-row">
               <div style="display:flex; align-items:center; gap:10px;">
-                <img src="assets/logos/kahon.svg" alt="" style="width: 36px; height: 36px; border-radius: 10px;" />
+                <img src="assets/logos/kahon-official.png" alt="" style="width: 36px; height: 36px; border-radius: 10px; object-fit: cover;" />
                 <div>
                   <div style="font-size:13px; font-weight:600;">@kahonstory archive stream</div>
                   <div style="font-size:11px; color:#a1a1aa;">280+ stories · 39 playlists · 540+ hrs</div>
@@ -637,13 +669,13 @@
 
           <div class="work-footer">
             <div class="work-stack-pills">
-              <span class="work-stack-item"><img src="assets/logos/react.svg" alt="" class="brand-logo" />React</span>
-              <span class="work-stack-item"><img src="assets/logos/typescript.svg" alt="" class="brand-logo" />TS</span>
-              <span class="work-stack-item"><img src="assets/logos/python.svg" alt="" class="brand-logo" />Python</span>
+              <span class="work-stack-item"><img src="assets/logos/react.svg" alt="" class="brand-chip-img is-sq" />React</span>
+              <span class="work-stack-item"><img src="assets/logos/typescript.svg" alt="" class="brand-chip-img is-sq" />TS</span>
+              <span class="work-stack-item"><img src="assets/logos/python.svg" alt="" class="brand-chip-img is-sq" />Python</span>
             </div>
             <div class="work-links">
-              <a href="https://kahonstory.com" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/kahon.svg" alt="" class="brand-logo" />kahonstory</a>
-              <a href="https://www.youtube.com/@kahonstory" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/youtube.svg" alt="" class="brand-logo" />YouTube</a>
+              <a href="https://kahonstory.com" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/kahon-official.png" alt="" class="brand-chip-img is-kahon" />kahonstory</a>
+              <a href="https://www.youtube.com/@kahonstory" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/youtube.svg" alt="" class="brand-chip-img is-sq" />YouTube</a>
             </div>
           </div>
         </article>
@@ -652,7 +684,7 @@
         <article class="work-card" data-modal="nirvanair" tabindex="0">
           <div>
             <div class="work-card-head">
-              <span class="work-tag"><span class="work-dot" aria-hidden="true"></span><img src="assets/logos/googlegemini.svg" alt="" class="brand-logo" /><span>GenAI Challenge</span></span>
+              <span class="work-tag"><span class="work-dot" aria-hidden="true"></span><img src="assets/logos/googlegemini.svg" alt="" class="brand-chip-img is-sq" /><span>GenAI Challenge</span></span>
               <span class="work-tag">46 tests passing</span>
             </div>
             <h2 class="work-title">NirvanAir</h2>
@@ -672,12 +704,12 @@
 
           <div class="work-footer">
             <div class="work-stack-pills">
-              <span class="work-stack-item"><img src="assets/logos/react.svg" alt="" class="brand-logo" />React</span>
-              <span class="work-stack-item"><img src="assets/logos/fastapi.svg" alt="" class="brand-logo" />FastAPI</span>
+              <span class="work-stack-item"><img src="assets/logos/react.svg" alt="" class="brand-chip-img is-sq" />React</span>
+              <span class="work-stack-item"><img src="assets/logos/fastapi.svg" alt="" class="brand-chip-img is-sq" />FastAPI</span>
             </div>
             <div class="work-links">
               <a href="https://daipayanghosal.github.io/NirvanAir/" target="_blank" rel="noopener" class="mini-link-btn">Live app</a>
-              <a href="https://github.com/daipayanghosal/NirvanAir" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/github.svg" alt="" class="brand-logo" />GitHub</a>
+              <a href="https://github.com/daipayanghosal/NirvanAir" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/github.svg" alt="" class="brand-chip-img is-sq" />GitHub</a>
             </div>
           </div>
         </article>
@@ -686,8 +718,8 @@
         <article class="work-card" data-modal="chronocanvas" tabindex="0">
           <div>
             <div class="work-card-head">
-              <span class="work-tag"><img src="assets/logos/nextdotjs.svg" alt="" class="brand-logo" /><span>Multilingual editor</span></span>
-              <span class="work-tag"><img src="assets/logos/vercel.svg" alt="" class="brand-logo" /><span>Vercel</span></span>
+              <span class="work-tag"><img src="assets/logos/nextdotjs.svg" alt="" class="brand-chip-img is-sq" /><span>Multilingual editor</span></span>
+              <span class="work-tag"><img src="assets/logos/vercel.svg" alt="" class="brand-chip-img is-sq" /><span>Vercel</span></span>
             </div>
             <h2 class="work-title">ChronoCanvas</h2>
             <p class="work-desc">
@@ -704,12 +736,12 @@
 
           <div class="work-footer">
             <div class="work-stack-pills">
-              <span class="work-stack-item"><img src="assets/logos/nextdotjs.svg" alt="" class="brand-logo" />Next.js</span>
-              <span class="work-stack-item"><img src="assets/logos/typescript.svg" alt="" class="brand-logo" />TS</span>
+              <span class="work-stack-item"><img src="assets/logos/nextdotjs.svg" alt="" class="brand-chip-img is-sq" />Next.js</span>
+              <span class="work-stack-item"><img src="assets/logos/typescript.svg" alt="" class="brand-chip-img is-sq" />TS</span>
             </div>
             <div class="work-links">
               <a href="https://studio-beta-nine-42.vercel.app" target="_blank" rel="noopener" class="mini-link-btn">Live app</a>
-              <a href="https://github.com/daipayanghosal/studio" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/github.svg" alt="" class="brand-logo" />GitHub</a>
+              <a href="https://github.com/daipayanghosal/studio" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/github.svg" alt="" class="brand-chip-img is-sq" />GitHub</a>
             </div>
           </div>
         </article>
@@ -718,7 +750,7 @@
         <article class="work-card" data-modal="research" tabindex="0">
           <div>
             <div class="work-card-head">
-              <span class="work-tag"><img src="assets/logos/springer.svg" alt="" class="brand-logo" /><span>Springer &amp; Certs</span></span>
+              <span class="work-tag"><img src="assets/logos/springer-official.svg" alt="Springer Nature" class="brand-chip-img" style="height: 11px;" /></span>
               <span class="work-tag">BCA 81.75%</span>
             </div>
             <h2 class="work-title">Published Research &amp; Credentials</h2>
@@ -729,19 +761,17 @@
 
           <div class="mockup-surface" aria-hidden="true">
             <div class="cred-chip-cloud">
-              <span class="cred-chip"><img src="assets/logos/saviynt.svg" alt="" class="brand-logo" />Saviynt L200</span>
-              <span class="cred-chip"><img src="assets/logos/saviynt.svg" alt="" class="brand-logo" />Saviynt L100</span>
-              <span class="cred-chip"><img src="assets/logos/qualys.svg" alt="" class="brand-logo" />Qualys VMDR</span>
-              <span class="cred-chip"><img src="assets/logos/eccouncil.svg" alt="" class="brand-logo" />CEH v12</span>
-              <span class="cred-chip"><img src="assets/logos/microsoft.svg" alt="" class="brand-logo" />Azure SC-200</span>
-              <span class="cred-chip"><img src="assets/logos/springer.svg" alt="" class="brand-logo" />Springer NCA</span>
+              <span class="cred-chip"><img src="assets/logos/saviynt-official.svg" alt="Saviynt" class="brand-chip-img" style="height: 11px;" /> L200/L100</span>
+              <span class="cred-chip"><img src="assets/logos/qualys-official.svg" alt="Qualys" class="brand-chip-img" /> VMDR</span>
+              <span class="cred-chip"><img src="assets/logos/eccouncil-official.png" alt="EC-Council" class="brand-chip-img" style="height: 11px;" /> CEH v12</span>
+              <span class="cred-chip"><img src="assets/logos/microsoft-official.svg" alt="Microsoft" class="brand-chip-img" style="height: 12px;" /> SC-200</span>
             </div>
           </div>
 
           <div class="work-footer">
             <span>Inspect DOIs &amp; certs</span>
             <div class="work-links">
-              <a href="https://scholar.google.com/citations?user=eT3-swYAAAAJ" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/googlescholar.svg" alt="" class="brand-logo" />Scholar</a>
+              <a href="https://scholar.google.com/citations?user=eT3-swYAAAAJ" target="_blank" rel="noopener" class="mini-link-btn"><img src="assets/logos/googlescholar.svg" alt="" class="brand-chip-img is-sq" />Scholar</a>
             </div>
           </div>
         </article>
@@ -906,14 +936,14 @@
     </div>
   </section>
 
-  <!-- Minimal Clean Footer with Brand SVGs -->
+  <!-- Minimal Clean Footer with Genuine Official Logos -->
   <footer class="site-footer">
     <div>&copy; 2026 Daipayan Ghosal · Kolkata, India</div>
     <nav class="footer-links" aria-label="External profiles">
-      <a href="https://github.com/daipayanghosal" target="_blank" rel="noopener"><img src="assets/logos/github.svg" alt="" class="brand-logo" /><span>GitHub</span></a>
-      <a href="https://www.linkedin.com/in/daipayan-ghosal/" target="_blank" rel="noopener"><img src="assets/logos/linkedin.svg" alt="" class="brand-logo" /><span>LinkedIn</span></a>
-      <a href="https://scholar.google.com/citations?user=eT3-swYAAAAJ" target="_blank" rel="noopener"><img src="assets/logos/googlescholar.svg" alt="" class="brand-logo" /><span>Google Scholar</span></a>
-      <a href="https://kahonstory.com" target="_blank" rel="noopener"><img src="assets/logos/kahon.svg" alt="" class="brand-logo" /><span>Kahon Story</span></a>
+      <a href="https://github.com/daipayanghosal" target="_blank" rel="noopener"><img src="assets/logos/github.svg" alt="" class="brand-chip-img is-sq" /><span>GitHub</span></a>
+      <a href="https://www.linkedin.com/in/daipayan-ghosal/" target="_blank" rel="noopener"><img src="assets/logos/linkedin-official.png" alt="" class="brand-chip-img is-sq" /><span>LinkedIn</span></a>
+      <a href="https://scholar.google.com/citations?user=eT3-swYAAAAJ" target="_blank" rel="noopener"><img src="assets/logos/googlescholar.svg" alt="" class="brand-chip-img is-sq" /><span>Google Scholar</span></a>
+      <a href="https://kahonstory.com" target="_blank" rel="noopener"><img src="assets/logos/kahon-official.png" alt="" class="brand-chip-img is-kahon" /><span>Kahon Story</span></a>
       <a href="mailto:daipayanghosal@outlook.com">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="2"></rect>

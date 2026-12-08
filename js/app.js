@@ -1,11 +1,13 @@
 /* ==========================================================================
-   PORTFOLIO INTERACTIVITY — CHAT, BACKDROPS, SPLIT VIEW, WORK/PLAY BENTO
+   PORTFOLIO INTERACTIVITY — SNEHA PHYSICS, GRAB TICKER, REACTIONS & MODAL
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const EMAIL = "daipayanghosal@outlook.com";
+  const REDUCED_MOTION =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
      1. Toast Helper
@@ -86,14 +88,11 @@
     resizer.addEventListener("pointerdown", function (e) {
       dragging = true;
       resizer.classList.add("is-dragging");
-      if (resizer.setPointerCapture) {
-        resizer.setPointerCapture(e.pointerId);
-      }
+      if (resizer.setPointerCapture) resizer.setPointerCapture(e.pointerId);
     });
 
     resizer.addEventListener("pointermove", function (e) {
-      if (!dragging) return;
-      updateSplit(e.clientX);
+      if (dragging) updateSplit(e.clientX);
     });
 
     function endDrag() {
@@ -121,11 +120,26 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. WhatsApp Chat Stream, Copy Email, Quick Q&A & Composer
+     4. Inline Sticker Bounce Press (matches @keyframes sticker-press)
+     ------------------------------------------------------------------------ */
+  Array.prototype.slice
+    .call(document.querySelectorAll(".inline-logo-sticker"))
+    .forEach(function (sticker) {
+      sticker.addEventListener("click", function () {
+        sticker.classList.remove("is-pressed");
+        void sticker.offsetWidth;
+        sticker.classList.add("is-pressed");
+      });
+    });
+
+  /* ------------------------------------------------------------------------
+     5. WhatsApp Chat Stream, Emoji Reaction Picker, Copy Email & Composer
      ------------------------------------------------------------------------ */
   const chatStream = document.getElementById("chat-stream");
   const copyEmailBtn = document.getElementById("btn-chat-copy-email");
   const reactBtn = document.getElementById("btn-chat-react");
+  const chatPicker = document.getElementById("chat-picker");
+  const firstOutBubble = document.getElementById("first-out-bubble");
   const composerForm = document.getElementById("chat-composer");
   const composerInput = document.getElementById("chat-input");
   const promptChips = Array.prototype.slice.call(
@@ -163,13 +177,34 @@
     });
   }
 
-  if (reactBtn) {
-    const icons = ["+", "ok", "<3"];
-    let reactIdx = 0;
-    reactBtn.addEventListener("click", function () {
-      reactIdx = (reactIdx + 1) % icons.length;
-      reactBtn.textContent = icons[reactIdx];
-      showToast("Reacted to chat");
+  if (reactBtn && chatPicker && firstOutBubble) {
+    reactBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      chatPicker.classList.toggle("is-open");
+    });
+
+    chatPicker.querySelectorAll(".picker-emoji-btn").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const emoji = btn.textContent.trim();
+        let badge = firstOutBubble.querySelector(".bubble-reaction-badge");
+        if (!badge) {
+          badge = document.createElement("button");
+          badge.type = "button";
+          badge.className = "bubble-reaction-badge";
+          badge.title = "Remove reaction";
+          badge.addEventListener("click", function () {
+            if (badge.parentNode) badge.parentNode.removeChild(badge);
+          });
+          firstOutBubble.appendChild(badge);
+        }
+        badge.textContent = emoji;
+        chatPicker.classList.remove("is-open");
+      });
+    });
+
+    document.addEventListener("click", function () {
+      chatPicker.classList.remove("is-open");
     });
   }
 
@@ -187,7 +222,7 @@
   }
 
   function appendChatBubble(side, text) {
-    if (!chatStream) return;
+    if (!chatStream) return null;
     const row = document.createElement("div");
     row.className = "chat-row " + (side === "out" ? "is-out" : "is-in");
 
@@ -223,7 +258,7 @@
     const typingRow = document.createElement("div");
     typingRow.className = "chat-row is-in";
     typingRow.innerHTML =
-      '<div class="chat-bubble"><div class="typing-dots" aria-label="typing"><span></span><span></span><span></span></div></div>';
+      '<div class="chat-bubble bubble--typing" aria-label="typing"><span></span><span></span><span></span></div>';
     chatStream.appendChild(typingRow);
     scrollChatBottom();
 
@@ -234,15 +269,15 @@
       replies.forEach(function (msg, idx) {
         window.setTimeout(function () {
           appendChatBubble("in", msg);
-        }, idx * 220);
+        }, idx * 240);
       });
-    }, 380);
+    }, 420);
   }
 
   const promptResponses = {
     about: [
       "ghatal -> midnapore (BCA 81.75%, Midnapore College) -> kolkata (Wipro since Jun 2022).",
-      "started with broken PCs and POGO M.A.D, ended up wiring Saviynt EIC, Okta JML & LLM guardrails."
+      "started with broken PCs and POGO, ended up wiring Saviynt EIC, Okta JML & LLM guardrails."
     ],
     joke: [
       "i play guitar because apparently arguing with people wasn't enough noise.",
@@ -254,7 +289,7 @@
     ],
     cert: [
       "Saviynt IGA L200 Architect + L100, Qualys VMDR, EC-Council CEH v12, Azure SC-200 in progress.",
-      "plus 4 peer-reviewed Springer & IEEE papers in vision & clustering."
+      "plus 4 peer-reviewed Springer & conference papers in vision & clustering."
     ]
   };
 
@@ -313,29 +348,235 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Corner Football Prop
+     6. Physics Corner Football Engine (Grab, Toss, Gravity, Bounce & Shadow)
      ------------------------------------------------------------------------ */
-  const football = document.getElementById("prop-football");
-  if (football) {
-    const lines = [
+  const ballField = document.getElementById("ball-field");
+  const ballEl = document.getElementById("prop-football");
+  const shadowEl = document.getElementById("ball-shadow");
+
+  if (ballField && ballEl && shadowEl) {
+    const quips = [
       "ghatal maidan mid-field energy.",
       "clean tackles & zero unauthorized logins.",
       "i have a bright future. behind a paywall.",
-      "still waiting for POGO M.A.D to sponsor me."
+      "drag and throw the ball across the card!"
     ];
-    let fbIdx = 0;
-    football.addEventListener("click", function () {
-      football.classList.add("is-kicked");
-      showToast(lines[fbIdx % lines.length]);
-      fbIdx += 1;
-      window.setTimeout(function () {
-        football.classList.remove("is-kicked");
-      }, 320);
+    let quipIdx = 0;
+
+    let bw = ballEl.offsetWidth || 92;
+    let fw = ballField.clientWidth || 720;
+    let fh = ballField.clientHeight || 540;
+    let bx = Math.max(20, fw - bw - 26);
+    let by = Math.max(0, fh - bw);
+    let vx = 0;
+    let vy = 0;
+    let rot = 0;
+    let held = false;
+    let movedDist = 0;
+    let lastPx = 0;
+    let lastPy = 0;
+    let lastTime = performance.now();
+    let dragVx = 0;
+    let dragVy = 0;
+
+    function measureField() {
+      fw = ballField.clientWidth || 720;
+      fh = ballField.clientHeight || 540;
+      bw = ballEl.offsetWidth || 92;
+      const floorY = fh - bw;
+      bx = Math.min(Math.max(0, bx), Math.max(0, fw - bw));
+      by = Math.min(by, floorY);
+    }
+
+    function renderBall() {
+      const floorY = Math.max(1, fh - bw);
+      const heightAbove = Math.max(0, floorY - by);
+      const scaleX = Math.max(0.45, 1 - heightAbove / 360);
+      const opacity = Math.max(0.15, 0.9 - heightAbove / 260);
+      ballEl.style.transform =
+        "translate3d(" + bx.toFixed(1) + "px, " + by.toFixed(1) + "px, 0) rotate(" + rot.toFixed(1) + "deg)";
+      shadowEl.style.transform =
+        "translate3d(" + bx.toFixed(1) + "px, 0, 0) scale(" + scaleX.toFixed(3) + ", " + scaleX.toFixed(3) + ")";
+      shadowEl.style.opacity = opacity.toFixed(2);
+    }
+
+    measureField();
+    renderBall();
+    window.addEventListener("resize", function () {
+      measureField();
+      renderBall();
     });
+
+    ballEl.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      held = true;
+      movedDist = 0;
+      vx = 0;
+      vy = 0;
+      dragVx = 0;
+      dragVy = 0;
+      lastPx = e.clientX;
+      lastPy = e.clientY;
+      lastTime = performance.now();
+      ballEl.classList.add("is-held");
+      if (ballEl.setPointerCapture) ballEl.setPointerCapture(e.pointerId);
+    });
+
+    ballEl.addEventListener("pointermove", function (e) {
+      if (!held) return;
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - lastTime) / 1000);
+      const dx = e.clientX - lastPx;
+      const dy = e.clientY - lastPy;
+      movedDist += Math.hypot(dx, dy);
+      bx = Math.min(Math.max(0, bx + dx), Math.max(0, fw - bw));
+      by = Math.min(Math.max(0, by + dy), Math.max(0, fh - bw));
+      dragVx = dx / dt;
+      dragVy = dy / dt;
+      rot += dx * 0.6;
+      lastPx = e.clientX;
+      lastPy = e.clientY;
+      lastTime = now;
+      renderBall();
+    });
+
+    function releaseBall() {
+      if (!held) return;
+      held = false;
+      ballEl.classList.remove("is-held");
+      if (movedDist < 6) {
+        // Kick upward with playful arc on click/tap
+        vy = -580;
+        vx = (Math.random() - 0.5) * 320;
+        showToast(quips[quipIdx % quips.length]);
+        quipIdx += 1;
+      } else {
+        vx = Math.max(-1400, Math.min(1400, dragVx));
+        vy = Math.max(-1400, Math.min(1400, dragVy));
+      }
+    }
+
+    ballEl.addEventListener("pointerup", releaseBall);
+    ballEl.addEventListener("pointercancel", releaseBall);
+
+    let prevTs = performance.now();
+    function tickPhysics(now) {
+      const dt = Math.min(0.032, Math.max(0.004, (now - prevTs) / 1000));
+      prevTs = now;
+
+      if (!held && !REDUCED_MOTION) {
+        const floorY = Math.max(0, fh - bw);
+        const maxX = Math.max(0, fw - bw);
+        if (by < floorY - 0.5 || Math.abs(vy) > 4 || Math.abs(vx) > 2) {
+          vy += 1700 * dt;
+          bx += vx * dt;
+          by += vy * dt;
+
+          if (bx < 0) {
+            bx = 0;
+            vx = Math.abs(vx) * 0.72;
+          } else if (bx > maxX) {
+            bx = maxX;
+            vx = -Math.abs(vx) * 0.72;
+          }
+
+          if (by >= floorY) {
+            by = floorY;
+            if (Math.abs(vy) > 85) {
+              vy = -vy * 0.64;
+            } else {
+              vy = 0;
+            }
+            vx *= 0.94;
+            if (Math.abs(vx) < 4) vx = 0;
+          }
+
+          rot += vx * dt * 1.1;
+          renderBall();
+        }
+      }
+      window.requestAnimationFrame(tickPhysics);
+    }
+
+    window.requestAnimationFrame(tickPhysics);
   }
 
   /* ------------------------------------------------------------------------
-     6. All Work <-> Some Play Arcade Switcher
+     7. Grabbable / Momentum Yellow Marquee Ticker (matching snehaha.fyi)
+     ------------------------------------------------------------------------ */
+  const marqueeViewport = document.getElementById("marquee-viewport");
+  const marqueeTrack = document.getElementById("marquee-track");
+
+  if (marqueeViewport && marqueeTrack) {
+    let tx = 0;
+    let tvx = -46;
+    let loopW = marqueeTrack.scrollWidth / 2 || 800;
+    let grabbing = false;
+    let lastMx = 0;
+    let lastMt = performance.now();
+
+    function measureLoop() {
+      if (marqueeTrack.scrollWidth > 0) {
+        loopW = marqueeTrack.scrollWidth / 2;
+      }
+    }
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(measureLoop).observe(marqueeTrack);
+    }
+    window.addEventListener("load", measureLoop);
+
+    marqueeViewport.addEventListener("pointerdown", function (e) {
+      grabbing = true;
+      lastMx = e.clientX;
+      lastMt = performance.now();
+      if (marqueeViewport.setPointerCapture) {
+        marqueeViewport.setPointerCapture(e.pointerId);
+      }
+    });
+
+    marqueeViewport.addEventListener("pointermove", function (e) {
+      if (!grabbing) return;
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - lastMt) / 1000);
+      const dx = e.clientX - lastMx;
+      tx += dx;
+      tvx = Math.max(-900, Math.min(900, dx / dt));
+      lastMx = e.clientX;
+      lastMt = now;
+    });
+
+    function endMarqueeGrab() {
+      grabbing = false;
+    }
+
+    marqueeViewport.addEventListener("pointerup", endMarqueeGrab);
+    marqueeViewport.addEventListener("pointercancel", endMarqueeGrab);
+
+    let lastFrame = performance.now();
+    function tickTicker(now) {
+      const dt = Math.min(0.05, Math.max(0.004, (now - lastFrame) / 1000));
+      lastFrame = now;
+      if (!REDUCED_MOTION) {
+        if (!grabbing) {
+          tx += tvx * dt;
+          // Damp pointer momentum smoothly back toward gentle -46px/s cruise
+          tvx += (-46 - tvx) * Math.min(1, dt * 3.2);
+        }
+        if (loopW > 0) {
+          while (tx <= -loopW) tx += loopW;
+          while (tx > 0) tx -= loopW;
+        }
+        marqueeTrack.style.transform = "translate3d(" + tx.toFixed(1) + "px, 0, 0)";
+      }
+      window.requestAnimationFrame(tickTicker);
+    }
+
+    window.requestAnimationFrame(tickTicker);
+  }
+
+  /* ------------------------------------------------------------------------
+     8. All Work <-> Some Play Arcade Lever Switcher
      ------------------------------------------------------------------------ */
   const btnWork = document.getElementById("btn-tab-work");
   const btnPlay = document.getElementById("btn-tab-play");
@@ -376,7 +617,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Some Play Interactive Jokes
+     9. Some Play Interactive Jokes
      ------------------------------------------------------------------------ */
   const promoBtn = document.getElementById("btn-paywall-promo");
   if (promoBtn) {
@@ -410,14 +651,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Work Dossier Modal
+     10. Work Dossier Modal
      ------------------------------------------------------------------------ */
   const modalData = {
     vulninvestigator: {
       tag: "Threat intelligence · Live web app",
       title: "VulnInvestigator",
       summary:
-        "Contextual vulnerability prioritization platform correlating NVD CVE API v2, CISA KEV active exploitation feeds, and MITRE ATT&CK STIX telemetry with evidence-grounded Google Gemini dossiers.",
+        "Contextual vulnerability prioritization platform correlating NVD API v2, CISA KEV active exploitation feeds, and MITRE ATT&CK STIX telemetry with evidence-grounded Google Gemini dossiers.",
       points: [
         "Composite risk scoring weight: 35% CVSS base, 30% CISA KEV active exploit signal, 20% asset criticality tier, 15% network exposure.",
         "Ranking correlation validated at Kendall's tau = 0.57 and nDCG@10 = 0.58 across benchmark triage queues.",
@@ -595,9 +836,7 @@
     if (!modalBackdrop || !modalBackdrop.classList.contains("is-open")) return;
     modalBackdrop.classList.remove("is-open");
     modalBackdrop.setAttribute("aria-hidden", "true");
-    if (lastTriggerEl && lastTriggerEl.focus) {
-      lastTriggerEl.focus();
-    }
+    if (lastTriggerEl && lastTriggerEl.focus) lastTriggerEl.focus();
   }
 
   Array.prototype.slice
@@ -615,9 +854,7 @@
       });
     });
 
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener("click", closeModal);
-  }
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
   if (modalBackdrop) {
     modalBackdrop.addEventListener("click", function (e) {
       if (e.target === modalBackdrop) closeModal();
@@ -628,15 +865,13 @@
   });
 
   /* ------------------------------------------------------------------------
-     9. Sticky Bottom Pill "say hi"
+     11. Sticky Bottom Pill "say hi"
      ------------------------------------------------------------------------ */
   const pillSayHi = document.getElementById("pill-say-hi");
   if (pillSayHi) {
     pillSayHi.addEventListener("click", function () {
       const chatPanel = document.getElementById("chat-panel");
-      if (chatPanel) {
-        chatPanel.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      if (chatPanel) chatPanel.scrollIntoView({ behavior: "smooth", block: "center" });
       if (composerInput) {
         window.setTimeout(function () {
           composerInput.focus();

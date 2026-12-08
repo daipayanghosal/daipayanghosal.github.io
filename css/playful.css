@@ -45,44 +45,42 @@
   letter-spacing: 0.01em;
 }
 
-/* Tactile Arcade Joystick Switch */
-.arcade-switch {
+/* Tactile Arcade Joystick Lever Switch (Matching snehaha.fyi .pin-switch) */
+.pin-switch {
   position: relative;
-  width: 64px;
-  height: 32px;
-  border-radius: 999px;
-  background: #e4e4e7;
-  border: 1px solid rgba(24, 24, 27, 0.14);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.14);
+  width: 60px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
-  padding: 0 6px;
-  transition: background-color 220ms var(--ease-out);
+  justify-content: center;
+  margin: -6px 0;
+  cursor: pointer;
 }
 
-.arcade-track-slot {
+.pin-switch svg {
   width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: #27272a;
+  height: 100%;
+  overflow: visible;
 }
 
-.arcade-stick-knob {
-  position: absolute;
-  left: 6px;
-  top: 50%;
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  background: radial-gradient(circle at 35% 30%, #fb7185 0%, var(--arcade-red) 58%, #9f1239 100%);
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  box-shadow: 0 4px 10px rgba(225, 29, 72, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.55);
-  transform: translate(0, -50%);
-  transition: transform 240ms var(--ease-out);
+.pin-lever-group {
+  transform-origin: 38px 34px;
+  transform: rotate(-22deg);
+  transition: transform 340ms var(--ease-spring);
 }
 
-.arcade-switch[aria-pressed="true"] .arcade-stick-knob {
-  transform: translate(28px, -50%);
+.pin-switch[aria-pressed="true"] .pin-lever-group {
+  transform: rotate(22deg);
+}
+
+.pin-knob-ping {
+  transform-origin: 38px 10px;
+  animation: 1.8s ease-out infinite knob-ping;
+}
+
+.pin-switch[aria-pressed="true"] .pin-knob-ping {
+  opacity: 0;
+  animation: none;
 }
 
 .mode-meta-hint {
@@ -112,11 +110,12 @@
   justify-content: space-between;
   gap: 16px;
   cursor: pointer;
-  transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  animation: 0.3s both fade;
+  transition: transform 220ms var(--ease-spring), background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
 
 .work-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   background: var(--bg-subtle);
   border-color: var(--border-strong);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
@@ -415,6 +414,26 @@
   background: #fafafa;
   border: 1px solid var(--border-hairline);
   color: var(--ink-strong);
+}
+
+.brand-chip-img {
+  height: 14px;
+  width: auto;
+  max-width: 72px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.brand-chip-img.is-sq {
+  width: 14px;
+  height: 14px;
+}
+
+.brand-chip-img.is-kahon {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
 }
 
 .work-stack-pills {
@@ -747,13 +766,7 @@
   }
 
   .bio-card-body {
-    padding: 24px 24px 82px;
-  }
-
-  .bio-corner-prop {
-    width: 76px;
-    right: 16px;
-    bottom: 24px;
+    padding: 24px 24px 96px;
   }
 
   .work-card.is-wide {
@@ -796,13 +809,11 @@
   }
 
   .bio-card-body {
-    padding: 20px 20px 80px;
+    padding: 20px 20px 88px;
   }
 
-  .bio-corner-prop {
-    width: 62px;
-    right: 12px;
-    bottom: 22px;
+  :root {
+    --ball-size: 68px;
   }
 
   .marquee-prefix {

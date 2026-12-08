@@ -1,24 +1,21 @@
 /* ==========================================================================
-   MAIN DESIGN SYSTEM — PLAYFUL, HUMAN, /UNSLOP ARCHITECTURE
+   MAIN DESIGN SYSTEM — SNEHAHA.FYI MOTION + OFFICIAL LOGOS + /UNSLOP
    ========================================================================== */
 
 :root {
-  /* Core surfaces */
   --bg-page: #ffffff;
   --bg-subtle: #fafafa;
   --bg-card: #f4f4f5;
   --bg-card-hover: #ececee;
   --bg-sheet: #ffffff;
 
-  /* Typography */
   --ink-strong: #18181b;
   --ink-body: #3f3f46;
   --ink-muted: #71717a;
   --ink-soft: #a1a1aa;
 
-  /* Signature accents (daylight, zero neon glows) */
   --pink-surface: #ff8ec7;
-  --pink-surface-hover: #ff70b8;
+  --pink-surface-hover: #ff77bc;
   --pink-ink: #db2777;
   --yellow-ticker: #fff176;
   --sky-pill: #d9f2ff;
@@ -28,23 +25,22 @@
   --wa-blue-tick: #0284c7;
   --arcade-red: #e11d48;
 
-  /* Lines & shadows */
   --border-hairline: rgba(24, 24, 27, 0.08);
   --border-strong: rgba(24, 24, 27, 0.16);
   --shadow-sheet: 0 24px 60px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.08);
   --shadow-bubble: 0 1px 2px rgba(0, 0, 0, 0.12);
   --shadow-pill: 0 12px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
 
-  /* Fonts */
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-pixel: "Silkscreen", "JetBrains Mono", monospace;
 
-  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
 
-  /* Hero split default */
   --chat-col-width: 37%;
+  --worked-h: 58px;
+  --ball-size: 92px;
 }
 
 *,
@@ -105,6 +101,86 @@ button {
 }
 
 /* ==========================================================================
+   SNEHA SIGNATURE KEYFRAMES
+   ========================================================================== */
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-center {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes typing {
+  0%, 60%, 100% {
+    opacity: 0.45;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  50% {
+    rotate: 9deg;
+    scale: 0.86;
+  }
+}
+
+@keyframes sticker-press {
+  0% {
+    scale: 1.12;
+  }
+  45% {
+    scale: 0.94;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes knob-ping {
+  0% {
+    opacity: 0.75;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.85;
+  }
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
    HERO FULL-BLEED BACKDROP STAGE
    ========================================================================== */
 
@@ -154,7 +230,7 @@ button {
   );
 }
 
-/* Top bar above split panels: backdrop picker + subtle identity */
+/* Top bar above split panels */
 .stage-top-bar {
   position: relative;
   z-index: 5;
@@ -221,12 +297,16 @@ button {
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-body);
-  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-spring);
 }
 
 .backdrop-btn:hover {
   background: rgba(24, 24, 27, 0.06);
   color: var(--ink-strong);
+}
+
+.backdrop-btn:active {
+  transform: scale(0.95);
 }
 
 .backdrop-btn.is-active {
@@ -264,7 +344,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 4px 8px 4px 0;
+  padding: 4px 10px 4px 0;
   position: relative;
 }
 
@@ -275,7 +355,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 6px 6px 10px 2px;
+  padding: 10px 10px 12px 10px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
 }
@@ -293,8 +373,8 @@ button {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  max-width: 90%;
-  animation: bubble-in 240ms var(--ease-out) both;
+  max-width: 92%;
+  position: relative;
 }
 
 .chat-row.is-out {
@@ -307,37 +387,49 @@ button {
   justify-content: flex-start;
 }
 
-@keyframes bubble-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .chat-bubble {
   position: relative;
-  padding: 8px 12px 8px;
-  border-radius: 12px;
+  padding: 8px 11px 8px;
+  border-radius: 8px;
   background: #ffffff;
   color: var(--ink-strong);
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.32;
   box-shadow: var(--shadow-bubble);
   word-wrap: break-word;
+  animation: 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both pop;
+}
+
+.chat-bubble::after {
+  content: "";
+  background: inherit;
+  pointer-events: none;
+  width: 8px;
+  height: 13px;
+  position: absolute;
+  top: 0;
 }
 
 .chat-row.is-out .chat-bubble {
   background: var(--wa-green);
-  border-top-right-radius: 4px;
+  transform-origin: 100% 0;
+  border-top-right-radius: 2px;
+}
+
+.chat-row.is-out .chat-bubble::after {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  right: -7px;
 }
 
 .chat-row.is-in .chat-bubble {
   background: #ffffff;
-  border-top-left-radius: 4px;
+  transform-origin: 0 0;
+  border-top-left-radius: 2px;
+}
+
+.chat-row.is-in .chat-bubble::after {
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+  left: -7px;
 }
 
 .chat-bubble-meta {
@@ -357,23 +449,78 @@ button {
   align-items: center;
 }
 
+/* Reaction picker & badge (snehaha.fyi style) */
+.chat-react-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
 .chat-react-btn {
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--ink-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-  transition: transform 160ms var(--ease-out), color 160ms var(--ease-out);
-  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 150ms var(--ease-spring), color 150ms var(--ease-out);
 }
 
 .chat-react-btn:hover {
-  transform: scale(1.08);
+  transform: scale(1.1);
   color: var(--ink-strong);
+}
+
+.chat-picker {
+  background: #ffffff;
+  border-radius: 999px;
+  gap: 2px;
+  padding: 4px 6px;
+  animation: 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2) both pop-center;
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  z-index: 20;
+}
+
+.chat-picker.is-open {
+  display: flex;
+}
+
+.picker-emoji-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms var(--ease-spring), background-color 120ms;
+}
+
+.picker-emoji-btn:hover {
+  transform: scale(1.18);
+  background: var(--bg-card);
+}
+
+.bubble-reaction-badge {
+  position: absolute;
+  bottom: -12px;
+  right: 8px;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 13px;
+  line-height: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  animation: 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.4) both pop;
+  cursor: pointer;
 }
 
 /* Inline WhatsApp Resume PDF Card */
@@ -396,8 +543,8 @@ button {
   justify-content: space-between;
   align-items: baseline;
   border-bottom: 1px solid var(--border-hairline);
-  padding-bottom: 6px;
-  margin-bottom: 6px;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
 }
 
 .doc-mini-name {
@@ -413,9 +560,9 @@ button {
 .doc-mini-lines {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   font-size: 9px;
-  line-height: 1.35;
+  line-height: 1.32;
   color: var(--ink-body);
 }
 
@@ -508,12 +655,12 @@ button {
   color: #166534;
 }
 
-/* Clickable quick prompts inside chat */
+/* Clickable prompt rail */
 .chat-prompt-rail {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 2px 4px 10px 2px;
+  padding: 2px 6px 10px 8px;
 }
 
 .chat-prompt-chip {
@@ -528,20 +675,19 @@ button {
   font-weight: 500;
   box-shadow: var(--shadow-bubble);
   border: 1px solid rgba(255, 255, 255, 0.7);
-  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  transition: transform 180ms var(--ease-spring), background-color 160ms var(--ease-out);
 }
 
 .chat-prompt-chip:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   background: var(--sky-pill);
 }
 
-.chat-prompt-chip.is-primary {
-  background: #ffffff;
-  border-color: rgba(24, 24, 27, 0.1);
+.chat-prompt-chip:active {
+  transform: scale(0.95);
 }
 
-/* Bottom WhatsApp Composer */
+/* Bottom Composer */
 .chat-composer {
   display: flex;
   align-items: center;
@@ -577,47 +723,35 @@ button {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  transition: transform 180ms var(--ease-spring), background-color 160ms var(--ease-out);
 }
 
 .chat-send-btn:hover {
-  transform: scale(1.06);
+  transform: scale(1.08);
   background: #6ee7b7;
 }
 
-/* Typing dots bubble */
-.typing-dots {
+.bubble--typing {
   display: inline-flex;
-  gap: 4px;
-  padding: 4px 2px;
   align-items: center;
+  gap: 4px;
+  padding: 12px 14px;
 }
 
-.typing-dots span {
+.bubble--typing span {
   width: 6px;
   height: 6px;
   border-radius: 999px;
   background: var(--ink-soft);
-  animation: dot-bounce 900ms infinite ease-in-out;
+  animation: typing 900ms infinite ease-in-out;
 }
 
-.typing-dots span:nth-child(2) {
+.bubble--typing span:nth-child(2) {
   animation-delay: 140ms;
 }
 
-.typing-dots span:nth-child(3) {
+.bubble--typing span:nth-child(3) {
   animation-delay: 280ms;
-}
-
-@keyframes dot-bounce {
-  0%, 80%, 100% {
-    transform: translateY(0);
-    opacity: 0.45;
-  }
-  40% {
-    transform: translateY(-4px);
-    opacity: 1;
-  }
 }
 
 /* ==========================================================================
@@ -651,7 +785,7 @@ button {
 }
 
 /* ==========================================================================
-   RIGHT WHITE BIO CARD + CORNER FOOTBALL + YELLOW MARQUEE
+   RIGHT WHITE BIO CARD + PORTRAIT TWINKLE + INLINE OFFICIAL LOGOS
    ========================================================================== */
 
 .bio-card {
@@ -668,13 +802,13 @@ button {
 }
 
 .bio-card-body {
-  padding: 28px 40px 84px;
+  padding: 28px 40px 88px;
   position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 24px;
+  gap: 22px;
 }
 
 .bio-top-row {
@@ -684,14 +818,23 @@ button {
   gap: 20px;
 }
 
-.bio-portrait-wrap {
+/* Portrait with twinkling stars on hover like snehaha.fyi */
+.selfie-box {
   position: relative;
   display: flex;
   align-items: flex-end;
   gap: 12px;
+  width: fit-content;
+}
+
+.selfie-stars-wrap {
+  position: relative;
+  display: inline-block;
 }
 
 .bio-portrait-frame {
+  position: relative;
+  z-index: 1;
   width: 108px;
   height: 108px;
   border-radius: 20px;
@@ -699,19 +842,56 @@ button {
   border: 2px solid #ffffff;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
   transform: rotate(-1.5deg);
-  transition: transform 240ms var(--ease-out);
-  flex-shrink: 0;
+  transition: transform 240ms var(--ease-spring);
   background: #f4f4f5;
 }
 
-.bio-portrait-frame:hover {
-  transform: rotate(0deg) scale(1.03);
+.selfie-box:hover .bio-portrait-frame,
+.selfie-box:focus-within .bio-portrait-frame {
+  transform: rotate(1deg) scale(1.04);
 }
 
 .bio-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.selfie-star {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  scale: 0.4;
+  pointer-events: none;
+  transition: opacity 250ms ease, scale 350ms var(--ease-spring);
+}
+
+.selfie-star--pink {
+  top: -12px;
+  left: -12px;
+  width: 28px;
+  height: 28px;
+  color: var(--pink-surface-hover);
+}
+
+.selfie-star--gold {
+  bottom: -6px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  color: #facc15;
+}
+
+.selfie-box:hover .selfie-star,
+.selfie-box:focus-within .selfie-star {
+  opacity: 1;
+  scale: 1;
+  animation: 3s ease-in-out infinite twinkle;
+}
+
+.selfie-box:hover .selfie-star--gold {
+  animation-duration: 3.8s;
+  animation-delay: -1.4s;
 }
 
 .bio-handle-tag {
@@ -722,6 +902,13 @@ button {
   border: 1px solid var(--border-hairline);
   border-radius: 999px;
   padding: 4px 10px;
+  transition: background-color 200ms var(--ease-out), transform 220ms var(--ease-spring);
+}
+
+.selfie-box:hover .bio-handle-tag {
+  background: var(--sky-pill);
+  color: var(--ink-strong);
+  transform: rotate(-4deg);
 }
 
 .bio-disclaimer {
@@ -734,17 +921,17 @@ button {
   max-width: 280px;
 }
 
-/* Two-tone narrative prose */
+/* Two-tone narrative prose with reshaped seamless inline official logos */
 .bio-narrative {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  font-size: clamp(18px, 1.68vw, 23px);
-  line-height: 1.5;
+  font-size: clamp(18px, 1.65vw, 22.5px);
+  line-height: 1.56;
   color: var(--ink-muted);
   font-weight: 400;
   letter-spacing: -0.015em;
-  max-width: 720px;
+  max-width: 740px;
 }
 
 .bio-narrative p {
@@ -763,6 +950,11 @@ button {
   background: var(--sky-pill);
   color: #0284c7;
   font-weight: 500;
+  transition: transform 200ms var(--ease-spring);
+}
+
+.name-pill:hover {
+  transform: rotate(-2deg) scale(1.04);
 }
 
 .city-old {
@@ -776,55 +968,79 @@ button {
   padding: 0 2px;
 }
 
-.inline-badge-chip {
+/* Official brand wordmarks/marks integrated inline cleanly without clunky boxes */
+.nowrap-logo {
+  white-space: nowrap;
+}
+
+.inline-logo-sticker {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.22em;
+  margin: 0 2px;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-spring), filter 180ms var(--ease-out);
+  transform-origin: center center;
+}
+
+.inline-logo-sticker:hover {
+  transform: scale(1.1) rotate(-4deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
+}
+
+.inline-logo-sticker.is-pressed {
+  animation: sticker-press 0.36s var(--ease-spring) both;
+}
+
+.inline-logo-sticker img {
+  display: block;
+  width: auto;
+  height: 1.18em;
+  object-fit: contain;
+}
+
+.inline-logo-sticker.is-tall img {
+  height: 1.44em;
+}
+
+.inline-logo-sticker.is-compact img {
+  height: 0.94em;
+}
+
+.inline-logo-sticker.is-wordmark img {
+  height: 0.88em;
+  vertical-align: -0.1em;
+}
+
+.inline-logo-sticker.is-square img {
+  height: 1.15em;
+  width: 1.15em;
+  border-radius: 4px;
+}
+
+.inline-kahon-tag {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 9px;
+  padding: 1px 8px 1px 5px;
   border-radius: 8px;
-  background: #f4f4f5;
-  border: 1px solid var(--border-hairline);
-  font-size: 0.78em;
-  font-weight: 500;
-  color: var(--ink-strong);
-  vertical-align: 1px;
-}
-
-.inline-badge-chip img {
-  width: 15px;
-  height: 15px;
-  object-fit: contain;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.brand-logo {
-  width: 14px;
-  height: 14px;
-  object-fit: contain;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.brand-logo-marquee {
-  height: 18px;
-  width: auto;
-  max-width: 56px;
-  object-fit: contain;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.inline-badge-chip.is-wipro {
-  background: #eef2ff;
-  border-color: rgba(79, 70, 229, 0.16);
-  color: #3730a3;
-}
-
-.inline-badge-chip.is-kahon {
   background: #fef3c7;
-  border-color: rgba(217, 119, 6, 0.2);
   color: #92400e;
+  font-size: 0.8em;
+  font-weight: 500;
+  vertical-align: 1px;
+  transition: transform 180ms var(--ease-spring);
+}
+
+.inline-kahon-tag:hover {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.inline-kahon-tag img {
+  width: 1em;
+  height: 1em;
+  border-radius: 3px;
+  object-fit: cover;
 }
 
 .highlight-pink {
@@ -832,44 +1048,71 @@ button {
   font-weight: 500;
 }
 
-/* Corner Football Prop */
-.bio-corner-prop {
+/* ==========================================================================
+   PHYSICS CORNER FOOTBALL WITH DYNAMIC CAST SHADOW (SNEHAHA.FYI STYLE)
+   ========================================================================== */
+
+.ball-field {
   position: absolute;
-  right: 24px;
-  bottom: 24px;
-  width: 92px;
-  height: auto;
+  inset: 0 0 var(--worked-h) 0;
+  pointer-events: none;
   z-index: 4;
-  cursor: pointer;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.16));
-  transition: transform 280ms var(--ease-out);
+  overflow: hidden;
+}
+
+.ball-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--ball-size) * 1.16);
+  height: calc(var(--ball-size) * 0.17);
+  margin-bottom: calc(var(--ball-size) * -0.06);
+  margin-left: calc(var(--ball-size) * -0.08);
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: radial-gradient(closest-side, rgba(111, 112, 116, 0.48), rgba(111, 112, 116, 0));
+  border-radius: 50%;
+}
+
+.ball {
+  width: var(--ball-size);
+  height: var(--ball-size);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  position: absolute;
+  top: 0;
+  left: 0;
   user-select: none;
 }
 
-.bio-corner-prop img {
+.ball.is-held {
+  cursor: grabbing;
+}
+
+.ball img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
-.bio-corner-prop:hover {
-  transform: translateY(-6px) rotate(-14deg) scale(1.06);
-}
+/* ==========================================================================
+   CANARY YELLOW TICKER — PURE OFFICIAL LOGOS + POINTER GRAB PHYSICS
+   ========================================================================== */
 
-.bio-corner-prop.is-kicked {
-  transform: translateY(-20px) rotate(18deg) scale(1.08);
-}
-
-/* Bottom Yellow Marquee Ticker */
 .marquee-bar {
   background: var(--yellow-ticker);
   color: var(--ink-strong);
   display: flex;
   align-items: center;
-  min-height: 54px;
+  height: var(--worked-h);
   border-top: 1px solid rgba(24, 24, 27, 0.08);
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .marquee-prefix {
@@ -888,47 +1131,56 @@ button {
 
 .marquee-viewport {
   flex: 1;
+  min-width: 0;
+  height: 100%;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.marquee-viewport:active {
+  cursor: grabbing;
 }
 
 .marquee-track {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 28px;
-  white-space: nowrap;
-  padding-right: 28px;
-  animation: marquee-scroll 26s linear infinite;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
 }
 
-.marquee-bar:hover .marquee-track {
-  animation-play-state: paused;
+.ticker-logo {
+  flex: none;
+  width: auto;
+  height: 26px;
+  max-width: 138px;
+  object-fit: contain;
+  margin-right: 48px;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  opacity: 0.92;
+  transition: opacity 160ms var(--ease-out);
 }
 
-.marquee-item {
-  font-weight: 600;
-  font-size: 13.5px;
-  letter-spacing: 0.03em;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.ticker-logo.is-wipro {
+  height: 30px;
 }
 
-.marquee-item::after {
-  content: "/";
-  color: rgba(24, 24, 27, 0.35);
-  font-weight: 400;
-  margin-left: 16px;
+.ticker-logo.is-tall {
+  height: 32px;
 }
 
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.ticker-logo.is-compact {
+  height: 22px;
+}
+
+.ticker-logo.is-kahon {
+  height: 28px;
+  border-radius: 6px;
 }
 
 /* ==========================================================================
@@ -953,6 +1205,7 @@ button {
   box-shadow: var(--shadow-pill);
 }
 
+/* Puffy acrylic look matching snehaha.fyi pill shadows */
 .pill-resume-btn {
   display: inline-flex;
   align-items: center;
@@ -965,12 +1218,17 @@ button {
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  box-shadow: inset -2px -2px 8px #f85ca3, inset 2px 2px 8px #ffd0e5;
+  transition: transform 180ms var(--ease-spring), background-color 180ms var(--ease-out);
 }
 
 .pill-resume-btn:hover {
   background: var(--pink-surface-hover);
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.02);
+}
+
+.pill-resume-btn:active {
+  transform: scale(0.96);
 }
 
 .pill-hi-btn {
@@ -1016,10 +1274,6 @@ button {
   transform: translateX(-50%) translateY(0);
 }
 
-/* ==========================================================================
-   PRINT & REDUCED MOTION
-   ========================================================================== */
-
 .print-resume-ledger {
   display: none;
 }
@@ -1028,9 +1282,11 @@ button {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track,
-  .chat-row,
-  .typing-dots span {
+  .chat-bubble,
+  .bubble-reaction-badge,
+  .bubble--typing span,
+  .selfie-star,
+  .pin-knob-ping {
     animation: none !important;
   }
   * {
