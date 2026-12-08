@@ -297,9 +297,11 @@
 
         <div class="chat-prompt-rail" aria-label="Quick chat questions">
           <button type="button" class="chat-prompt-chip" data-prompt="about">know more about me</button>
+          <button type="button" class="chat-prompt-chip" data-prompt="timeline">life timeline</button>
           <button type="button" class="chat-prompt-chip" data-prompt="joke">tell a joke</button>
           <button type="button" class="chat-prompt-chip" data-prompt="kahon">@kahonstory?</button>
           <button type="button" class="chat-prompt-chip" data-prompt="cert">certs</button>
+          <button type="button" class="chat-prompt-chip" data-prompt="memes">show memes</button>
           <button type="button" class="chat-prompt-chip" data-prompt="backdrop">next backdrop</button>
         </div>
 
@@ -359,8 +361,15 @@
             </div>
 
             <div class="bio-disclaimer">
-              MY LIFE IS ENCRYPTED.<br />
-              EVEN I DON'T KNOW WHAT'S GOING ON.
+              <div>
+                MY LIFE IS ENCRYPTED.<br />
+                EVEN I DON'T KNOW WHAT'S GOING ON.
+              </div>
+              <div class="bio-meta-strip">
+                <span class="bio-meta-pill">scorpio</span>
+                <span class="bio-meta-pill">entj-a · 8w7</span>
+                <span class="bio-meta-pill">22.57°n 88.36°e</span>
+              </div>
             </div>
           </div>
 
@@ -373,11 +382,13 @@
             </p>
 
             <p>
-              before i guarded identities, i was a kid prying open <strong>broken PCs</strong>, modding <strong>games</strong>,
+              before i guarded identities, i was a kid prying open <strong>broken PCs</strong>, tinkering with
+              <span class="inline-logo-sticker" title="Linux"><img src="assets/logos/linux-official.svg" alt="Linux" /></span> &amp; modding <strong>games</strong>,
               following <span class="inline-logo-sticker is-tall" title="POGO"><img src="assets/logos/pogo-official.svg" alt="POGO" /></span> <strong>M.A.D</strong> &amp; <strong>Oswald</strong>, and endlessly debating
               <span class="nowrap-logo"><span class="inline-logo-sticker is-tall" title="Harry Potter"><img src="assets/logos/harrypotter-official.svg" alt="Harry Potter" /></span>,</span>
               <span class="nowrap-logo"><span class="inline-logo-sticker is-tall" title="Power Rangers"><img src="assets/logos/powerrangers-official.svg" alt="Power Rangers" /></span>,</span>
-              <span class="inline-logo-sticker" title="Avengers"><img src="assets/logos/avengers-official.svg" alt="Avengers" /></span> &amp;
+              <span class="inline-logo-sticker" title="Avengers"><img src="assets/logos/avengers-official.svg" alt="Avengers" /></span>,
+              <span class="inline-logo-sticker is-wordmark" title="Formula 1 · Mercedes-AMG"><img src="assets/logos/f1-official.svg" alt="Formula 1" /></span> &amp;
               <strong>football</strong> <span class="inline-logo-sticker" title="FC Barcelona"><img src="assets/logos/fcbarca-official.png" alt="FC Barcelona" /></span>.
             </p>
 
@@ -477,7 +488,7 @@
         <button type="button" class="mode-label-btn is-play" id="btn-tab-play">some play</button>
       </div>
 
-      <span class="mode-meta-hint" id="mode-meta-hint">8 shipped systems &amp; credentials</span>
+      <span class="mode-meta-hint" id="mode-meta-hint">9 shipped systems &amp; career timeline</span>
     </div>
 
     <!-- PANEL A: ALL WORK -->
@@ -776,11 +787,136 @@
           </div>
         </article>
 
+        <!-- 9. Career, Research & Academic Timeline -->
+        <article class="work-card work-card-timeline" data-modal="timeline" tabindex="0">
+          <div class="work-card-head">
+            <span class="work-tag"><span class="work-dot" aria-hidden="true"></span><span>Career &amp; Academic Timeline</span></span>
+            <span class="work-tag">Midnapore · Kolkata · 2019–Present</span>
+          </div>
+
+          <div class="work-timeline-grid">
+            <div class="wt-step">
+              <div>
+                <div class="wt-step-top"><span>2019 – 2022</span><span>Midnapore</span></div>
+                <h3 class="wt-step-title">B.C.A. · 81.75%</h3>
+                <p class="wt-step-desc">Midnapore College (Autonomous), Vidyasagar University. Foundations in algorithms, OS, and applied clustering.</p>
+              </div>
+              <span class="wt-step-org">Computer Applications</span>
+            </div>
+
+            <div class="wt-step">
+              <div>
+                <div class="wt-step-top"><span>2021 – 2023</span><span>Published</span></div>
+                <h3 class="wt-step-title">4 AI &amp; Vision Papers</h3>
+                <p class="wt-step-desc">Published chaotic metaheuristic segmentation &amp; clustering research in Springer NCA, PRIA, and ISAI.</p>
+              </div>
+              <span class="wt-step-org"><img src="assets/logos/springer-official.svg" alt="Springer Nature" class="brand-chip-img" style="height: 11px;" />Springer Nature</span>
+            </div>
+
+            <div class="wt-step">
+              <div>
+                <div class="wt-step-top"><span>Jun 2022 – Oct 2025</span><span>Kolkata</span></div>
+                <h3 class="wt-step-title">AppSec &amp; DevSecOps</h3>
+                <p class="wt-step-desc">Application risk reviews, Checkmarx SAST remediation, CI/CD gates, C|EH v12 (2023) &amp; Qualys VMDR (2024).</p>
+              </div>
+              <span class="wt-step-org"><img src="assets/logos/wipro-brand.svg" alt="Wipro" class="brand-chip-img" />Wipro Limited</span>
+            </div>
+
+            <div class="wt-step is-current">
+              <div>
+                <div class="wt-step-top"><span>Oct 2025 – Present</span><span>Active</span></div>
+                <h3 class="wt-step-title">IAM &amp; IGA Architect</h3>
+                <p class="wt-step-desc">Saviynt EIC (L100 &amp; L200, 2026), Workday-Okta JML lifecycle automation, ServiceNow ITGC &amp; Azure SC-200.</p>
+              </div>
+              <span class="wt-step-org"><img src="assets/logos/saviynt-official.svg" alt="Saviynt" class="brand-chip-img" style="height: 11px;" />Wipro IAM</span>
+            </div>
+          </div>
+
+          <div class="work-footer">
+            <span>Tap for full experience, capabilities &amp; publication DOIs</span>
+            <a href="assets/Daipayan_Ghosal_Resume.pdf" download="Daipayan_Ghosal_Resume.pdf" class="mini-link-btn">Download CV PDF</a>
+          </div>
+        </article>
+
       </div>
     </div>
 
-    <!-- PANEL B: SOME PLAY (CURATED INSTAGRAM PHOTOS + INTERACTIVE POSTERS) -->
+    <!-- PANEL B: ONLY PLAY (LIFE TIMELINE + PERSONAL PHOTOS + FANDOM TOYS + 40 VERIFIED MEMES) -->
     <div class="bento-panel" id="panel-play" hidden>
+
+      <!-- Band A: Interactive Life Timeline Viewfinder (Ghatal -> Midnapore -> Kolkata -> Now) -->
+      <section aria-label="Life timeline chapters">
+        <div class="play-band-head">
+          <div>
+            <h2 class="play-band-title">life timeline · ghatal &rarr; midnapore &rarr; kolkata</h2>
+            <p class="play-band-sub">click any chapter to flip through the off-duty archive behind the bio</p>
+          </div>
+          <span class="mode-meta-hint" id="ptl-counter-badge">chapter 01 / 04</span>
+        </div>
+
+        <article class="play-timeline-card" id="play-timeline-card">
+          <div class="ptl-left">
+            <div class="ptl-chapters" role="tablist" aria-label="Life timeline chapters">
+              <button type="button" class="ptl-tab is-active" role="tab" aria-selected="true" data-tl="ghatal">
+                <span class="ptl-tab-era">2003 – 2019</span>
+                <span class="ptl-tab-city">01 · Ghatal</span>
+              </button>
+              <button type="button" class="ptl-tab" role="tab" aria-selected="false" data-tl="midnapore">
+                <span class="ptl-tab-era">2019 – 2022</span>
+                <span class="ptl-tab-city">02 · Midnapore</span>
+              </button>
+              <button type="button" class="ptl-tab" role="tab" aria-selected="false" data-tl="kolkata1">
+                <span class="ptl-tab-era">2022 – 2025</span>
+                <span class="ptl-tab-city">03 · Kolkata + Hills</span>
+              </button>
+              <button type="button" class="ptl-tab" role="tab" aria-selected="false" data-tl="now">
+                <span class="ptl-tab-era">2025 – Now</span>
+                <span class="ptl-tab-city">04 · Encrypted Era</span>
+              </button>
+            </div>
+
+            <div class="ptl-story-box">
+              <h3 class="ptl-story-title" id="ptl-title">broken PCs, 4 PM POGO &amp; ghatal maidan</h3>
+              <p class="ptl-story-copy" id="ptl-copy">
+                grew up taking apart desktop cases without permission, losing to Age of Empires II priests chanting wololo, watching M.A.D and Power Rangers S.P.D., and staying out playing football until streetlights flickered on.
+              </p>
+              <div class="ptl-tags" id="ptl-tags">
+                <span class="ptl-tag">ghatal town</span>
+                <span class="ptl-tag">age of empires II</span>
+                <span class="ptl-tag">pogo m.a.d &amp; oswald</span>
+                <span class="ptl-tag">street football</span>
+              </div>
+            </div>
+
+            <div class="ptl-nav-row">
+              <button type="button" class="mini-link-btn" id="ptl-prev">&larr; prev chapter</button>
+              <span class="mode-meta-hint" id="ptl-loc-hint">22.67°n 87.72°e · ghatal</span>
+              <button type="button" class="mini-link-btn" id="ptl-next">next chapter &rarr;</button>
+            </div>
+          </div>
+
+          <div class="ptl-viewfinder">
+            <img
+              id="ptl-photo"
+              src="assets/play-childhood.webp"
+              alt="Childhood flat-lay souvenirs from Ghatal"
+              loading="lazy"
+            />
+            <div class="ptl-osd">
+              <div class="ptl-osd-top">
+                <span id="ptl-osd-label">REC · CHAPTER 01</span>
+                <span id="ptl-osd-era">2003–2019</span>
+              </div>
+              <div class="ptl-osd-bottom">
+                <span id="ptl-osd-caption">starter pack: origami, football &amp; bent screwdrivers</span>
+                <span id="ptl-osd-frac">01/04</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Band B: Curated IG Photos, Posters & Off-Duty Fandom Shelf -->
       <div class="play-grid">
 
         <!-- Play 1: Curated IG Photo 1 — Slytherin Sparkler Night -->
@@ -919,6 +1055,7 @@
             alt="Festive Bengali group feast in Ghatal with flower garlands and smiling friends"
             class="play-photo-bg"
             style="object-position: center 26%;"
+            loading="lazy"
             width="424"
             height="306"
           />
@@ -932,7 +1069,105 @@
           </div>
         </article>
 
+        <!-- Play 9: Scenic Tea-Garden Hills Escape (from IMG_20250503_104424699_HDR) -->
+        <article class="play-card">
+          <img
+            src="assets/play-hills.webp"
+            alt="Daipayan standing above terraced mountain tea gardens looking out toward misty clouds"
+            class="play-photo-bg"
+            style="object-position: center 44%;"
+            loading="lazy"
+            width="1280"
+            height="960"
+          />
+          <div class="play-photo-scrim" aria-hidden="true"></div>
+          <span class="play-sticker-top">north bengal hills · may 2025</span>
+          <div class="play-card-overlay">
+            <p class="play-quote-big">
+              temporarily escaped spreadsheets, SLAs &amp; 90-day notice period lore.
+            </p>
+            <p class="play-sub-note">altitude therapy works slightly better than herbal tea</p>
+          </div>
+        </article>
+
+        <!-- Play 10: Off-Duty Fandom Deck (Brought back cleanly from Main Site Multiverse) -->
+        <article class="play-card play-fandom-card">
+          <div>
+            <div class="fandom-head">
+              <span class="work-tag">off-duty multiverse · scorpio · entj-a</span>
+              <span class="work-tag" id="fandom-mode-badge">fc barcelona</span>
+            </div>
+            <h3 class="play-band-title" style="margin-top: 12px;">fandom pit-wall &amp; house console</h3>
+            <p class="play-band-sub">tap a crest to trigger harmless off-duty rituals</p>
+
+            <div class="fandom-tabs" role="tablist" aria-label="Off-duty fandom channels">
+              <button type="button" class="fandom-tab-btn is-active" data-fandom="barca">
+                <img src="assets/logos/fcbarca-official.png" alt="" />
+                <span>Barça</span>
+              </button>
+              <button type="button" class="fandom-tab-btn" data-fandom="f1">
+                <img src="assets/icons/mercedes-f1.svg" alt="" />
+                <span>Mercedes F1</span>
+              </button>
+              <button type="button" class="fandom-tab-btn" data-fandom="slytherin">
+                <img src="assets/icons/slytherin-emblem.svg" alt="" />
+                <span>Slytherin</span>
+              </button>
+              <button type="button" class="fandom-tab-btn" data-fandom="spd">
+                <img src="assets/icons/powerrangers-emblem.svg" alt="" />
+                <span>S.P.D.</span>
+              </button>
+              <button type="button" class="fandom-tab-btn" data-fandom="bong">
+                <img src="assets/icons/kolkata-bong.svg" alt="" />
+                <span>Proud Bong</span>
+              </button>
+            </div>
+
+            <div class="fandom-arena">
+              <div class="fandom-stat" id="fandom-stat-line">tiki-taka chain: 72% possession · Pedri ready</div>
+              <p class="fandom-copy" id="fandom-copy-line">
+                still defending midfield possession cleanly while everyone panics in the 88th minute.
+              </p>
+            </div>
+          </div>
+
+          <button type="button" class="poster-action-pill" id="btn-fandom-action" style="margin-top: 16px;">
+            thread a pass to Lamine Yamal
+          </button>
+        </article>
+
       </div>
+
+      <!-- Band C: Curated Verified Internet Memes (ONLY IN PLAY) -->
+      <section class="meme-vault-wrap" id="play-meme-vault" aria-label="Curated internet meme vault">
+        <div class="play-band-head">
+          <div>
+            <h2 class="play-band-title">curated internet meme vault · 40 verified finds</h2>
+            <p class="play-band-sub">
+              hand-curated across cybersecurity, Indian IT life, overthinking, Marxist banter, Bengali snacks, guitar &amp; AoE II — click any meme to zoom &amp; check source
+            </p>
+          </div>
+          <div class="meme-vault-actions">
+            <span class="mode-meta-hint" id="meme-count-hint">showing 40 / 40</span>
+            <button type="button" class="poster-action-pill" id="btn-shuffle-meme">shuffle random meme</button>
+          </div>
+        </div>
+
+        <div class="meme-filter-bar" id="meme-filter-bar" role="group" aria-label="Filter memes by topic">
+          <button type="button" class="meme-filter-pill is-active" data-meme-cat="all">all (40)</button>
+          <button type="button" class="meme-filter-pill" data-meme-cat="top10">top 10 picks (10)</button>
+          <button type="button" class="meme-filter-pill" data-meme-cat="cybersecurity_and_IAM">cyber &amp; iam (8)</button>
+          <button type="button" class="meme-filter-pill" data-meme-cat="corporate_work_and_career">work &amp; india it (6)</button>
+          <button type="button" class="meme-filter-pill" data-meme-cat="overthinking_and_existential_humour">overthinking (6)</button>
+          <button type="button" class="meme-filter-pill" data-meme-cat="left_politics_and_social_commentary">left politics (4)</button>
+          <button type="button" class="meme-filter-pill" data-meme-cat="Bengali_and_Indian_context">bengali &amp; indian (4)</button>
+          <button type="button" class="meme-filter-pill" data-meme-cat="music_and_guitar">guitar (4)</button>
+          <button type="button" class="meme-filter-pill" data-meme-cat="coding_AI_and_Linux">ai &amp; linux (4)</button>
+          <button type="button" class="meme-filter-pill" data-meme-cat="marriage_and_gaming">married &amp; gaming (4)</button>
+        </div>
+
+        <div class="meme-grid" id="meme-vault-grid"></div>
+      </section>
     </div>
   </section>
 
@@ -989,6 +1224,9 @@
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
+      </div>
+      <div class="modal-media-box" id="modal-media-box" hidden>
+        <img id="modal-media-img" src="" alt="" />
       </div>
       <p class="work-desc" id="modal-summary" style="color: var(--ink-body);"></p>
       <ul class="modal-list" id="modal-list"></ul>
@@ -1050,6 +1288,7 @@
     </div>
   </section>
 
+  <script src="js/memes-data.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

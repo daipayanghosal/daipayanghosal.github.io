@@ -277,7 +277,10 @@
   const promptResponses = {
     about: [
       "ghatal -> midnapore (BCA 81.75%, Midnapore College) -> kolkata (Wipro since Jun 2022).",
-      "started with broken PCs and POGO, ended up wiring Saviynt EIC, Okta JML & LLM guardrails."
+      "started with broken PCs, Linux & POGO, ended up wiring Saviynt EIC, Okta JML & LLM guardrails."
+    ],
+    timeline: [
+      "2003–2019 Ghatal: broken PCs, AoE II (Wololo), POGO M.A.D & street football -> 2019–2022 Midnapore College BCA (81.75%) + Springer papers -> Jun 2022–Present Kolkata (Wipro AppSec -> IAM/IGA Architect & @kahonstory)."
     ],
     joke: [
       "i play guitar because apparently arguing with people wasn't enough noise.",
@@ -311,6 +314,18 @@
         appendTypingThenReply([
           "swapped hero backdrop to '" + nextId + "'. keep clicking or pick from the top bar!"
         ]);
+        return;
+      }
+
+      if (key === "memes") {
+        setMode("play");
+        appendTypingThenReply([
+          "flipped the switch to 'some play' — scrolling straight to the 40 verified memes!"
+        ]);
+        window.setTimeout(function () {
+          const vault = document.getElementById("play-meme-vault");
+          if (vault) vault.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 280);
         return;
       }
 
@@ -594,8 +609,8 @@
     if (panelPlay) panelPlay.hidden = !isPlay;
     if (metaHint) {
       metaHint.textContent = isPlay
-        ? "8 side quests & unfiltered chaos"
-        : "8 shipped systems & credentials";
+        ? "life timeline, 10 stories & 40 verified memes"
+        : "9 shipped systems & career timeline";
     }
   }
 
@@ -651,9 +666,349 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Work Dossier Modal
+     9B. Play Life Timeline Viewfinder & Off-Duty Fandom Console
+     ------------------------------------------------------------------------ */
+  const timelineChapters = [
+    {
+      id: "ghatal",
+      era: "2003 – 2019",
+      title: "broken PCs, 4 PM POGO & ghatal maidan",
+      copy: "grew up taking apart desktop cases without permission, losing to Age of Empires II priests chanting wololo, watching M.A.D and Power Rangers S.P.D., and staying out playing football until streetlights flickered on.",
+      tags: ["ghatal town", "age of empires II", "pogo m.a.d & oswald", "street football"],
+      loc: "22.67°n 87.72°e · ghatal",
+      photo: "assets/play-childhood.webp",
+      alt: "Childhood flat-lay souvenirs including origami, guitar pick, screwdriver, circuit board, and football scarf",
+      osd: "starter pack: origami, football & bent screwdrivers",
+      idxLabel: "01"
+    },
+    {
+      id: "midnapore",
+      era: "2019 – 2022",
+      title: "hostel chai, BCA algorithms & 0-3-5 noodling",
+      copy: "graduated in Computer Applications at Midnapore College (81.75%), picked up acoustic guitar as loud therapy between exams, and started publishing peer-reviewed computer-vision segmentation research.",
+      tags: ["midnapore college bca", "81.75%", "springer papers", "acoustic guitar"],
+      loc: "22.43°n 87.32°e · midnapore",
+      photo: "assets/play-guitar.webp",
+      alt: "Risograph acoustic guitar collage surrounded by paper stars and cables",
+      osd: "notes: 95% noodling, 5% dropping the pick inside the body",
+      idxLabel: "02"
+    },
+    {
+      id: "kolkata1",
+      era: "2022 – 2025",
+      title: "Sector V sprints, Durga Pujo & hills resets",
+      copy: "moved to Kolkata for Wipro AppSec & DevSecOps (Checkmarx SAST, CEH v12, Qualys VMDR), built the Bengali storytelling sanctuary @kahonstory (280+ stories), and escaped to mountain tea gardens whenever spreadsheets got loud.",
+      tags: ["wipro appsec", "20k pujo steps", "@kahonstory", "north bengal hills"],
+      loc: "22.57°n 88.36°e · kolkata",
+      photo: "assets/ig-puja.webp",
+      alt: "Daipayan smiling inside a softly illuminated Kolkata Durga Puja pandal",
+      osd: "oct 2024 · Sector V sprints -> pandal hopping",
+      idxLabel: "03"
+    },
+    {
+      id: "now",
+      era: "2025 – Now",
+      title: "IAM architect by day, encrypted chaos by night",
+      copy: "wiring Workday-to-Okta lifecycles and Saviynt EIC governance at Wipro, shipping VulnInvestigator & LLM Threat Lab at midnight, cheering Mercedes-AMG F1 and Barça on weekends, and dodging guitar trade-in questions.",
+      tags: ["saviynt L200", "scorpio · entj-a", "mercedes-amg f1", "fc barcelona"],
+      loc: "kolkata · encrypted",
+      photo: "assets/ig-slytherin.webp",
+      alt: "Daipayan in a Slytherin robe casting green sparkler light at night",
+      osd: "status: tea in one hand, plot twist in the other",
+      idxLabel: "04"
+    }
+  ];
+
+  const tlTabs = Array.prototype.slice.call(document.querySelectorAll(".ptl-tab[data-tl]"));
+  const tlTitle = document.getElementById("ptl-title");
+  const tlCopy = document.getElementById("ptl-copy");
+  const tlTags = document.getElementById("ptl-tags");
+  const tlLocHint = document.getElementById("ptl-loc-hint");
+  const tlPhoto = document.getElementById("ptl-photo");
+  const tlOsdLabel = document.getElementById("ptl-osd-label");
+  const tlOsdEra = document.getElementById("ptl-osd-era");
+  const tlOsdCaption = document.getElementById("ptl-osd-caption");
+  const tlOsdFrac = document.getElementById("ptl-osd-frac");
+  const tlCounterBadge = document.getElementById("ptl-counter-badge");
+  const tlPrev = document.getElementById("ptl-prev");
+  const tlNext = document.getElementById("ptl-next");
+  let activeTlIdx = 0;
+
+  function renderTimelineChapter(idx) {
+    activeTlIdx = (idx + timelineChapters.length) % timelineChapters.length;
+    const ch = timelineChapters[activeTlIdx];
+    tlTabs.forEach(function (t, i) {
+      const active = i === activeTlIdx;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if (tlTitle) tlTitle.textContent = ch.title;
+    if (tlCopy) tlCopy.textContent = ch.copy;
+    if (tlLocHint) tlLocHint.textContent = ch.loc;
+    if (tlPhoto) {
+      tlPhoto.src = ch.photo;
+      tlPhoto.alt = ch.alt;
+    }
+    if (tlOsdLabel) tlOsdLabel.textContent = "REC · CHAPTER " + ch.idxLabel;
+    if (tlOsdEra) tlOsdEra.textContent = ch.era;
+    if (tlOsdCaption) tlOsdCaption.textContent = ch.osd;
+    if (tlOsdFrac) tlOsdFrac.textContent = ch.idxLabel + "/04";
+    if (tlCounterBadge) tlCounterBadge.textContent = "chapter " + ch.idxLabel + " / 04";
+    if (tlTags) {
+      tlTags.innerHTML = "";
+      ch.tags.forEach(function (tg) {
+        const sp = document.createElement("span");
+        sp.className = "ptl-tag";
+        sp.textContent = tg;
+        tlTags.appendChild(sp);
+      });
+    }
+  }
+
+  tlTabs.forEach(function (btn, idx) {
+    btn.addEventListener("click", function () {
+      renderTimelineChapter(idx);
+    });
+  });
+  if (tlPrev) tlPrev.addEventListener("click", function () { renderTimelineChapter(activeTlIdx - 1); });
+  if (tlNext) tlNext.addEventListener("click", function () { renderTimelineChapter(activeTlIdx + 1); });
+
+  const fandomChannels = {
+    barca: {
+      badge: "fc barcelona",
+      btnLabel: "thread a pass to Lamine Yamal",
+      stat: "tiki-taka chain: 72% possession · Pedri ready",
+      copy: "still defending midfield possession cleanly while everyone panics in the 88th minute.",
+      actions: [
+        "pass completed: Pedri -> Gavi -> Lamine Yamal (75% possession!)",
+        "el clásico counter broken cleanly before halfway line.",
+        "scoreline mood: Visca el Barça from Salt Lake Sector V."
+      ]
+    },
+    f1: {
+      badge: "mercedes-amg f1",
+      btnLabel: "activate DRS down Kemmel Straight",
+      stat: "STRAT 2 · DRS armed · +0.28s in sector 2",
+      copy: "sunday race telemetry overrides work brain instantly — box box for softs before lap 42.",
+      actions: [
+        "DRS wide open at 328 km/h — clean slipstream overtake complete!",
+        "Toto Wolff headset intact. purple micro-sector locked.",
+        "pit stop check: 2.1s stationary, fresh mediums fitted."
+      ]
+    },
+    slytherin: {
+      badge: "house slytherin",
+      btnLabel: "cast harmless dungeon mischief",
+      stat: "ambition: 100% · sarcasm: 94% · mischief armed",
+      copy: "sorted into Slytherin mainly for resourcefulness and plotting weekend naps.",
+      actions: [
+        "Rictusempra! rival group chat reduced to laughing tears.",
+        "sneaked past Mrs. Norris to steal the last plate of biryani.",
+        "still checking the window for late Hogwarts owls."
+      ]
+    },
+    spd: {
+      badge: "power rangers s.p.d.",
+      btnLabel: "trigger S.P.D. Emergency morph",
+      stat: "DELTA RUNNER ONLINE · SHADOW SABER READY",
+      copy: "Doggie Cruger remains objectively the coolest mentor of 2000s Jetix/POGO television.",
+      actions: [
+        "S.P.D. Emergency! Judgement scanner confirms: zero bedtime compliance.",
+        "Delta Squad Megazord online against Monday morning syncs.",
+        "Shadow Saber 100-strike cleared the entire bug backlog."
+      ]
+    },
+    bong: {
+      badge: "proud bong",
+      btnLabel: "run kolkata biryani aloo audit",
+      stat: "bhar cha consumed: 2 · potato verdict: non-negotiable",
+      copy: "two hard laws of Bengal: aloo belongs in biryani, and hidden elaichi is an act of betrayal.",
+      actions: [
+        "audit passed: generous golden aloo spotted, zero rogue elaichi.",
+        "emergency bhar-er cha poured during the 4 PM adda interval.",
+        "robibar dupure mangsho bhaat protocol scheduled for Sunday."
+      ]
+    }
+  };
+
+  const fandomTabs = Array.prototype.slice.call(document.querySelectorAll(".fandom-tab-btn[data-fandom]"));
+  const fandomBadge = document.getElementById("fandom-mode-badge");
+  const fandomStat = document.getElementById("fandom-stat-line");
+  const fandomCopy = document.getElementById("fandom-copy-line");
+  const fandomBtn = document.getElementById("btn-fandom-action");
+  let activeFandom = "barca";
+  let fandomStep = 0;
+
+  function setFandomChannel(key) {
+    const ch = fandomChannels[key];
+    if (!ch) return;
+    activeFandom = key;
+    fandomStep = 0;
+    fandomTabs.forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-fandom") === key);
+    });
+    if (fandomBadge) fandomBadge.textContent = ch.badge;
+    if (fandomStat) fandomStat.textContent = ch.stat;
+    if (fandomCopy) fandomCopy.textContent = ch.copy;
+    if (fandomBtn) fandomBtn.textContent = ch.btnLabel;
+  }
+
+  fandomTabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setFandomChannel(btn.getAttribute("data-fandom"));
+    });
+  });
+
+  if (fandomBtn) {
+    fandomBtn.addEventListener("click", function () {
+      const ch = fandomChannels[activeFandom];
+      if (!ch || !fandomStat) return;
+      fandomStat.textContent = ch.actions[fandomStep % ch.actions.length];
+      fandomStep += 1;
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9C. Play-Only Verified Meme Vault (Filter, Shuffle & Lightbox)
+     ------------------------------------------------------------------------ */
+  const memeGrid = document.getElementById("meme-vault-grid");
+  const memeCountHint = document.getElementById("meme-count-hint");
+  const memeFilterPills = Array.prototype.slice.call(
+    document.querySelectorAll(".meme-filter-pill[data-meme-cat]")
+  );
+  const shuffleMemeBtn = document.getElementById("btn-shuffle-meme");
+  const allMemes = Array.isArray(window.PORTFOLIO_MEMES) ? window.PORTFOLIO_MEMES : [];
+  let activeMemeFilter = "all";
+
+  function getFilteredMemes(catKey) {
+    if (catKey === "all") return allMemes;
+    if (catKey === "top10") {
+      return allMemes.filter(function (m) { return m.is_top10; });
+    }
+    if (catKey === "marriage_and_gaming") {
+      return allMemes.filter(function (m) {
+        return m.category === "married_life_and_everyday_chaos" || m.category === "gaming_and_fandom";
+      });
+    }
+    return allMemes.filter(function (m) { return m.category === catKey; });
+  }
+
+  function renderMemeVault(catKey) {
+    activeMemeFilter = catKey || "all";
+    if (!memeGrid) return;
+    const list = getFilteredMemes(activeMemeFilter);
+    memeFilterPills.forEach(function (p) {
+      p.classList.toggle("is-active", p.getAttribute("data-meme-cat") === activeMemeFilter);
+    });
+    if (memeCountHint) {
+      memeCountHint.textContent = "showing " + list.length + " / " + allMemes.length;
+    }
+
+    memeGrid.innerHTML = "";
+    list.forEach(function (m) {
+      const card = document.createElement("article");
+      card.className = "meme-card";
+      card.tabIndex = 0;
+
+      const top = document.createElement("div");
+      top.className = "meme-card-top";
+      const catBadge = document.createElement("span");
+      catBadge.className = "meme-cat-pill";
+      catBadge.textContent = m.category_label + (m.kind === "template" ? " · template" : "");
+      const scoreBadge = document.createElement("span");
+      scoreBadge.className = "meme-score-pill";
+      scoreBadge.textContent = m.score + "/100";
+      top.appendChild(catBadge);
+      top.appendChild(scoreBadge);
+
+      const frame = document.createElement("div");
+      frame.className = "meme-media-frame";
+      const img = document.createElement("img");
+      img.src = m.local_src;
+      img.alt = m.title;
+      img.loading = "lazy";
+      frame.appendChild(img);
+
+      const textWrap = document.createElement("div");
+      const h3 = document.createElement("h3");
+      h3.className = "meme-card-title";
+      h3.textContent = m.title;
+      const whyP = document.createElement("p");
+      whyP.className = "meme-card-why";
+      whyP.textContent = m.why;
+      textWrap.appendChild(h3);
+      textWrap.appendChild(whyP);
+
+      const foot = document.createElement("div");
+      foot.className = "meme-card-foot";
+      const platSpan = document.createElement("span");
+      platSpan.textContent = m.platform + (m.creator ? " · @" + m.creator : "");
+      const srcLink = document.createElement("a");
+      srcLink.href = m.source_url;
+      srcLink.target = "_blank";
+      srcLink.rel = "noopener";
+      srcLink.className = "meme-source-link";
+      srcLink.textContent = "source ↗";
+      srcLink.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+      foot.appendChild(platSpan);
+      foot.appendChild(srcLink);
+
+      card.appendChild(top);
+      card.appendChild(frame);
+      card.appendChild(textWrap);
+      card.appendChild(foot);
+
+      card.addEventListener("click", function () {
+        openMemeModal(m, card);
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openMemeModal(m, card);
+        }
+      });
+
+      memeGrid.appendChild(card);
+    });
+  }
+
+  memeFilterPills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      renderMemeVault(pill.getAttribute("data-meme-cat"));
+    });
+  });
+
+  if (shuffleMemeBtn) {
+    shuffleMemeBtn.addEventListener("click", function () {
+      const list = getFilteredMemes(activeMemeFilter);
+      if (!list.length) return;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      openMemeModal(pick, shuffleMemeBtn);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Work Dossier & Meme Lightbox Modal
      ------------------------------------------------------------------------ */
   const modalData = {
+    timeline: {
+      tag: "2019 – Present · Midnapore -> Kolkata",
+      title: "Full Career, Research & Academic Timeline",
+      summary:
+        "From Midnapore College undergraduate computer science research to four years of production cybersecurity at Wipro Limited spanning AppSec, DevSecOps, and enterprise IAM architecture.",
+      points: [
+        "Oct 2025 – Present · Cyber Security Analyst (IAM), Wipro Limited (Kolkata): Designing Saviynt EIC RBAC & SoD policies, Workday-to-Okta JML lifecycle automation, and ServiceNow ITGC audit workflows.",
+        "Jun 2022 – Oct 2025 · Cyber Security Analyst (AppSec & DevSecOps), Wipro Limited (Kolkata): Led Checkmarx SAST reviews, application risk assessments, CI/CD security gating, EC-Council CEH v12 (2023) & Qualys VMDR (2024).",
+        "2021 – 2023 · Published AI & Vision Researcher: Co-authored 4 peer-reviewed Springer Nature & conference publications in chaotic optimization and biomedical/agricultural clustering.",
+        "2019 – 2022 · Bachelor of Computer Applications (BCA), Midnapore College (Autonomous), Vidyasagar University — 81.75%."
+      ],
+      links: [
+        { label: "Download Resume PDF", url: "assets/Daipayan_Ghosal_Resume.pdf", download: true },
+        { label: "Google Scholar Profile", url: "https://scholar.google.com/citations?user=eT3-swYAAAAJ" }
+      ]
+    },
     vulninvestigator: {
       tag: "Threat intelligence · Live web app",
       title: "VulnInvestigator",
@@ -786,17 +1141,71 @@
   const modalBackdrop = document.getElementById("work-modal");
   const modalTag = document.getElementById("modal-tag");
   const modalTitle = document.getElementById("modal-title");
+  const modalMediaBox = document.getElementById("modal-media-box");
+  const modalMediaImg = document.getElementById("modal-media-img");
   const modalSummary = document.getElementById("modal-summary");
   const modalList = document.getElementById("modal-list");
   const modalActions = document.getElementById("modal-actions");
   const modalCloseBtn = document.getElementById("modal-close");
   let lastTriggerEl = null;
 
+  function openMemeModal(m, triggerEl) {
+    if (!m || !modalBackdrop) return;
+    lastTriggerEl = triggerEl || null;
+    if (modalTag) modalTag.textContent = m.category_label + " · " + m.score + "/100 match";
+    if (modalTitle) modalTitle.textContent = m.title;
+    if (modalMediaBox && modalMediaImg) {
+      modalMediaImg.src = m.local_src;
+      modalMediaImg.alt = m.title;
+      modalMediaBox.hidden = false;
+    }
+    if (modalSummary) modalSummary.textContent = m.why;
+    if (modalList) {
+      modalList.innerHTML = "";
+      [
+        "Sarcasm style: " + m.sarcasm_type,
+        "Format: " + (m.kind === "template" ? "Canonical meme format / template" : "Verified existing meme post"),
+        "Origin: " + m.platform + (m.creator ? " (@" + m.creator + ")" : "") + " · " + m.era,
+        "Shareability: " + m.shareability + " · Workplace note: " + m.workplace_safety
+      ].forEach(function (line) {
+        const li = document.createElement("li");
+        li.textContent = line;
+        modalList.appendChild(li);
+      });
+    }
+    if (modalActions) {
+      modalActions.innerHTML = "";
+      const srcBtn = document.createElement("a");
+      srcBtn.href = m.source_url;
+      srcBtn.target = "_blank";
+      srcBtn.rel = "noopener";
+      srcBtn.className = "pill-resume-btn";
+      srcBtn.textContent = "Open source post ↗";
+      modalActions.appendChild(srcBtn);
+      if (m.template_url && m.template_url !== m.source_url) {
+        const tmplBtn = document.createElement("a");
+        tmplBtn.href = m.template_url;
+        tmplBtn.target = "_blank";
+        tmplBtn.rel = "noopener";
+        tmplBtn.className = "mini-link-btn";
+        tmplBtn.textContent = "Open template ↗";
+        modalActions.appendChild(tmplBtn);
+      }
+    }
+    modalBackdrop.classList.add("is-open");
+    modalBackdrop.setAttribute("aria-hidden", "false");
+    if (modalCloseBtn) modalCloseBtn.focus();
+  }
+
   function openModal(id, triggerEl) {
     const item = modalData[id];
     if (!item || !modalBackdrop) return;
     lastTriggerEl = triggerEl || null;
 
+    if (modalMediaBox && modalMediaImg) {
+      modalMediaBox.hidden = true;
+      modalMediaImg.src = "";
+    }
     if (modalTag) modalTag.textContent = item.tag;
     if (modalTitle) modalTitle.textContent = item.title;
     if (modalSummary) modalSummary.textContent = item.summary;
@@ -863,6 +1272,10 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeModal();
   });
+
+  renderTimelineChapter(0);
+  setFandomChannel("barca");
+  renderMemeVault("all");
 
   /* ------------------------------------------------------------------------
      11. Sticky Bottom Pill "say hi"
