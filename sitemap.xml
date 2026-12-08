@@ -3,23 +3,23 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://daipayanghosal.github.io/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://daipayanghosal.github.io/assets/profile.jpg</image:loc>
+      <image:loc>https://daipayanghosal.github.io/assets/profile-card.webp</image:loc>
       <image:title>Daipayan Ghosal — Cybersecurity Analyst &amp; IGA Architect</image:title>
-      <image:caption>Daipayan Ghosal portrait</image:caption>
+      <image:caption>Portrait of Daipayan Ghosal</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://daipayanghosal.github.io/assets/hero-cyber.webp</image:loc>
-      <image:title>Neon city rooftop cyberpunk skyline hero illustration</image:title>
-      <image:caption>Cel-shaded midnight Neo-Tokyo rooftop overlook</image:caption>
+      <image:loc>https://daipayanghosal.github.io/assets/bg-canopy.webp</image:loc>
+      <image:title>Sunlit forest canopy portfolio hero backdrop</image:title>
+      <image:caption>Upward view through green canopy leaves and summer sky</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://daipayanghosal.github.io/assets/hero-sunny.webp</image:loc>
-      <image:title>Sunlit coastal cyber harbor solarpunk light theme illustration</image:title>
-      <image:caption>Hand-painted sunlit terrace overlooking coastal futuristic harbor</image:caption>
+      <image:loc>https://daipayanghosal.github.io/assets/bg-hills.webp</image:loc>
+      <image:title>Daipayan overlooking green hills and cloudbanks</image:title>
+      <image:caption>Mountain tea-estate horizon photograph</image:caption>
     </image:image>
   </url>
 </urlset>

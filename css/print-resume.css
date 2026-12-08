@@ -1,134 +1,105 @@
 /* ==========================================================================
-   PRINT RESUME / EXECUTIVE PDF STYLESHEET
-   Optimized for A4 / Letter executive print output
+   PRINT STYLESHEET — CLEAN ATS-FRIENDLY EXECUTIVE LEDGER
    ========================================================================== */
 
 @media print {
-  .site-wallpaper-stage,
-  .hud-nav,
-  .side-navbar,
-  .side-navbar-backdrop,
-  .palette-overlay,
-  .dossier-hero-actions,
-  .workbench-split,
-  .filter-pills,
-  .project-preview-box,
-  .project-actions-row,
-  .dossier-contact-actions,
-  .contact-external-links,
-  .copy-hint,
-  footer {
-    display: none !important;
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
   }
 
-  .reticle-frame::before,
-  .reticle-frame::after,
-  .liquid-rim::before {
-    display: none !important;
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
   }
 
-  body,
-  .dossier-root {
+  body {
     background: #ffffff !important;
-    color: #16181d !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    font-size: 9.5pt !important;
-    line-height: 1.45 !important;
+    color: #111827 !important;
+    font-size: 10pt !important;
+    line-height: 1.42 !important;
   }
 
-  .dossier-container,
-  .hero-stage-inner {
-    max-width: 100% !important;
-    padding: 0 !important;
+  .hero-stage,
+  .playground-section,
+  .site-footer,
+  .floating-capsule,
+  .modal-backdrop,
+  .status-toast {
+    display: none !important;
   }
 
-  .hero-glass-card {
-    max-width: 100% !important;
-    padding: 0 0 12pt 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
+  .print-resume-ledger {
+    display: block !important;
+    color: #111827 !important;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
-  .dossier-avatar-wrap {
-    width: 44pt !important;
-    height: 44pt !important;
-    border: 1pt solid #d4d4d8 !important;
+  .print-header {
+    border-bottom: 1.5px solid #18181b;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
   }
 
-  .dossier-headline {
-    font-size: 18pt !important;
-    color: #16181d !important;
+  .print-name {
+    font-size: 20pt;
+    font-weight: 600;
+    margin: 0 0 2px;
   }
 
-  .hero-workbench-window,
-  .workbench-kpi-bar,
-  .section-header-glass,
-  .project-bento-card,
-  .arch-pipeline-card,
-  .guardrail-gate,
-  .skills-glass-sheet,
-  .exp-sticky-rail,
-  .timeline-entry-card,
-  .research-glass-list,
-  .creds-glass-sheet,
-  .contact-band {
-    background: transparent !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    border-color: #d4d4d8 !important;
-    page-break-inside: avoid;
+  .print-role {
+    font-size: 11pt;
+    color: #3f3f46;
+    margin: 0 0 6px;
   }
 
-  .workbench-kpi-bar {
-    grid-template-columns: repeat(4, 1fr) !important;
-    border-top: 1pt solid #d4d4d8 !important;
-    border-bottom: 1pt solid #d4d4d8 !important;
+  .print-contact-line {
+    font-size: 9.5pt;
+    color: #52525b;
+    margin: 0;
   }
 
-  .exp-sticky-rail {
-    position: static !important;
+  .print-sec-title {
+    font-size: 10.5pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid #d4d4d8;
+    padding-bottom: 3px;
+    margin: 14px 0 8px;
   }
 
-  .dossier-hero-lead,
-  .dossier-section-subtitle,
-  .project-desc,
-  .arch-node-desc,
-  .dossier-deliverables li,
-  .bib-abstract,
-  .cred-scope,
-  .workbench-kpi-lbl,
-  .exp-company-name {
-    color: #3f3f46 !important;
+  .print-item {
+    margin-bottom: 10px;
+    break-inside: avoid;
   }
 
-  .project-title,
-  .dossier-section-title,
-  .workbench-kpi-val,
-  .dossier-role-name,
-  .bib-title,
-  .cred-title,
-  strong {
-    color: #16181d !important;
+  .print-item-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 10pt;
   }
 
-  .dossier-hero-section,
-  .dossier-section {
-    padding: 12pt 0 !important;
-    border-bottom: 1pt solid #e4e4e7 !important;
+  .print-item-meta {
+    font-weight: 400;
+    color: #52525b;
   }
 
-  .dossier-email-pill {
-    border: none !important;
-    padding: 0 !important;
-    color: #16181d !important;
-    background: transparent !important;
+  .print-bullets {
+    margin: 4px 0 0;
+    padding-left: 16px;
+  }
+
+  .print-bullets li {
+    margin-bottom: 2px;
   }
 
   a {
-    color: #16181d !important;
-    text-decoration: underline !important;
+    color: #111827 !important;
+    text-decoration: none !important;
   }
 }
