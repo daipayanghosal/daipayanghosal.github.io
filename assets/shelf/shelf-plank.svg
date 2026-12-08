@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 94" fill="none">
+  <!-- Main shelf plank shadow & warm oak board matching Sharvari's shelf silhouettes -->
+  <path d="M18 30 L1102 30 L1094 88 L1076 88 L1072 34 L568 34 L564 88 L544 88 L540 34 L52 34 L48 88 L28 88 Z" fill="#6b4423" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="6" y="10" width="1108" height="22" rx="4" fill="#9c663b" stroke="#18181b" stroke-width="3.5"/>
+  <line x1="22" y1="18" x2="410" y2="18" stroke="#7c4e29" stroke-width="2" stroke-linecap="round"/>
+  <line x1="480" y1="22" x2="960" y2="22" stroke="#7c4e29" stroke-width="2" stroke-linecap="round"/>
+</svg>

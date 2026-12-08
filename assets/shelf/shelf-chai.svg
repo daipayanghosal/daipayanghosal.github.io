@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 124" fill="none">
+  <!-- Steaming Matir Bhar / speckled ceramic chai mug -->
+  <path d="M54 24 C48 16 60 10 56 4" stroke="#71717a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M76 22 C70 14 82 8 78 2" stroke="#71717a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M112 52 L134 52 C145 52 150 62 148 76 C146 88 136 96 124 96 L108 96" stroke="#18181b" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M26 38 L114 38 L104 106 C102 114 94 118 86 118 L54 118 C46 118 38 114 36 106 Z" fill="#bfdbfe" stroke="#18181b" stroke-width="3.8" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="38" rx="44" ry="8" fill="#7c2d12" stroke="#18181b" stroke-width="3.2"/>
+  <circle cx="52" cy="68" r="2.5" fill="#1d4ed8"/>
+  <circle cx="88" cy="82" r="2.5" fill="#1d4ed8"/>
+  <circle cx="66" cy="96" r="2" fill="#1d4ed8"/>
+</svg>

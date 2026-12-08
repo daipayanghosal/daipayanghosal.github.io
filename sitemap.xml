@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://daipayanghosal.github.io/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -12,14 +12,14 @@
       <image:caption>Portrait of Daipayan Ghosal</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://daipayanghosal.github.io/assets/bg-canopy.webp</image:loc>
-      <image:title>Sunlit forest canopy portfolio hero backdrop</image:title>
-      <image:caption>Upward view through green canopy leaves and summer sky</image:caption>
+      <image:loc>https://daipayanghosal.github.io/assets/backdrop-mountains.webp</image:loc>
+      <image:title>Himalayan alpenglow mountain ridges backdrop</image:title>
+      <image:caption>Golden Himalayan peaks above layered blue foothill ridges</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://daipayanghosal.github.io/assets/bg-hills.webp</image:loc>
-      <image:title>Daipayan overlooking green hills and cloudbanks</image:title>
-      <image:caption>Mountain tea-estate horizon photograph</image:caption>
+      <image:loc>https://daipayanghosal.github.io/assets/play-hills.webp</image:loc>
+      <image:title>Daipayan overlooking terraced green mountain tea slopes</image:title>
+      <image:caption>North Bengal hills horizon photograph</image:caption>
     </image:image>
   </url>
 </urlset>

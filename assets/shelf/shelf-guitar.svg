@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 280" fill="none">
+  <!-- Acoustic guitar leaning against shelf -->
+  <g transform="rotate(9 90 140)">
+    <rect x="81" y="14" width="18" height="106" fill="#78350f" stroke="#18181b" stroke-width="3.2"/>
+    <rect x="75" y="4" width="30" height="22" rx="4" fill="#451a03" stroke="#18181b" stroke-width="3.2"/>
+    <path d="M88 104 C56 104 42 128 48 156 C52 174 62 178 58 192 C44 212 36 250 90 264 C144 250 136 212 122 192 C118 178 128 174 132 156 C138 128 124 104 92 104 Z" fill="#d97706" stroke="#18181b" stroke-width="3.8" stroke-linejoin="round"/>
+    <circle cx="90" cy="176" r="18" fill="#18181b" stroke="#fef3c7" stroke-width="2.5"/>
+    <rect x="72" y="218" width="36" height="10" rx="3" fill="#451a03" stroke="#18181b" stroke-width="2.5"/>
+    <line x1="85" y1="22" x2="85" y2="218" stroke="#fef3c7" stroke-width="1.2"/>
+    <line x1="90" y1="22" x2="90" y2="218" stroke="#fef3c7" stroke-width="1.2"/>
+    <line x1="95" y1="22" x2="95" y2="218" stroke="#fef3c7" stroke-width="1.2"/>
+  </g>
+</svg>

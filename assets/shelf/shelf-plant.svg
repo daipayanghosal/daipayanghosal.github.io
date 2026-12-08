@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 380" fill="none">
+  <!-- Snake plant in tan ceramic pot -->
+  <path d="M52 244 C38 190 36 128 50 76 C64 118 72 188 74 244 Z" fill="#15803d" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M96 244 C82 162 84 82 104 20 C124 84 128 164 118 244 Z" fill="#22c55e" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M138 244 C136 176 146 110 166 56 C174 112 172 178 156 244 Z" fill="#16a34a" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M72 244 C64 188 68 130 82 88 C94 134 94 190 92 244 Z" fill="#4ade80" stroke="#18181b" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M114 244 C118 188 128 142 142 104 C146 150 142 194 134 244 Z" fill="#16a34a" stroke="#18181b" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Pot -->
+  <path d="M44 238 L166 238 L152 362 C150 370 142 374 134 374 L76 374 C68 374 60 370 58 362 Z" fill="#d9a066" stroke="#18181b" stroke-width="3.8" stroke-linejoin="round"/>
+  <rect x="38" y="226" width="134" height="22" rx="6" fill="#e5b482" stroke="#18181b" stroke-width="3.8"/>
+</svg>

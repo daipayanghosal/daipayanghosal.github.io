@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 330" fill="none">
+  <!-- Black & white striped desk lamp matching Sharvari's dark-mode switch -->
+  <!-- Base & stem -->
+  <ellipse cx="110" cy="310" rx="54" ry="12" fill="#27272a" stroke="#18181b" stroke-width="3.8"/>
+  <rect x="103" y="138" width="14" height="172" rx="4" fill="#3f3f46" stroke="#18181b" stroke-width="3.6"/>
+  <!-- Pull cord -->
+  <line x1="84" y1="146" x2="84" y2="196" stroke="#18181b" stroke-width="2.6"/>
+  <circle cx="84" cy="202" r="6" fill="#fde047" stroke="#18181b" stroke-width="2.6"/>
+  <!-- Striped Lampshade -->
+  <path d="M46 28 L174 28 L198 144 L22 144 Z" fill="#ffffff" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M70 28 L58 144" stroke="#18181b" stroke-width="9"/>
+  <path d="M110 28 L110 144" stroke="#18181b" stroke-width="10"/>
+  <path d="M150 28 L162 144" stroke="#18181b" stroke-width="9"/>
+  <path d="M46 28 L174 28 L198 144 L22 144 Z" fill="none" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="28" rx="64" ry="10" fill="#fde047" stroke="#18181b" stroke-width="3.6"/>
+</svg>
