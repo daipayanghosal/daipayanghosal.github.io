@@ -586,31 +586,31 @@
 
   /* Exact collision-free bay slots matching Sharvari's multi-height staggered shelf aesthetic */
   const BAY_SLOTS_STANDARD = [
-    { left: 26, top: 18, width: 244, z: 7 },
-    { left: 320, top: 44, width: 256, z: 9 },
-    { left: 626, top: 12, width: 248, z: 6 },
-    { left: 86, top: 274, width: 236, z: 3 },
-    { left: 422, top: 288, width: 246, z: 2 },
-    { left: 742, top: 266, width: 236, z: 4 }
+    { left: 26, top: 14, width: 244, z: 7, maxJit: 8 },
+    { left: 320, top: 24, width: 256, z: 9, maxJit: 8 },
+    { left: 626, top: 12, width: 248, z: 6, maxJit: 8 },
+    { left: 86, top: 278, width: 236, z: 3, maxJit: 6 },
+    { left: 422, top: 286, width: 246, z: 2, maxJit: 6 },
+    { left: 742, top: 274, width: 236, z: 4, maxJit: 6 }
   ];
 
-  /* Bay 0 reserves right side x:770..1080 for the tall About & Timeline Creator card (just like Sharvari's shelf!) */
+  /* Bay 0 reserves right side x:772..1085 for the tall About & Timeline Creator card */
   const BAY_SLOTS_INTRO = [
-    { left: 20, top: 16, width: 232, z: 7 },
-    { left: 280, top: 44, width: 244, z: 8 },
-    { left: 548, top: 14, width: 204, z: 6 },
-    { left: 270, top: 282, width: 232, z: 3 },
-    { left: 520, top: 294, width: 222, z: 2 }
+    { left: 18, top: 14, width: 230, z: 7, maxJit: 8 },
+    { left: 278, top: 24, width: 240, z: 8, maxJit: 8 },
+    { left: 544, top: 12, width: 204, z: 6, maxJit: 8 },
+    { left: 270, top: 282, width: 232, z: 3, maxJit: 6 },
+    { left: 522, top: 288, width: 220, z: 2, maxJit: 6 }
   ];
 
   /* Last Bay keeps right corner clear at x >= 880 for the Striped Desk Lamp dark-mode toggle */
   const BAY_SLOTS_LAMP = [
-    { left: 24, top: 16, width: 242, z: 7 },
-    { left: 312, top: 42, width: 254, z: 8 },
-    { left: 604, top: 14, width: 240, z: 6 },
-    { left: 48, top: 278, width: 236, z: 3 },
-    { left: 332, top: 286, width: 244, z: 2 },
-    { left: 602, top: 274, width: 224, z: 4 }
+    { left: 24, top: 14, width: 242, z: 7, maxJit: 8 },
+    { left: 312, top: 24, width: 254, z: 8, maxJit: 8 },
+    { left: 604, top: 12, width: 240, z: 6, maxJit: 8 },
+    { left: 48, top: 280, width: 236, z: 3, maxJit: 6 },
+    { left: 332, top: 286, width: 244, z: 2, maxJit: 6 },
+    { left: 602, top: 278, width: 224, z: 4, maxJit: 6 }
   ];
 
   const shelfStageEl = document.getElementById("stage-shelf");
@@ -743,8 +743,9 @@
     card.type = "button";
     card.className = "shelf-poster " + frameCls;
 
-    const jitterY = ((idxInShelf * 17 + bayIdx * 11) % 24) - 10;
-    const jitterRot = (((idxInShelf * 7) % 9) - 4) * 0.55;
+    const maxJit = slot.maxJit || 6;
+    const jitterY = ((idxInShelf * 17 + bayIdx * 11) % (maxJit * 2 + 1)) - maxJit;
+    const jitterRot = (((idxInShelf * 7) % 9) - 4) * 0.5;
     card.style.left = slot.left + "px";
     card.style.top = Math.max(4, slot.top + jitterY) + "px";
     card.style.width = slot.width + "px";
@@ -906,11 +907,11 @@
         appendProp(bay, "assets/shelf/shelf-books.svg", "", { left: "16px", top: "366px", width: "126px" });
         appendProp(bay, "assets/shelf/shelf-plant.svg", "", { left: "152px", top: "242px", width: "112px" });
       } else if (bayIdx % 2 === 1) {
-        appendProp(bay, "assets/shelf/shelf-guitar.svg", "", { left: "212px", top: "306px", width: "112px" });
-        appendProp(bay, "assets/shelf/shelf-chai.svg", "", { left: "696px", top: "436px", width: "92px" });
+        appendProp(bay, "assets/shelf/shelf-guitar.svg", "", { left: "340px", top: "306px", width: "108px" });
+        appendProp(bay, "assets/shelf/shelf-chai.svg", "", { left: "706px", top: "436px", width: "88px" });
       } else {
-        appendProp(bay, "assets/shelf/shelf-plant.svg", "", { left: "16px", top: "252px", width: "106px" });
-        appendProp(bay, "assets/shelf/shelf-chai.svg", "", { left: "692px", top: "436px", width: "92px" });
+        appendProp(bay, "assets/shelf/shelf-plant.svg", "", { left: "14px", top: "252px", width: "102px" });
+        appendProp(bay, "assets/shelf/shelf-chai.svg", "", { left: "706px", top: "436px", width: "88px" });
       }
 
       /* Always place the Striped Desk Lamp toggle cleanly on the last bay */
