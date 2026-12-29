@@ -1,17 +1,16 @@
 /* ==========================================================================
-   PORTFOLIO INTERACTIVITY — DAIPAYAN v1.0
+   DAIPAYAN GHOSAL — CLEAN ARCHITECTURAL INTERACTIVITY
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const EMAIL = "daipayanghosal@outlook.com";
-  const STAGE_ORDER = ["hero", "shelf", "work"];
   const REDUCED_MOTION =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. Toast Helper
+     1. Toast Notification Helper
      ------------------------------------------------------------------------ */
   const toastEl = document.getElementById("status-toast");
   let toastTimer = null;
@@ -23,1078 +22,229 @@
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(function () {
       toastEl.classList.remove("is-visible");
-    }, 2400);
+    }, 2600);
   }
 
   /* ------------------------------------------------------------------------
-     2. Stage Navigation (Clean, Zero Blur Morphs)
+     2. Copy Email Buttons & Contact Form
      ------------------------------------------------------------------------ */
-  const stageEls = {};
-  STAGE_ORDER.forEach(function (name) {
-    stageEls[name] = document.getElementById("stage-" + name);
-  });
-
-  const stageNavBtns = Array.prototype.slice.call(
-    document.querySelectorAll("[data-goto-stage]")
-  );
-  let activeStage = "hero";
-  let isMorphing = false;
-  let lastWheelMorphAt = 0;
-
-  function updateStageNavStates(name) {
-    stageNavBtns.forEach(function (btn) {
-      if (btn.classList.contains("dock-stage-btn") || btn.classList.contains("stage-pill-btn")) {
-        const isCurrent = btn.getAttribute("data-goto-stage") === name;
-        btn.classList.toggle("is-active", isCurrent);
-        btn.setAttribute("aria-current", isCurrent ? "page" : "false");
-      }
-    });
-  }
-
-  function applyStageDom(targetName) {
-    STAGE_ORDER.forEach(function (name) {
-      const el = stageEls[name];
-      if (!el) return;
-      const isTarget = name === targetName;
-      el.hidden = !isTarget;
-      el.classList.remove("is-morph-entering");
-      if (isTarget) {
-        void el.offsetWidth;
-        el.classList.add("is-morph-entering");
-      }
-    });
-    activeStage = targetName;
-    updateStageNavStates(targetName);
-    window.scrollTo({ top: 0, behavior: "instant" });
-    if (targetName === "shelf") {
-      updateShelfScale();
-    }
-  }
-
-  function transitionToStage(targetName) {
-    if (!stageEls[targetName] || targetName === activeStage || isMorphing) return;
-
-    const fromIdx = STAGE_ORDER.indexOf(activeStage);
-    const toIdx = STAGE_ORDER.indexOf(targetName);
-    document.documentElement.setAttribute(
-      "data-morph-dir",
-      toIdx >= fromIdx ? "forward" : "backward"
-    );
-
-    if (document.startViewTransition && !REDUCED_MOTION) {
-      isMorphing = true;
-      const vt = document.startViewTransition(function () {
-        applyStageDom(targetName);
-      });
-      vt.finished.finally(function () {
-        isMorphing = false;
-      });
-      return;
-    }
-
-    applyStageDom(targetName);
-  }
-
-  stageNavBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      transitionToStage(btn.getAttribute("data-goto-stage"));
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     3. Draggable Split Resizer (Hero Stage)
-     ------------------------------------------------------------------------ */
-  const resizer = document.getElementById("split-resizer");
-  const splitGrid = document.getElementById("hero-split-grid");
-
-  if (resizer && splitGrid) {
-    let dragging = false;
-
-    function updateSplit(clientX) {
-      const rect = splitGrid.getBoundingClientRect();
-      const rawPx = clientX - rect.left;
-      const clampedPx = Math.max(290, Math.min(500, rawPx));
-      document.documentElement.style.setProperty("--chat-col-width", clampedPx + "px");
-    }
-
-    resizer.addEventListener("pointerdown", function (e) {
-      dragging = true;
-      resizer.classList.add("is-dragging");
-      if (resizer.setPointerCapture) resizer.setPointerCapture(e.pointerId);
-    });
-
-    resizer.addEventListener("pointermove", function (e) {
-      if (dragging) updateSplit(e.clientX);
-    });
-
-    function endSplitDrag() {
-      if (!dragging) return;
-      dragging = false;
-      resizer.classList.remove("is-dragging");
-    }
-
-    resizer.addEventListener("pointerup", endSplitDrag);
-    resizer.addEventListener("pointercancel", endSplitDrag);
-    resizer.addEventListener("dblclick", function () {
-      document.documentElement.style.setProperty("--chat-col-width", "38%");
-      showToast("Split ratio reset");
-    });
-
-    resizer.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      e.preventDefault();
-      e.stopPropagation();
-      const chatPanel = document.getElementById("chat-panel");
-      if (!chatPanel) return;
-      const current = chatPanel.getBoundingClientRect().width;
-      const next = Math.max(290, Math.min(500, current + (e.key === "ArrowRight" ? 24 : -24)));
-      document.documentElement.style.setProperty("--chat-col-width", next + "px");
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Interactive Chat Stream, Reactions, Copy Email & Prompt Responses
-     ------------------------------------------------------------------------ */
-  const chatStream = document.getElementById("chat-stream");
-  const copyEmailBtn = document.getElementById("btn-chat-copy-email");
-  const reactBtn = document.getElementById("btn-chat-react");
-  const chatPicker = document.getElementById("chat-picker");
-  const firstOutBubble = document.getElementById("first-out-bubble");
-  const composerForm = document.getElementById("chat-composer");
-  const composerInput = document.getElementById("chat-input");
-  const promptChips = Array.prototype.slice.call(
-    document.querySelectorAll(".chat-prompt-chip[data-prompt]")
-  );
-
   function copyEmail(triggerEl) {
     function markCopied() {
       showToast("Copied " + EMAIL);
       if (triggerEl) {
-        triggerEl.classList.add("is-copied");
         const label = triggerEl.querySelector("[data-copy-label]");
         if (label) {
-          label.textContent = "Copied email";
+          label.textContent = "Copied!";
           window.setTimeout(function () {
-            triggerEl.classList.remove("is-copied");
             label.textContent = "Copy email";
           }, 2200);
         }
       }
     }
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(EMAIL).then(markCopied).catch(function () {
+    function fallbackExecCopy() {
+      const ta = document.createElement("textarea");
+      ta.value = EMAIL;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      if (ok) {
+        markCopied();
+      } else {
         showToast("Email: " + EMAIL);
-      });
+      }
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(markCopied).catch(fallbackExecCopy);
     } else {
-      showToast("Email: " + EMAIL);
+      fallbackExecCopy();
     }
   }
 
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", function () {
-      copyEmail(copyEmailBtn);
-    });
-  }
-
-  if (reactBtn && chatPicker && firstOutBubble) {
-    reactBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      chatPicker.classList.toggle("is-open");
-    });
-
-    chatPicker.querySelectorAll(".picker-emoji-btn").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const emoji = btn.textContent.trim();
-        let badge = firstOutBubble.querySelector(".bubble-reaction-badge");
-        if (!badge) {
-          badge = document.createElement("button");
-          badge.type = "button";
-          badge.className = "bubble-reaction-badge";
-          badge.title = "Remove reaction";
-          badge.setAttribute("aria-label", "Remove reaction " + emoji);
-          badge.addEventListener("click", function () {
-            if (badge.parentNode) badge.parentNode.removeChild(badge);
-          });
-          firstOutBubble.appendChild(badge);
-        }
-        badge.textContent = emoji;
-        chatPicker.classList.remove("is-open");
+  ["btn-hero-copy-email", "btn-footer-copy-email"].forEach(function (id) {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.addEventListener("click", function () {
+        copyEmail(btn);
       });
-    });
-
-    document.addEventListener("click", function () {
-      chatPicker.classList.remove("is-open");
-    });
-  }
-
-  function nowHHMM() {
-    const d = new Date();
-    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-  }
-
-  function scrollChatBottom() {
-    if (chatStream) chatStream.scrollTop = chatStream.scrollHeight;
-  }
-
-  function appendChatBubble(side, text) {
-    if (!chatStream) return null;
-    const row = document.createElement("div");
-    row.className = "chat-row " + (side === "out" ? "is-out" : "is-in");
-    const bubble = document.createElement("div");
-    bubble.className = "chat-bubble";
-    const span = document.createElement("span");
-    span.textContent = text;
-    bubble.appendChild(span);
-
-    const meta = document.createElement("span");
-    meta.className = "chat-bubble-meta";
-    meta.textContent = nowHHMM();
-    if (side === "out") {
-      const tick = document.createElement("span");
-      tick.className = "chat-ticks";
-      tick.setAttribute("aria-hidden", "true");
-      tick.innerHTML =
-        '<svg width="14" height="10" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 5.5 4.5 9 10.5 2"></polyline><polyline points="6 5.5 9.5 9 15 2"></polyline></svg>';
-      meta.appendChild(tick);
     }
-
-    bubble.appendChild(meta);
-    row.appendChild(bubble);
-    chatStream.appendChild(row);
-    scrollChatBottom();
-    return row;
-  }
-
-  function appendTypingThenReply(replies) {
-    if (!chatStream) return;
-    const typingRow = document.createElement("div");
-    typingRow.className = "chat-row is-in";
-    typingRow.innerHTML =
-      '<div class="chat-bubble bubble--typing" aria-label="typing"><span></span><span></span><span></span></div>';
-    chatStream.appendChild(typingRow);
-    scrollChatBottom();
-
-    window.setTimeout(function () {
-      if (typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
-      replies.forEach(function (msg, idx) {
-        window.setTimeout(function () {
-          appendChatBubble("in", msg);
-        }, idx * 200);
-      });
-    }, 320);
-  }
-
-  const promptResponses = {
-    about: [
-      "ghatal -> midnapore (BCA 81.75%, Midnapore College) -> kolkata (Wipro since Jun 2022).",
-      "started with broken PCs, Linux & POGO, ended up wiring Saviynt EIC, Okta JML & LLM guardrails."
-    ],
-    timeline: [
-      "2003–2019 Ghatal -> 2019–2022 Midnapore (BCA + 4 Springer papers) -> Jun 2022–Present Kolkata (Wipro AppSec -> IAM Architect)."
-    ],
-    joke: [
-      "i play guitar because apparently arguing with people wasn't enough noise.",
-      "also: my life is encrypted. even i don't know what's going on."
-    ],
-    kahon: [
-      "@kahonstory is my storytelling archive — 280+ Bengali audio stories, 39 playlists, and 540+ archive hours at kahonstory.com."
-    ],
-    cert: [
-      "Saviynt IGA L200 Architect + L100, Qualys VMDR, EC-Council CEH v12, Azure SC-200 in progress + 4 Springer/conference papers."
-    ]
-  };
-
-  let aboutIndex = 0;
-
-  promptChips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      const key = chip.getAttribute("data-prompt");
-      appendChatBubble("out", chip.textContent.trim());
-
-      if (key === "memes") {
-        appendTypingThenReply(["opening the photos & meme archive."]);
-        window.setTimeout(function () {
-          transitionToStage("shelf");
-        }, 260);
-        return;
-      }
-
-      if (key === "work") {
-        appendTypingThenReply(["opening featured projects & systems."]);
-        window.setTimeout(function () {
-          transitionToStage("work");
-        }, 260);
-        return;
-      }
-
-      if (key === "about") {
-        const picked = promptResponses.about[aboutIndex % promptResponses.about.length];
-        aboutIndex += 1;
-        appendTypingThenReply([picked]);
-        return;
-      }
-
-      appendTypingThenReply(promptResponses[key] || ["use the dock below to switch between stages."]);
-    });
   });
 
-  if (composerForm && composerInput) {
-    composerForm.addEventListener("submit", function (e) {
+  const contactForm = document.getElementById("contact-form");
+  const contactMsg = document.getElementById("contact-msg");
+  if (contactForm && contactMsg) {
+    contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      const text = composerInput.value.trim();
-      if (!text) {
-        composerInput.focus();
-        showToast("Type a message, or click Copy email above");
+      const bodyText = contactMsg.value.trim();
+      if (!bodyText) {
+        contactMsg.focus();
+        showToast("Type a quick message or copy " + EMAIL);
         return;
       }
-      appendChatBubble("out", text);
-      composerInput.value = "";
-      appendTypingThenReply([
-        "opening your email client addressed to " + EMAIL + " with that message."
-      ]);
       window.location.href =
         "mailto:" +
         EMAIL +
         "?subject=" +
-        encodeURIComponent("Hey Daipayan — saw your portfolio") +
+        encodeURIComponent("Hello Daipayan — saw your portfolio") +
         "&body=" +
-        encodeURIComponent(text);
+        encodeURIComponent(bodyText);
+      contactMsg.value = "";
     });
   }
 
   /* ------------------------------------------------------------------------
-     5. Pointer-Grabbable Partner Logo Ledger Strip (Zero Infinite Ambient Loop)
+     3. Active Sticky Navbar Link Tracking + Card Reveal on Scroll
+     ------------------------------------------------------------------------ */
+  const navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-link[href^='#']"));
+  const sectionTargets = navLinks
+    .map(function (lnk) {
+      return document.querySelector(lnk.getAttribute("href"));
+    })
+    .filter(Boolean);
+
+  if (window.IntersectionObserver && sectionTargets.length) {
+    const navObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const id = "#" + entry.target.id;
+          navLinks.forEach(function (lnk) {
+            lnk.classList.toggle("is-active", lnk.getAttribute("href") === id);
+          });
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px" }
+    );
+    sectionTargets.forEach(function (sec) {
+      navObserver.observe(sec);
+    });
+  }
+
+  const revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal-card"));
+  function revealPassedOrVisible() {
+    const cutoff = (window.innerHeight || 900) + 60;
+    revealEls.forEach(function (el) {
+      if (el.classList.contains("is-revealed")) return;
+      if (el.getBoundingClientRect().top <= cutoff) {
+        el.classList.add("is-revealed");
+      }
+    });
+  }
+
+  if (REDUCED_MOTION || !window.IntersectionObserver) {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-revealed");
+    });
+  } else {
+    const revealObserver = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px 80px 0px", threshold: 0.01 }
+    );
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+    window.addEventListener("scroll", revealPassedOrVisible, { passive: true });
+    window.addEventListener("hashchange", revealPassedOrVisible);
+    window.addEventListener("load", revealPassedOrVisible);
+    revealPassedOrVisible();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Grabbable / Momentum Canary Yellow Logo Marquee Ticker
      ------------------------------------------------------------------------ */
   const marqueeViewport = document.getElementById("marquee-viewport");
+  const marqueeTrack = document.getElementById("marquee-track");
 
-  if (marqueeViewport) {
+  if (marqueeViewport && marqueeTrack) {
+    let tx = 0;
+    let tvx = -46;
+    let loopW = marqueeTrack.scrollWidth / 2 || 800;
     let grabbing = false;
-    let startX = 0;
-    let startScroll = 0;
+    let lastMx = 0;
+    let lastMt = performance.now();
+
+    function measureLoop() {
+      if (marqueeTrack.scrollWidth > 0) loopW = marqueeTrack.scrollWidth / 2;
+    }
+
+    if (window.ResizeObserver) new ResizeObserver(measureLoop).observe(marqueeTrack);
+    window.addEventListener("load", measureLoop);
 
     marqueeViewport.addEventListener("pointerdown", function (e) {
       grabbing = true;
-      startX = e.clientX;
-      startScroll = marqueeViewport.scrollLeft;
+      lastMx = e.clientX;
+      lastMt = performance.now();
       if (marqueeViewport.setPointerCapture) marqueeViewport.setPointerCapture(e.pointerId);
     });
 
     marqueeViewport.addEventListener("pointermove", function (e) {
       if (!grabbing) return;
-      marqueeViewport.scrollLeft = startScroll - (e.clientX - startX);
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - lastMt) / 1000);
+      const dx = e.clientX - lastMx;
+      tx += dx;
+      tvx = Math.max(-900, Math.min(900, dx / dt));
+      lastMx = e.clientX;
+      lastMt = now;
     });
 
     function endMarqueeGrab() {
       grabbing = false;
     }
-
     marqueeViewport.addEventListener("pointerup", endMarqueeGrab);
     marqueeViewport.addEventListener("pointercancel", endMarqueeGrab);
+
+    let lastFrame = performance.now();
+    function tickTicker(now) {
+      const dt = Math.min(0.05, Math.max(0.004, (now - lastFrame) / 1000));
+      lastFrame = now;
+      if (!REDUCED_MOTION) {
+        if (!grabbing) {
+          tx += tvx * dt;
+          tvx += (-46 - tvx) * Math.min(1, dt * 3.2);
+        }
+        if (loopW > 0) {
+          while (tx <= -loopW) tx += loopW;
+          while (tx > 0) tx -= loopW;
+        }
+        marqueeTrack.style.transform = "translate3d(" + tx.toFixed(1) + "px, 0, 0)";
+      }
+      window.requestAnimationFrame(tickTicker);
+    }
+    window.requestAnimationFrame(tickTicker);
   }
 
   /* ------------------------------------------------------------------------
-     6. Stage 1: Archival Photos & Memes Exhibition Shelf Engine
+     5. Case Study, Career & Publication DOI Dossier Modal
      ------------------------------------------------------------------------ */
-  const PERSONAL_PHOTOS = [
-    {
-      id: "photo-slytherin",
-      kind: "photo",
-      category: "photos",
-      category_label: "ig · slytherin",
-      title: "slytherin sparkler night · tuesday spell",
-      why: "did anyone order a green spell on a random tuesday night? still waiting for my owls from hogwarts.",
-      local_src: "assets/ig-slytherin.webp",
-      platform: "@awjana.uronto.bostu",
-      creator: "daipayan",
-      era: "night skyline",
-      source_url: "https://www.instagram.com/awjana.uronto.bostu/"
-    },
-    {
-      id: "photo-puja",
-      kind: "photo",
-      category: "photos",
-      category_label: "ig · kolkata pujo",
-      title: "ghatal -> midnapore -> kolkata pujo",
-      why: "twenty thousand steps powered purely by pandal hopping, fuchka, and camera flashes.",
-      local_src: "assets/ig-puja.webp",
-      platform: "@awjana.uronto.bostu",
-      creator: "daipayan",
-      era: "october",
-      source_url: "https://www.instagram.com/awjana.uronto.bostu/"
-    },
-    {
-      id: "photo-monochrome",
-      kind: "photo",
-      category: "photos",
-      category_label: "ig · monochrome",
-      title: "slow sundays & traditional panjabi",
-      why: "uttarpara · captured in monochrome between old bengali playlists and zero alarm clocks.",
-      local_src: "assets/ig-monochrome.webp",
-      platform: "@awjana.uronto.bostu",
-      creator: "daipayan",
-      era: "sunday archive",
-      source_url: "https://www.instagram.com/awjana.uronto.bostu/"
-    },
-    {
-      id: "photo-feast",
-      kind: "photo",
-      category: "photos",
-      category_label: "ig · ghatal crew",
-      title: "flower garlands & full ghatal tables",
-      why: "zero diet plans survived this reunion dinner in ghatal. nobody left hungry.",
-      local_src: "assets/ig-feast.webp",
-      platform: "@awjana.uronto.bostu",
-      creator: "daipayan",
-      era: "ghatal",
-      source_url: "https://www.instagram.com/awjana.uronto.bostu/"
-    },
-    {
-      id: "photo-hills",
-      kind: "photo",
-      category: "photos",
-      category_label: "north bengal hills",
-      title: "altitude therapy · north bengal tea slopes",
-      why: "temporarily escaped spreadsheets, SLAs & 90-day notice period lore above the clouds.",
-      local_src: "assets/play-hills.webp",
-      platform: "personal camera",
-      creator: "daipayan",
-      era: "may 2025",
-      source_url: "https://www.instagram.com/awjana.uronto.bostu/"
-    },
-    {
-      id: "photo-childhood",
-      kind: "photo",
-      category: "photos",
-      category_label: "childhood lore",
-      title: "pogo m.a.d, oswald, S.P.D. & evening football",
-      why: "2009 starter pack: cartoons till noon, broken desktop cases, origami, and football till streetlights came on.",
-      local_src: "assets/play-childhood.webp",
-      platform: "memory archive",
-      creator: "daipayan",
-      era: "2003–2019",
-      source_url: "https://www.instagram.com/awjana.uronto.bostu/"
-    },
-    {
-      id: "photo-guitar",
-      kind: "photo",
-      category: "photos",
-      category_label: "six strings",
-      title: "i play guitar because arguing wasn't enough noise",
-      why: "95% acoustic noodling, 5% trying to shake a dropped guitar pick back out of the sound hole.",
-      local_src: "assets/play-guitar.webp",
-      platform: "off-duty",
-      creator: "daipayan",
-      era: "midnapore -> kolkata",
-      source_url: "https://www.instagram.com/awjana.uronto.bostu/"
-    }
-  ];
-
-  const GRAPHIC_POSTERS = [
-    {
-      id: "poster-paywall",
-      kind: "typographic-paywall",
-      category: "posters",
-      category_label: "402 · future",
-      headline: "i have a bright future.\nunfortunately, it's behind a paywall.",
-      title: "Future Behind a Paywall (Admit One)",
-      why: "Tried promo code CHAI_PLZ, still asking for two plates of fuchka to unlock.",
-      local_src: "assets/play-guitar.webp",
-      platform: "archive print",
-      era: "2026"
-    },
-    {
-      id: "poster-encrypted",
-      kind: "typographic-encrypted",
-      category: "posters",
-      category_label: "02:14 am",
-      headline: "my life is encrypted.\neven i don't know what's going on.",
-      title: "My Life Is Encrypted (Note to Self)",
-      why: "Step 1: make chai. Step 2: survive purely on vibes, plot twists, and midnight music.",
-      local_src: "assets/ig-slytherin.webp",
-      platform: "archive print",
-      era: "nocturnal"
-    },
-    {
-      id: "poster-creator",
-      kind: "creator-trigger",
-      category: "posters",
-      category_label: "about & timeline",
-      title: "Ghatal -> Midnapore -> Kolkata (Life Timeline & Fandom)",
-      why: "Tap to inspect the 4-chapter life timeline plus Barça, Mercedes F1, Slytherin, S.P.D. & Proud Bong rituals.",
-      local_src: "assets/profile-card.webp",
-      platform: "creator ledger",
-      era: "2003–Present"
-    }
-  ];
-
-  const VERIFIED_MEMES = Array.isArray(window.PORTFOLIO_MEMES) ? window.PORTFOLIO_MEMES : [];
-  const ALL_SHELF_ITEMS = PERSONAL_PHOTOS.concat(GRAPHIC_POSTERS, VERIFIED_MEMES);
-
-  const BAY_SLOTS_STANDARD = [
-    { left: 26, top: 14, width: 244, z: 7, maxJit: 6 },
-    { left: 320, top: 24, width: 254, z: 9, maxJit: 6 },
-    { left: 624, top: 12, width: 248, z: 6, maxJit: 6 },
-    { left: 86, top: 274, width: 236, z: 3, maxJit: 5 },
-    { left: 422, top: 282, width: 246, z: 2, maxJit: 5 },
-    { left: 742, top: 270, width: 236, z: 4, maxJit: 5 }
-  ];
-
-  const BAY_SLOTS_INTRO = [
-    { left: 18, top: 14, width: 230, z: 7, maxJit: 6 },
-    { left: 276, top: 24, width: 240, z: 8, maxJit: 6 },
-    { left: 542, top: 12, width: 204, z: 6, maxJit: 6 },
-    { left: 268, top: 278, width: 232, z: 3, maxJit: 5 },
-    { left: 520, top: 284, width: 220, z: 2, maxJit: 5 }
-  ];
-
-  const BAY_SLOTS_LAMP = [
-    { left: 24, top: 14, width: 242, z: 7, maxJit: 6 },
-    { left: 312, top: 24, width: 252, z: 8, maxJit: 6 },
-    { left: 604, top: 12, width: 240, z: 6, maxJit: 6 },
-    { left: 48, top: 276, width: 236, z: 3, maxJit: 5 },
-    { left: 332, top: 282, width: 244, z: 2, maxJit: 5 },
-    { left: 602, top: 274, width: 224, z: 4, maxJit: 5 }
-  ];
-
-  const shelfStageEl = document.getElementById("stage-shelf");
-  const shelfDatetimeEl = document.getElementById("shelf-datetime");
-  const shelfFilterPills = Array.prototype.slice.call(
-    document.querySelectorAll(".shelf-filter-pill[data-shelf-cat]")
-  );
-  const shelfViewport = document.getElementById("shelf-viewport");
-  const shelfBaysRow = document.getElementById("shelf-bays-row");
-  const shelfCountHint = document.getElementById("shelf-count-hint");
-  const btnShuffleShelf = document.getElementById("btn-shuffle-shelf");
-  const btnToggleLamp = document.getElementById("btn-toggle-lamp");
-  const btnOpenCreatorZine = document.getElementById("btn-open-creator-zine");
-  const btnPanLeft = document.getElementById("btn-pan-left");
-  const btnPanRight = document.getElementById("btn-pan-right");
-
-  let activeShelfFilter = "all";
-  let currentShelfList = ALL_SHELF_ITEMS.slice();
-  let randomSeedList = ALL_SHELF_ITEMS.slice();
-  let shelfVisibleItems = ALL_SHELF_ITEMS.slice();
-
-  function updateClock() {
-    if (!shelfDatetimeEl) return;
-    const now = new Date();
-    const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-    const dateStr = String(now.getDate()).padStart(2, "0") + " " + months[now.getMonth()];
-    const timeStr =
-      String(now.getHours()).padStart(2, "0") +
-      ":" +
-      String(now.getMinutes()).padStart(2, "0") +
-      ":" +
-      String(now.getSeconds()).padStart(2, "0");
-    shelfDatetimeEl.innerHTML = "<span>" + dateStr + " · IST</span><br /><span>" + timeStr + "</span>";
-  }
-  updateClock();
-  window.setInterval(updateClock, 1000);
-
-  function updateShelfScale() {
-    if (!shelfBaysRow || window.innerWidth <= 768) {
-      if (shelfBaysRow) shelfBaysRow.style.transform = "";
-      return;
-    }
-    const availH = Math.max(360, window.innerHeight - 255);
-    const scale = Math.min(1, Math.max(0.56, availH / 605));
-    shelfBaysRow.style.transform = "scale(" + scale.toFixed(3) + ")";
-  }
-  window.addEventListener("resize", updateShelfScale);
-
-  function toggleLampMode() {
-    if (!shelfStageEl) return;
-    const next = !shelfStageEl.classList.contains("is-lamp-active");
-    shelfStageEl.classList.toggle("is-lamp-active", next);
-    if (btnToggleLamp) {
-      btnToggleLamp.textContent = next ? "lamp off" : "lamp mode";
-      btnToggleLamp.setAttribute("aria-pressed", next ? "true" : "false");
-    }
-    showToast(next ? "Night Forest lamp mode active" : "Field Paper wall restored");
-  }
-
-  if (btnToggleLamp) btnToggleLamp.addEventListener("click", toggleLampMode);
-
-  function getFilteredShelfItems(catKey, baseArr) {
-    const src = baseArr || randomSeedList;
-    if (catKey === "all") return src;
-    if (catKey === "photos") return src.filter(function (x) { return x.kind === "photo"; });
-    if (catKey === "posters") {
-      return src.filter(function (x) {
-        return x.kind === "typographic-paywall" || x.kind === "typographic-encrypted" || x.kind === "creator-trigger";
-      });
-    }
-    if (catKey === "top10") return src.filter(function (x) { return x.is_top10; });
-    if (catKey === "marriage_and_gaming") {
-      return src.filter(function (x) {
-        return x.category === "married_life_and_everyday_chaos" || x.category === "gaming_and_fandom";
-      });
-    }
-    return src.filter(function (x) { return x.category === catKey; });
-  }
-
-  function shuffleArray(arr) {
-    const copy = arr.slice();
-    for (let i = copy.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = tmp;
-    }
-    return copy;
-  }
-
-  function createPosterNode(item, slot, idxInShelf, bayIdx) {
-    const catalogId = "ARC-" + String(idxInShelf + 1).padStart(2, "0");
-
-    if (item.kind === "typographic-paywall" || item.kind === "typographic-encrypted") {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "shelf-poster";
-      card.style.left = slot.left + "px";
-      card.style.top = slot.top + "px";
-      card.style.width = slot.width + "px";
-      card.style.zIndex = String(slot.z);
-
-      const inner = document.createElement("div");
-      inner.className =
-        "poster-surface shelf-typographic-poster " +
-        (item.kind === "typographic-paywall" ? "is-paywall" : "is-encrypted");
-
-      const head = document.createElement("div");
-      head.style.display = "flex";
-      head.style.alignItems = "center";
-      head.style.justifyContent = "space-between";
-      head.style.gap = "8px";
-
-      const tag = document.createElement("span");
-      tag.className = "poster-cap-badge";
-      tag.textContent = item.category_label;
-
-      const cid = document.createElement("span");
-      cid.style.fontFamily = "var(--font-mono)";
-      cid.style.fontSize = "9px";
-      cid.style.opacity = "0.75";
-      cid.textContent = catalogId;
-
-      head.appendChild(tag);
-      head.appendChild(cid);
-
-      const h3 = document.createElement("p");
-      h3.className = "shelf-typographic-headline";
-      h3.textContent = item.headline;
-
-      const tap = document.createElement("span");
-      tap.style.fontFamily = "var(--font-mono)";
-      tap.style.fontSize = "10px";
-      tap.style.opacity = "0.78";
-      tap.textContent = "inspect note ->";
-
-      inner.appendChild(head);
-      inner.appendChild(h3);
-      inner.appendChild(tap);
-      card.appendChild(inner);
-      card.addEventListener("click", function () {
-        openPosterModal(item, card, idxInShelf);
-      });
-      return card;
-    }
-
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "shelf-poster";
-
-    const maxJit = slot.maxJit || 5;
-    const jitterY = ((idxInShelf * 17 + bayIdx * 11) % (maxJit * 2 + 1)) - maxJit;
-    card.style.left = slot.left + "px";
-    card.style.top = Math.max(4, slot.top + jitterY) + "px";
-    card.style.width = slot.width + "px";
-    card.style.zIndex = String(slot.z);
-
-    const surface = document.createElement("div");
-    surface.className = "poster-surface";
-
-    const metaHead = document.createElement("div");
-    metaHead.className = "poster-meta-head";
-    const idSpan = document.createElement("span");
-    idSpan.textContent = catalogId;
-    const kindSpan = document.createElement("span");
-    let shortMeta = "ARCHIVE";
-    if (item.kind === "photo") {
-      shortMeta = "PHOTO";
-    } else if (item.kind === "creator-trigger") {
-      shortMeta = "DOSSIER";
-    } else if (item.era) {
-      const yearMatch = String(item.era).match(/\b(19|20)\d{2}(?:-\d{2}-\d{2})?\b/);
-      shortMeta = yearMatch ? yearMatch[0] : "MEME";
-    }
-    kindSpan.textContent = shortMeta;
-    metaHead.appendChild(idSpan);
-    metaHead.appendChild(kindSpan);
-    surface.appendChild(metaHead);
-
-    const img = document.createElement("img");
-    img.src = item.local_src;
-    img.alt = item.title;
-    img.loading = bayIdx <= 1 ? "eager" : "lazy";
-    surface.appendChild(img);
-
-    const capBar = document.createElement("div");
-    capBar.className = "poster-cap-bar";
-    const tSpan = document.createElement("span");
-    tSpan.className = "poster-cap-title";
-    tSpan.textContent = item.title;
-    const bSpan = document.createElement("span");
-    bSpan.className = "poster-cap-badge";
-    bSpan.textContent = item.score ? item.score + "/100" : item.category_label;
-    capBar.appendChild(tSpan);
-    capBar.appendChild(bSpan);
-
-    surface.appendChild(capBar);
-    card.appendChild(surface);
-
-    card.addEventListener("click", function () {
-      if (item.kind === "creator-trigger") {
-        openCreatorZineModal(card);
-        return;
-      }
-      openPosterModal(item, card, idxInShelf);
-    });
-    return card;
-  }
-
-  function appendProp(bay, src, cls, styleObj, altText, onClick) {
-    const wrap = document.createElement(onClick ? "button" : "div");
-    if (onClick) {
-      wrap.type = "button";
-      wrap.setAttribute("aria-label", altText || "Toggle lamp mode");
-    }
-    wrap.className = "shelf-prop " + cls;
-    Object.keys(styleObj).forEach(function (k) {
-      wrap.style[k] = styleObj[k];
-    });
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = onClick ? "" : (altText || "");
-    wrap.appendChild(img);
-    if (onClick) {
-      const hint = document.createElement("span");
-      hint.className = "shelf-prop-hint";
-      hint.textContent = "lamp toggle";
-      wrap.appendChild(hint);
-      wrap.addEventListener("click", onClick);
-    }
-    bay.appendChild(wrap);
-  }
-
-  function createAboutShelfCard() {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "shelf-about-card";
-
-    const img = document.createElement("img");
-    img.src = "assets/profile-card.webp";
-    img.alt = "Portrait of Daipayan Ghosal";
-    img.className = "shelf-about-photo";
-
-    const eyebrow = document.createElement("div");
-    eyebrow.className = "shelf-about-eyebrow";
-    eyebrow.textContent = "dossier · scorpio · entj-a";
-
-    const h3 = document.createElement("h3");
-    h3.className = "shelf-about-title";
-    h3.textContent = "ghatal -> midnapore -> kolkata";
-
-    const p = document.createElement("p");
-    p.className = "shelf-about-copy";
-    p.textContent =
-      "open the 4-chapter life timeline, 2000s nostalgia, and off-duty fandom console.";
-
-    const cta = document.createElement("span");
-    cta.className = "shelf-about-cta";
-    cta.textContent = "open timeline & fandom ->";
-
-    card.appendChild(img);
-    card.appendChild(eyebrow);
-    card.appendChild(h3);
-    card.appendChild(p);
-    card.appendChild(cta);
-    card.addEventListener("click", function () {
-      openCreatorZineModal(card);
-    });
-    return card;
-  }
-
-  function renderShelfWall(catKey) {
-    if (!shelfBaysRow) return;
-    activeShelfFilter = catKey;
-    shelfVisibleItems = getFilteredShelfItems(catKey);
-    currentShelfList = shelfVisibleItems;
-
-    shelfFilterPills.forEach(function (p) {
-      const isActive = p.getAttribute("data-shelf-cat") === catKey;
-      p.classList.toggle("is-active", isActive);
-      p.setAttribute("aria-pressed", isActive ? "true" : "false");
-    });
-    if (shelfCountHint) {
-      shelfCountHint.textContent = shelfVisibleItems.length + " / " + ALL_SHELF_ITEMS.length + " prints";
-    }
-
-    shelfBaysRow.innerHTML = "";
-    const list = shelfVisibleItems;
-    if (list.length === 0) return;
-
-    let cursor = 0;
-    let bayIdx = 0;
-
-    while (cursor < list.length) {
-      const remaining = list.length - cursor;
-      const isFirst = bayIdx === 0;
-      const isLast = isFirst
-        ? remaining <= BAY_SLOTS_INTRO.length
-        : remaining <= BAY_SLOTS_STANDARD.length;
-
-      let slots = BAY_SLOTS_STANDARD;
-      if (isFirst) slots = BAY_SLOTS_INTRO;
-      else if (isLast) slots = BAY_SLOTS_LAMP;
-
-      const bay = document.createElement("div");
-      bay.className = "shelf-bay";
-
-      const take = Math.min(slots.length, remaining);
-      for (let i = 0; i < take; i += 1) {
-        const globalIdx = cursor + i;
-        bay.appendChild(createPosterNode(list[globalIdx], slots[i], globalIdx, bayIdx));
-      }
-      cursor += take;
-
-      if (isFirst) {
-        bay.appendChild(createAboutShelfCard());
-      }
-
-      const plankWrap = document.createElement("div");
-      plankWrap.className = "shelf-plank-layer";
-      const plankImg = document.createElement("img");
-      plankImg.src = "assets/shelf/shelf-plank.svg";
-      plankImg.alt = "";
-      plankWrap.appendChild(plankImg);
-      bay.appendChild(plankWrap);
-
-      if (isFirst) {
-        appendProp(bay, "assets/shelf/shelf-books.svg", "", { left: "16px", top: "366px", width: "126px" });
-        appendProp(bay, "assets/shelf/shelf-plant.svg", "", { left: "152px", top: "242px", width: "112px" });
-      } else if (bayIdx % 2 === 1) {
-        appendProp(bay, "assets/shelf/shelf-guitar.svg", "", { left: "340px", top: "306px", width: "108px" });
-        appendProp(bay, "assets/shelf/shelf-chai.svg", "", { left: "706px", top: "436px", width: "88px" });
-      } else {
-        appendProp(bay, "assets/shelf/shelf-plant.svg", "", { left: "14px", top: "252px", width: "102px" });
-        appendProp(bay, "assets/shelf/shelf-chai.svg", "", { left: "706px", top: "436px", width: "88px" });
-      }
-
-      if (isLast || cursor >= list.length) {
-        appendProp(
-          bay,
-          "assets/shelf/shelf-lamp.svg",
-          "is-lamp",
-          { left: isFirst ? "940px" : "888px", top: "252px", width: "164px" },
-          "Toggle Night Forest lamp mode",
-          toggleLampMode
-        );
-      }
-
-      shelfBaysRow.appendChild(bay);
-      bayIdx += 1;
-    }
-
-    if (shelfViewport) shelfViewport.scrollLeft = 0;
-    updateShelfScale();
-  }
-
-  shelfFilterPills.forEach(function (pill) {
-    pill.addEventListener("click", function () {
-      renderShelfWall(pill.getAttribute("data-shelf-cat"));
-    });
-  });
-
-  if (btnShuffleShelf) {
-    btnShuffleShelf.addEventListener("click", function () {
-      randomSeedList = shuffleArray(ALL_SHELF_ITEMS);
-      renderShelfWall(activeShelfFilter);
-      showToast("Archive order reshuffled");
-    });
-  }
-
-  if (shelfViewport) {
-    let panning = false;
-    let panStartX = 0;
-    let panStartLeft = 0;
-
-    shelfViewport.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("button")) return;
-      panning = true;
-      panStartX = e.clientX;
-      panStartLeft = shelfViewport.scrollLeft;
-      shelfViewport.classList.add("is-grabbing");
-    });
-
-    window.addEventListener("pointermove", function (e) {
-      if (!panning) return;
-      shelfViewport.scrollLeft = panStartLeft - (e.clientX - panStartX);
-    });
-
-    window.addEventListener("pointerup", function () {
-      panning = false;
-      shelfViewport.classList.remove("is-grabbing");
-    });
-
-    if (btnPanLeft) {
-      btnPanLeft.addEventListener("click", function () {
-        shelfViewport.scrollBy({ left: -560, behavior: "smooth" });
-      });
-    }
-    if (btnPanRight) {
-      btnPanRight.addEventListener("click", function () {
-        shelfViewport.scrollBy({ left: 560, behavior: "smooth" });
-      });
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     7. Boundary Wheel Navigation
-     ------------------------------------------------------------------------ */
-  window.addEventListener(
-    "wheel",
-    function (e) {
-      const modalEl = document.getElementById("work-modal");
-      const modalOpen = modalEl && modalEl.classList.contains("is-open");
-      if (modalOpen || isMorphing) return;
-
-      const now = performance.now();
-      if (now - lastWheelMorphAt < 1050) return;
-
-      if (activeStage === "hero") {
-        if (e.target.closest("#chat-stream")) return;
-        const atBottom =
-          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-        if (atBottom && e.deltaY > 42) {
-          lastWheelMorphAt = now;
-          transitionToStage("shelf");
-        }
-        return;
-      }
-
-      if (activeStage === "shelf" && shelfViewport && window.innerWidth > 768) {
-        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-          const maxLeft = shelfViewport.scrollWidth - shelfViewport.clientWidth;
-          const atLeftEdge = shelfViewport.scrollLeft <= 2;
-          const atRightEdge = shelfViewport.scrollLeft >= maxLeft - 3;
-
-          if (atLeftEdge && e.deltaY < -52) {
-            lastWheelMorphAt = now;
-            transitionToStage("hero");
-            return;
-          }
-          if (atRightEdge && e.deltaY > 52) {
-            lastWheelMorphAt = now;
-            transitionToStage("work");
-            return;
-          }
-
-          e.preventDefault();
-          shelfViewport.scrollLeft += e.deltaY * 1.15;
-        }
-        return;
-      }
-
-      if (activeStage === "work") {
-        if (window.scrollY <= 1 && e.deltaY < -56) {
-          lastWheelMorphAt = now;
-          transitionToStage("shelf");
-        }
-      }
-    },
-    { passive: false }
-  );
-
-  /* ------------------------------------------------------------------------
-     8. Unified Modal, Creator Timeline & Project Dossiers
-     ------------------------------------------------------------------------ */
-  const timelineChapters = [
-    {
-      title: "broken PCs, 4 PM POGO & ghatal maidan",
-      copy: "2003–2019 · Ghatal: taking apart desktop cases without permission, Age of Empires II (Wololo), POGO M.A.D & Power Rangers S.P.D., and street football.",
-      photo: "assets/play-childhood.webp"
-    },
-    {
-      title: "hostel chai, BCA algorithms & 0-3-5 noodling",
-      copy: "2019–2022 · Midnapore College BCA (81.75%): algorithms, acoustic guitar therapy between exams, and 4 peer-reviewed Springer/IEEE vision papers.",
-      photo: "assets/play-guitar.webp"
-    },
-    {
-      title: "Sector V sprints, Durga Pujo & hills resets",
-      copy: "2022–2025 · Kolkata: Wipro AppSec & DevSecOps (Checkmarx SAST, CEH v12, Qualys VMDR), built @kahonstory (280+ stories), and escaped to mountain slopes.",
-      photo: "assets/ig-puja.webp"
-    },
-    {
-      title: "IAM architect by day, encrypted chaos by night",
-      copy: "2025–Now · Kolkata: Workday-to-Okta lifecycles & Saviynt EIC at Wipro, shipping VulnInvestigator & LLM Threat Lab, plus Mercedes F1 & Barça weekends.",
-      photo: "assets/ig-slytherin.webp"
-    }
-  ];
-
-  const fandomChannels = {
-    barca: {
-      stat: "tiki-taka chain: 72% possession · Pedri ready",
-      copy: "still defending midfield possession cleanly while everyone panics in the 88th minute."
-    },
-    f1: {
-      stat: "STRAT 2 · DRS armed · +0.28s in sector 2",
-      copy: "sunday race telemetry overrides work brain instantly — box box for softs before lap 42."
-    },
-    slytherin: {
-      stat: "ambition: 100% · sarcasm: 94% · mischief armed",
-      copy: "sorted into Slytherin mainly for resourcefulness and plotting weekend naps."
-    },
-    spd: {
-      stat: "DELTA RUNNER ONLINE · SHADOW SABER READY",
-      copy: "Doggie Cruger remains objectively the coolest mentor of 2000s Jetix/POGO television."
-    },
-    bong: {
-      stat: "bhar cha consumed: 2 · potato verdict: non-negotiable",
-      copy: "two hard laws of Bengal: aloo belongs in biryani, and hidden elaichi is an act of betrayal."
-    }
-  };
-
   const workModalData = {
-    timeline: {
-      tag: "2019 – Present · Midnapore -> Kolkata",
-      title: "Full Career, Research & Academic Timeline",
-      summary:
-        "From Midnapore College undergraduate computer science research to production cybersecurity at Wipro Limited spanning AppSec, DevSecOps, and enterprise IAM architecture.",
-      points: [
-        "Oct 2025 – Present · Cyber Security Analyst (IAM), Wipro Limited: Saviynt EIC RBAC & SoD policies, Workday-Okta JML provisioning, ServiceNow ITGC.",
-        "Jun 2022 – Oct 2025 · Cyber Security Analyst (AppSec & DevSecOps), Wipro Limited: Checkmarx SAST reviews, CI/CD security gating, CEH v12 (2023) & Qualys VMDR (2024).",
-        "2023 – 2027 · Master of Technology (M.Tech · WILP), Birla Institute of Technology & Science (BITS Pilani) — Ongoing.",
-        "2021 – 2023 · Published AI & Vision Researcher: 4 peer-reviewed Springer Nature & conference publications.",
-        "2019 – 2022 · Bachelor of Computer Applications (BCA), Midnapore College (Autonomous) — 81.75%."
-      ],
-      links: [
-        { label: "Download Resume PDF", url: "assets/Daipayan_Ghosal_Resume.pdf", download: true },
-        { label: "Google Scholar Profile", url: "https://scholar.google.com/citations?user=eT3-swYAAAAJ" }
-      ]
-    },
     vulninvestigator: {
-      tag: "Threat intelligence · Live web app",
+      tag: "Threat Intelligence · Live Web App",
       title: "VulnInvestigator",
       summary:
-        "Contextual vulnerability prioritization across 8,328 CVEs (1,768 CISA KEV matches), correlating NVD API v2, CISA KEV active exploitation feeds, and MITRE ATT&CK STIX telemetry with evidence-grounded Google Gemini dossiers.",
+        "Contextual vulnerability prioritization correlating NVD API v2, CISA KEV active exploitation feeds, and MITRE ATT&CK STIX 2.1 telemetry with evidence-grounded Google Gemini & Ollama RAG dossiers.",
       points: [
-        "CRITIC composite risk weights: CVSS 0.26 (0.2571), CISA KEV 0.37 (0.3668), asset criticality 0.19 (0.1855), network exposure 0.19 (0.1906).",
-        "Verified evaluation.json benchmark: Kendall's τ = 0.623, nDCG@10 = 0.6448, Spearman ρ = 0.8023, nDCG@20 = 0.6418.",
-        "Citation-checked Gemini threat brief generator mapped to MITRE ATT&CK STIX techniques and CWE taxonomy.",
-        "Stack: React 19, TypeScript, Vite 8, Python 3.12 / SQLite cache, Google Gemini & Ollama RAG."
+        "Multi-factor ranking model: 35% CVSS base, 30% CISA KEV active exploit signal, 20% asset criticality tier, 15% exposure.",
+        "Benchmark validation: Kendall's tau = 0.5701 and nDCG@10 = 0.5765 across triage queues.",
+        "Automated heuristic citation validator checking LLM threat hypotheses against live CVEs, hostnames, MITRE ATT&CK techniques, and SIEM telemetry.",
+        "Stack: Python 3.12, React 19, TypeScript, Gemini & Ollama RAG."
       ],
       links: [
         { label: "Open live app", url: "https://daipayanghosal.github.io/VulnInvestigator/" },
@@ -1102,14 +252,14 @@
       ]
     },
     "threat-lab": {
-      tag: "AI Red & Blue Team · Open source",
-      title: "LLM Adversarial Threat Lab",
+      tag: "AI Red & Blue Team · Open Source",
+      title: "LLM Security & Adversarial Threat Modeling Lab",
       summary:
-        "Adversarial threat modeling workbench evaluating DeepSeek-R1 against OWASP Top 10 for LLMs (2025) vectors (LLM01–LLM10), protected by a dual-filter guardrail and reversible PII tokenizer.",
+        "Adversarial threat modeling workbench evaluating DeepSeek R1 across isolated local Ollama runtimes against OWASP LLM Top 10 vectors (LLM01–LLM10), protected by dual-filter guardrails and PII tokenization.",
       points: [
-        "Evaluated across 40 structured OWASP Top 10 (2025) probes (32 adversarial, 8 benign controls) covering prompt injection, CoT hijacking, and agentic tool misuse.",
-        "Pre-inference & post-inference dual guardrail with TF-IDF logistic gate achieving 0% simulated ASR, 0% FPR, and 0.15ms mean overhead.",
-        "Reversible DLP tokenizer masks emails, API keys, and tokens prior to model execution."
+        "Stress-tested prompt boundaries, jailbreak resilience, and agentic prompt-injection vectors (OWASP LLM01) across 40 probes.",
+        "Dual-filter semantic classification guardrail with TF-IDF logistic gate achieving 0% simulated ASR at 0.15ms overhead.",
+        "Reversible DLP PII tokenizer (LLM06) & compliance mappings for OWASP LLM Top 10, NIST AI RMF, and EU AI Act tiers."
       ],
       links: [
         { label: "GitHub repo", url: "https://github.com/daipayanghosal/llm-adversarial-threat-lab" },
@@ -1121,36 +271,36 @@
     },
     "wipro-iam": {
       tag: "Wipro Limited · Oct 2025 – Present · Kolkata",
-      title: "Cyber Security Analyst (IAM & IGA)",
+      title: "Cyber Security Analyst — Identity & Access Governance (IAM)",
       summary:
-        "Leading enterprise Identity Governance & Administration operations across Saviynt EIC, Okta Workforce Identity, Workday HR sources, and ServiceNow ITGC audit trails.",
+        "Leading enterprise Identity Governance & Administration operations across Saviynt IGA (L100 & L200), Okta IAM, Workday HCM sources, and ServiceNow ITSM audit trails.",
       points: [
-        "Build RBAC/ABAC role models, preventative Segregation of Duties (SoD) rules, and periodic access reviews in Saviynt IGA.",
-        "Engineer automated Joiner-Mover-Leaver workflows linking Workday HR events with Okta IAM.",
-        "Connect ServiceNow workflows for auditable ITGC provisioning trails."
+        "Access Risk Remediation & Least Privilege: Detected and mitigated enterprise access-control gaps, embedding Zero Standing Privileges and ITGC enforcement.",
+        "IGA Architecture & Preventative SoD: Architected dynamic RBAC/ABAC models, preventative Segregation of Duties rules, and access certifications.",
+        "Automated JML & Verifiable Audit Trails: Engineered Joiner-Mover-Leaver workflows linking Workday HCM, Okta IAM, and ServiceNow ITSM."
       ],
       links: [{ label: "Download Resume PDF", url: "assets/Daipayan_Ghosal_Resume.pdf", download: true }]
     },
     "wipro-appsec": {
       tag: "Wipro Limited · Jun 2022 – Oct 2025 · Kolkata",
-      title: "Cyber Security Analyst (AppSec & DevSecOps)",
+      title: "Cyber Security Analyst — Application Security (AppSec & DevSecOps)",
       summary:
-        "Led application security risk assessments, Checkmarx SAST vulnerability reviews, and automated CI/CD security gating across enterprise engineering delivery.",
+        "Led application security risk assessments, Checkmarx SAST reviews, manual source code reviews, and CI/CD security gating across enterprise engineering delivery.",
       points: [
-        "Conducted onboarding application risk assessments and SDLC threat mitigation reviews.",
-        "Executed Checkmarx SAST scans and guided engineering teams on practical vulnerability fixes.",
-        "Hardened CI/CD security quality gates and standardized AppSec SOP documentation."
+        "Executed Checkmarx SAST and manual source code reviews to identify exploitable bugs and guide developers through remediation.",
+        "Spearheaded early-stage application risk assessments and Secure SDLC gates during onboarding.",
+        "Compiled vulnerability metrics, SLA tracking, and refined AppSec Standard Operating Procedures (SOPs)."
       ],
       links: [{ label: "Download Resume PDF", url: "assets/Daipayan_Ghosal_Resume.pdf", download: true }]
     },
     nirvanair: {
-      tag: "Google GenAI Challenge · Live app",
+      tag: "Security-Hardened GenAI Platform · 46 Tests Passing",
       title: "NirvanAir",
       summary:
-        "Hyperlocal air quality and sustainable living advisor blending CPCB NAQI and Open-Meteo telemetry with Google Gemini 2.5 Flash recommendations.",
+        "Full-stack GenAI hyperlocal air quality platform enforcing server-side API secret isolation, strict CORS, CWE-209 / CWE-79 protections, and 46 automated tests (28 Vitest + 18 Pytest).",
       points: [
-        "Models diurnal PM2.5 inversion peaks (06:30 local warnings) alongside WHO clean-air threshold guidance.",
-        "Backed by Leaflet spatial views, Recharts curves, and 46 automated tests (Vitest 28 + Pytest 18, 100% pass rate)."
+        "Combines CPCB NAQI and Open-Meteo telemetry with Google Gemini 2.5 Flash recommendations.",
+        "Zero client bundle API secret leakage with automated test verification across frontend and FastAPI routes."
       ],
       links: [
         { label: "Open live app", url: "https://daipayanghosal.github.io/NirvanAir/" },
@@ -1158,233 +308,84 @@
       ]
     },
     chronocanvas: {
-      tag: "Multilingual Workspace · Vercel",
+      tag: "Bilingual Creator Workspace · Vercel",
       title: "ChronoCanvas",
       summary:
-        "Bilingual note-taking and technical writing studio combining Tiptap v3 rich text, Avro phonetic transliteration, voice dictation, and 35+ highlighted code languages.",
+        "Bilingual note-taking and technical writing studio combining Tiptap v3 rich text, Avro phonetic transliteration, voice dictation, and syntax highlighting across 35+ languages.",
       points: [
-        "Seamlessly mixes English markdown, inline Avro Bengali phonetics, and highlighted syntax blocks.",
-        "Built with Next.js, TypeScript, Tiptap v3, highlight.js, and Tailwind CSS."
+        "Mixes English technical documentation, inline Avro Bengali phonetics, and highlighted syntax blocks seamlessly.",
+        "Built with Next.js, TypeScript, Tiptap v3, and Tailwind CSS."
       ],
       links: [
         { label: "Open ChronoCanvas", url: "https://studio-beta-nine-42.vercel.app" },
         { label: "GitHub repo", url: "https://github.com/daipayanghosal/studio" }
       ]
     },
-    research: {
-      tag: "Springer & Conference · 2021 – 2026 Credentials",
-      title: "Peer-Reviewed Research & Verified Credentials",
+    timeline: {
+      tag: "2019 – Present · BITS Pilani & Wipro WILP",
+      title: "Full Career, Research & Academic Timeline",
       summary:
-        "Four peer-reviewed Springer Nature & conference publications in computational intelligence alongside Saviynt L200/L100, Qualys VMDR, CEH v12 & SC-200 credentials.",
+        "Continuous progression from Midnapore College undergraduate research to Wipro enterprise AppSec & IAM architecture alongside M.Tech studies at BITS Pilani.",
       points: [
-        "2023 · Springer Neural Comput. Appl. 35(21): Chaotic fitness-dependent quasi-reflected Aquila optimizer for superpixel WBC segmentation (DOI: 10.1007/s00521-023-08486-0).",
-        "2022 · Springer CCIS Int. Symp. on AI: Concrete Crack Segmentation Using Histogram Based Fast Clustering and Morphological Operators (DOI: 10.1007/978-3-031-22485-0_28).",
-        "2022 · Pleiades / Springer Pattern Recognition 32: Comparative study among clustering techniques for leaf segmentation in rosette plants (DOI: 10.1134/S1054661821040118).",
-        "2021 · Univ. of Maribor Press 7th Student CS Conf.: Leaf Segmentation of Rosette Plants using Rough K-Means in CIELab Color Space (DOI: 10.18690/978-961-286-516-0.5)."
+        "Oct 2025 – Present · Cyber Security Analyst (IAM), Wipro Limited: Saviynt EIC, Okta JML, Workday HCM, ServiceNow ITGC.",
+        "Jun 2022 – Oct 2025 · Cyber Security Analyst (AppSec & DevSecOps), Wipro Limited: Checkmarx SAST, CI/CD security gating, C|EH v12 & Qualys VMDR.",
+        "2023 – 2027 · Master of Technology (M.Tech · WILP), Birla Institute of Technology & Science, Pilani (Ongoing).",
+        "2021 – 2023 · 4 Peer-Reviewed AI & Computer Vision Publications in Springer Nature & international proceedings.",
+        "2019 – 2022 · Bachelor of Computer Applications (BCA), Midnapore College (Autonomous) — 81.75%."
+      ],
+      links: [
+        { label: "Download Resume PDF", url: "assets/Daipayan_Ghosal_Resume.pdf", download: true },
+        { label: "Google Scholar Profile", url: "https://scholar.google.com/citations?user=eT3-swYAAAAJ" }
+      ]
+    },
+    research: {
+      tag: "4 Peer-Reviewed Publications · Applied ML",
+      title: "Published Research & Verified DOIs",
+      summary:
+        "Co-authored four peer-reviewed journal and international conference publications spanning chaotic metaheuristic optimization and unsupervised computer vision segmentation.",
+      points: [
+        "[01] Chaotic fitness-dependent quasi-reflected Aquila optimizer for superpixel based white blood cell segmentation. Neural Computing and Applications (Springer), 35(21), 15315–15332 (2023). DOI: 10.1007/s00521-023-08486-0",
+        "[02] Concrete Crack Segmentation Using Histogram Based Fast Clustering and Morphological Operators. Int. Symp. on AI (Springer CCIS), pp. 305–313 (2022). DOI: 10.1007/978-3-031-22485-0_28",
+        "[03] A comparative study among clustering techniques for leaf segmentation in rosette plants. Pattern Recognition and Image Analysis (Pleiades / Springer), 32(1), 129–141 (2022). DOI: 10.1134/S1054661821040118",
+        "[04] Leaf Segmentation of Rosette Plants using Rough K-Means in CIELab Color Space. Proc. 7th Student Computer Science Research Conf. (StuCoSReC), p. 19 (2021). DOI: 10.18690/978-961-286-516-0.5"
       ],
       links: [
         { label: "Google Scholar profile", url: "https://scholar.google.com/citations?user=eT3-swYAAAAJ" },
         { label: "Springer Aquila Paper", url: "https://doi.org/10.1007/s00521-023-08486-0" },
-        { label: "Download Full CV PDF", url: "assets/Daipayan_Ghosal_Resume.pdf", download: true }
+        { label: "Download Resume PDF", url: "assets/Daipayan_Ghosal_Resume.pdf", download: true }
       ]
     }
   };
 
-  /* Fixed ID bindings matching index.html (#modal-points & #modal-links) */
   const modalBackdrop = document.getElementById("work-modal");
   const modalTag = document.getElementById("modal-tag");
   const modalTitle = document.getElementById("modal-title");
-  const modalMediaBox = document.getElementById("modal-media-box");
-  const modalMediaImg = document.getElementById("modal-media-img");
   const modalSummary = document.getElementById("modal-summary");
-  const modalCreatorPanel = document.getElementById("modal-creator-panel");
-  const modalPoints = document.getElementById("modal-points");
-  const modalLinks = document.getElementById("modal-links");
+  const modalList = document.getElementById("modal-points");
+  const modalActions = document.getElementById("modal-links");
   const modalCloseBtn = document.getElementById("modal-close");
-
-  const ptlTabs = Array.prototype.slice.call(document.querySelectorAll(".ptl-tab[data-tl]"));
-  const ptlDetailImg = document.getElementById("ptl-detail-img");
-  const ptlDetailTitle = document.getElementById("ptl-detail-title");
-  const ptlDetailCopy = document.getElementById("ptl-detail-copy");
-  const fandomTabs = Array.prototype.slice.call(document.querySelectorAll(".fandom-tab-btn[data-fandom]"));
-  const fandomStatLine = document.getElementById("fandom-stat-line");
-  const fandomCopyLine = document.getElementById("fandom-copy-line");
-
   let lastTriggerEl = null;
 
-  function selectCreatorChapter(idx) {
-    const ch = timelineChapters[idx] || timelineChapters[0];
-    ptlTabs.forEach(function (t, i) {
-      t.classList.toggle("is-active", i === idx);
-    });
-    if (ptlDetailImg) {
-      ptlDetailImg.src = ch.photo;
-      ptlDetailImg.alt = ch.title;
-    }
-    if (ptlDetailTitle) ptlDetailTitle.textContent = ch.title;
-    if (ptlDetailCopy) ptlDetailCopy.textContent = ch.copy;
-  }
-
-  function selectFandom(key) {
-    const ch = fandomChannels[key] || fandomChannels.barca;
-    fandomTabs.forEach(function (b) {
-      b.classList.toggle("is-active", b.getAttribute("data-fandom") === key);
-    });
-    if (fandomStatLine) fandomStatLine.textContent = ch.stat;
-    if (fandomCopyLine) fandomCopyLine.textContent = ch.copy;
-  }
-
-  ptlTabs.forEach(function (btn, idx) {
-    btn.addEventListener("click", function () {
-      selectCreatorChapter(idx);
-    });
-  });
-
-  fandomTabs.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      selectFandom(btn.getAttribute("data-fandom"));
-    });
-  });
-
-  function resetModalPanels() {
-    if (modalCreatorPanel) modalCreatorPanel.hidden = true;
-    if (modalMediaBox && modalMediaImg) {
-      modalMediaBox.hidden = true;
-      modalMediaImg.src = "";
-    }
-    if (modalPoints) modalPoints.innerHTML = "";
-    if (modalLinks) modalLinks.innerHTML = "";
-  }
-
-  function openCreatorZineModal(triggerEl) {
-    if (!modalBackdrop) return;
-    lastTriggerEl = triggerEl || null;
-    resetModalPanels();
-    selectCreatorChapter(0);
-    selectFandom("barca");
-    if (modalTag) modalTag.textContent = "creator dossier · timeline & off-duty console";
-    if (modalTitle) modalTitle.textContent = "Daipayan · Ghatal -> Midnapore -> Kolkata";
-    if (modalSummary) {
-      modalSummary.textContent =
-        "Flip between the four chapters behind the bio or test the weekend fandom presets below.";
-    }
-    if (modalCreatorPanel) modalCreatorPanel.hidden = false;
-    if (modalLinks) {
-      const pdfLink = document.createElement("a");
-      pdfLink.href = "assets/Daipayan_Ghosal_Resume.pdf";
-      pdfLink.setAttribute("download", "Daipayan_Ghosal_Resume.pdf");
-      pdfLink.className = "pill-resume-btn";
-      pdfLink.textContent = "Download Resume PDF";
-      modalLinks.appendChild(pdfLink);
-    }
-    modalBackdrop.classList.add("is-open");
-    modalBackdrop.setAttribute("aria-hidden", "false");
-    if (modalCloseBtn) modalCloseBtn.focus();
-  }
-
-  if (btnOpenCreatorZine) {
-    btnOpenCreatorZine.addEventListener("click", function () {
-      openCreatorZineModal(btnOpenCreatorZine);
-    });
-  }
-
-  function openPosterModal(m, triggerEl, listIdx) {
-    if (!m || !modalBackdrop) return;
-    lastTriggerEl = triggerEl || null;
-    resetModalPanels();
-
-    if (modalTag) {
-      modalTag.textContent = m.score ? m.category_label + " · " + m.score + "/100 match" : m.category_label;
-    }
-    if (modalTitle) modalTitle.textContent = m.title;
-    if (modalMediaBox && modalMediaImg && m.local_src) {
-      modalMediaImg.src = m.local_src;
-      modalMediaImg.alt = m.title;
-      modalMediaBox.hidden = false;
-    }
-    if (modalSummary) modalSummary.textContent = m.why || "";
-
-    if (modalPoints) {
-      const notes = [];
-      if (m.sarcasm_type) notes.push("Sarcasm style: " + m.sarcasm_type);
-      if (m.platform) {
-        notes.push(
-          "Origin: " + m.platform + (m.creator ? " (@" + m.creator + ")" : "") + (m.era ? " · " + m.era : "")
-        );
-      }
-      if (m.shareability) notes.push("Shareability: " + m.shareability + " · Workplace note: " + m.workplace_safety);
-      notes.forEach(function (line) {
-        const li = document.createElement("li");
-        li.textContent = line;
-        modalPoints.appendChild(li);
-      });
-    }
-
-    if (modalLinks) {
-      if (currentShelfList.length > 1) {
-        const prevBtn = document.createElement("button");
-        prevBtn.type = "button";
-        prevBtn.className = "mini-link-btn";
-        prevBtn.textContent = "<- Prev frame";
-        prevBtn.addEventListener("click", function () {
-          const prevIdx = (listIdx - 1 + currentShelfList.length) % currentShelfList.length;
-          openPosterModal(currentShelfList[prevIdx], triggerEl, prevIdx);
-        });
-        const nextBtn = document.createElement("button");
-        nextBtn.type = "button";
-        nextBtn.className = "mini-link-btn";
-        nextBtn.textContent = "Next frame ->";
-        nextBtn.addEventListener("click", function () {
-          const nextIdx = (listIdx + 1) % currentShelfList.length;
-          openPosterModal(currentShelfList[nextIdx], triggerEl, nextIdx);
-        });
-        modalLinks.appendChild(prevBtn);
-        modalLinks.appendChild(nextBtn);
-      }
-      if (m.source_url) {
-        const srcBtn = document.createElement("a");
-        srcBtn.href = m.source_url;
-        srcBtn.target = "_blank";
-        srcBtn.rel = "noopener";
-        srcBtn.className = "pill-resume-btn";
-        srcBtn.textContent = "Open source ->";
-        modalLinks.appendChild(srcBtn);
-      }
-      if (m.template_url && m.template_url !== m.source_url) {
-        const tmplBtn = document.createElement("a");
-        tmplBtn.href = m.template_url;
-        tmplBtn.target = "_blank";
-        tmplBtn.rel = "noopener";
-        tmplBtn.className = "mini-link-btn";
-        tmplBtn.textContent = "Template ->";
-        modalLinks.appendChild(tmplBtn);
-      }
-    }
-
-    modalBackdrop.classList.add("is-open");
-    modalBackdrop.setAttribute("aria-hidden", "false");
-    if (modalCloseBtn) modalCloseBtn.focus();
-  }
-
-  function openWorkModal(id, triggerEl) {
+  function openModal(id, triggerEl) {
     const item = workModalData[id];
     if (!item || !modalBackdrop) return;
     lastTriggerEl = triggerEl || null;
-    resetModalPanels();
 
     if (modalTag) modalTag.textContent = item.tag;
     if (modalTitle) modalTitle.textContent = item.title;
     if (modalSummary) modalSummary.textContent = item.summary;
 
-    if (modalPoints) {
+    if (modalList) {
+      modalList.innerHTML = "";
       item.points.forEach(function (pt) {
         const li = document.createElement("li");
         li.textContent = pt;
-        modalPoints.appendChild(li);
+        modalList.appendChild(li);
       });
     }
 
-    if (modalLinks) {
+    if (modalActions) {
+      modalActions.innerHTML = "";
       item.links.forEach(function (lnk, idx) {
         const a = document.createElement("a");
         a.href = lnk.url;
@@ -1394,9 +395,9 @@
           a.target = "_blank";
           a.rel = "noopener";
         }
-        a.className = idx === 0 ? "pill-resume-btn" : "mini-link-btn";
+        a.className = idx === 0 ? "btn-dark" : "btn-secondary";
         a.textContent = lnk.label;
-        modalLinks.appendChild(a);
+        modalActions.appendChild(a);
       });
     }
 
@@ -1412,20 +413,18 @@
     if (lastTriggerEl && lastTriggerEl.focus) lastTriggerEl.focus();
   }
 
-  Array.prototype.slice
-    .call(document.querySelectorAll("[data-modal]"))
-    .forEach(function (card) {
-      card.addEventListener("click", function (e) {
-        if (e.target.closest("a")) return;
-        openWorkModal(card.getAttribute("data-modal"), card);
-      });
-      card.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openWorkModal(card.getAttribute("data-modal"), card);
-        }
-      });
+  Array.prototype.slice.call(document.querySelectorAll("[data-modal]")).forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      openModal(card.getAttribute("data-modal"), card);
     });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModal(card.getAttribute("data-modal"), card);
+      }
+    });
+  });
 
   if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
   if (modalBackdrop) {
@@ -1433,53 +432,7 @@
       if (e.target === modalBackdrop) closeModal();
     });
   }
-
-  /* Fixed keyboard navigation: only skip text fields & contenteditable, NOT clickable DIV cards */
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      closeModal();
-      return;
-    }
-    const modalOpen = modalBackdrop && modalBackdrop.classList.contains("is-open");
-    const activeEl = document.activeElement;
-    const activeTag = activeEl ? activeEl.tagName : "";
-    const isEditable =
-      activeTag === "INPUT" ||
-      activeTag === "TEXTAREA" ||
-      activeTag === "SELECT" ||
-      (activeEl && activeEl.isContentEditable) ||
-      (activeEl && activeEl.id === "split-resizer");
-
-    if (modalOpen || isEditable) {
-      return;
-    }
-    if (e.key === "ArrowRight") {
-      const idx = STAGE_ORDER.indexOf(activeStage);
-      if (idx >= 0 && idx < STAGE_ORDER.length - 1) {
-        transitionToStage(STAGE_ORDER[idx + 1]);
-      }
-    } else if (e.key === "ArrowLeft") {
-      const idx = STAGE_ORDER.indexOf(activeStage);
-      if (idx > 0) {
-        transitionToStage(STAGE_ORDER[idx - 1]);
-      }
-    }
+    if (e.key === "Escape") closeModal();
   });
-
-  /* Persistent Dock "say hi" */
-  const pillSayHi = document.getElementById("pill-say-hi");
-  if (pillSayHi) {
-    pillSayHi.addEventListener("click", function () {
-      if (activeStage !== "hero") transitionToStage("hero");
-      window.setTimeout(function () {
-        if (composerInput) composerInput.focus();
-      }, 280);
-      copyEmail(null);
-    });
-  }
-
-  /* Initial Render */
-  randomSeedList = shuffleArray(ALL_SHELF_ITEMS);
-  renderShelfWall("all");
-  updateStageNavStates("hero");
 })();

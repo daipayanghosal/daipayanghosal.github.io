@@ -23,11 +23,8 @@
     line-height: 1.44 !important;
   }
 
-  .hero-stage,
-  .shelf-stage,
-  .work-stage,
-  .site-footer,
-  .floating-capsule,
+  .arch-shell,
+  .arch-navbar,
   .modal-backdrop,
   .status-toast {
     display: none !important;
