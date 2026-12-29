@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="assets/profile-card.webp" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#F2F0E6" />
 
   <meta name="geo.region" content="IN-WB" />
   <meta name="geo.placename" content="Kolkata" />
@@ -53,7 +53,7 @@
         "about": { "@id": "https://daipayanghosal.github.io/#person" },
         "mainEntity": { "@id": "https://daipayanghosal.github.io/#person" },
         "dateCreated": "2023-01-01T00:00:00+05:30",
-        "dateModified": "2026-12-09T03:30:00+05:30"
+        "dateModified": "2026-12-30T00:00:00+05:30"
       },
       {
         "@type": "Person",
@@ -103,16 +103,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/playful.css" />
-  <link rel="stylesheet" href="css/print-resume.css" />
+  <link rel="stylesheet" href="css/main.css?v=dpy1" />
+  <link rel="stylesheet" href="css/playful.css?v=dpy1" />
+  <link rel="stylesheet" href="css/print-resume.css?v=dpy1" />
 </head>
 <body>
 
   <!-- ========================================================================
-       STAGE 0: MAIN HERO — BEST HIMALAYAN BACKDROP + ZOOM-SAFE SPLIT SHELL
+       STAGE 0: FIELD BIO — HIMALAYAN BACKDROP SCRIMMED IN NIGHT FOREST
        ======================================================================== -->
   <section class="hero-stage stage-view" id="stage-hero" data-stage="hero" aria-label="Introduction">
     <div class="hero-backdrop-layer" aria-hidden="true">
@@ -127,31 +127,31 @@
 
     <div class="hero-frame-shell">
       <header class="stage-top-bar">
-        <div class="stage-brand-badge morph-header-anchor">
+        <div class="stage-brand-badge">
           <span class="stage-status-dot" aria-hidden="true"></span>
-          <span>daipayan · kolkata, in</span>
+          <span>DAIPAYAN · 22.57°N 88.36°E</span>
         </div>
 
-        <nav class="stage-quick-pills" aria-label="Morph stage navigation">
-          <button type="button" class="stage-pill-btn is-active" data-goto-stage="hero">01 bio</button>
-          <button type="button" class="stage-pill-btn" data-goto-stage="shelf">02 photos &amp; memes</button>
-          <button type="button" class="stage-pill-btn" data-goto-stage="work">03 projects</button>
+        <nav class="stage-quick-pills" aria-label="Portfolio stage navigation">
+          <button type="button" class="stage-pill-btn is-active" data-goto-stage="hero">01 Bio</button>
+          <button type="button" class="stage-pill-btn" data-goto-stage="shelf">02 Archive</button>
+          <button type="button" class="stage-pill-btn" data-goto-stage="work">03 Work</button>
         </nav>
       </header>
 
       <div class="hero-split-grid" id="hero-split-grid">
 
-        <!-- LEFT COLUMN: WHATSAPP INTERACTIVE CHAT -->
+        <!-- LEFT COLUMN: INTERACTIVE CHAT -->
         <aside class="chat-panel" id="chat-panel" aria-label="Interactive chat with Daipayan">
           <div class="chat-stream" id="chat-stream">
             <div class="chat-row is-out">
               <div class="chat-react-wrap">
                 <div class="chat-picker" id="chat-picker" role="menu" aria-label="Pick reaction">
-                  <button type="button" class="picker-emoji-btn" role="menuitem">👍</button>
-                  <button type="button" class="picker-emoji-btn" role="menuitem">❤️</button>
-                  <button type="button" class="picker-emoji-btn" role="menuitem">😂</button>
-                  <button type="button" class="picker-emoji-btn" role="menuitem">🤯</button>
-                  <button type="button" class="picker-emoji-btn" role="menuitem">🔥</button>
+                  <button type="button" class="picker-emoji-btn" role="menuitem" aria-label="React thumbs up">👍</button>
+                  <button type="button" class="picker-emoji-btn" role="menuitem" aria-label="React heart">❤️</button>
+                  <button type="button" class="picker-emoji-btn" role="menuitem" aria-label="React laugh">😂</button>
+                  <button type="button" class="picker-emoji-btn" role="menuitem" aria-label="React surprised">🤯</button>
+                  <button type="button" class="picker-emoji-btn" role="menuitem" aria-label="React fire">🔥</button>
                 </div>
                 <button type="button" class="chat-react-btn" id="btn-chat-react" title="React to message" aria-label="React to message">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -182,7 +182,7 @@
 
             <div class="chat-row is-out">
               <div class="chat-bubble">
-                <span>wow! got a resume i can read without raising a ServiceNow ticket?</span>
+                <span>got a resume i can read without raising a ServiceNow ticket?</span>
                 <span class="chat-bubble-meta">
                   22:45
                   <span class="chat-ticks" aria-hidden="true">
@@ -201,20 +201,20 @@
                     <span class="doc-mini-role">IAM · AppSec · Kolkata</span>
                   </div>
                   <div class="doc-mini-lines">
-                    <span><strong>Wipro Limited</strong> · Cyber Security Analyst (IAM), Oct 2025 – Present</span>
-                    <span><strong>Wipro Limited</strong> · AppSec &amp; DevSecOps, Jun 2022 – Oct 2025</span>
-                    <span><strong>Stack:</strong> Saviynt EIC · Okta · Checkmarx · Qualys VMDR · LLM Security</span>
-                    <span><strong>Edu &amp; Papers:</strong> M.Tech BITS Pilani · BCA 81.75% · 4 Springer Papers</span>
+                    <span><strong>Wipro</strong> · Analyst (IAM), Oct 2025 – Present</span>
+                    <span><strong>Wipro</strong> · AppSec &amp; DevSecOps, Jun 2022 – Oct 2025</span>
+                    <span><strong>Stack:</strong> Saviynt · Okta · Checkmarx · Qualys · LLM Sec</span>
+                    <span><strong>Edu:</strong> M.Tech BITS · BCA 81.75% · 4 Springer Papers</span>
                   </div>
                 </div>
 
-                <a href="assets/Daipayan_Ghosal_Resume.pdf" download="Daipayan_Ghosal_Resume.pdf" class="doc-download-bar" id="chat-resume-download">
+                <a href="assets/Daipayan_Ghosal_Resume.pdf" download="Daipayan_Ghosal_Resume.pdf" class="doc-download-bar" id="chat-resume-download" aria-label="Download Daipayan Ghosal Resume PDF (498 KB)">
                   <span>
                     <span class="doc-file-title">Daipayan_Ghosal_Resume.pdf</span>
-                    <span class="doc-file-sub">619 KB · PDF</span>
+                    <span class="doc-file-sub">498 KB · 2-Page A4 PDF</span>
                   </span>
                   <span class="doc-dl-icon" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                       <polyline points="7 10 12 15 17 10"></polyline>
                       <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -223,7 +223,7 @@
                 </a>
 
                 <div class="doc-caption-row">
-                  <span>yes, here you go!</span>
+                  <span>yes, here you go.</span>
                   <span class="chat-bubble-meta">22:45</span>
                 </div>
               </div>
@@ -254,8 +254,8 @@
             <button type="button" class="chat-prompt-chip" data-prompt="joke">tell a joke</button>
             <button type="button" class="chat-prompt-chip" data-prompt="kahon">@kahonstory?</button>
             <button type="button" class="chat-prompt-chip" data-prompt="cert">certs</button>
-            <button type="button" class="chat-prompt-chip" data-prompt="memes">photos &amp; memes &rarr;</button>
-            <button type="button" class="chat-prompt-chip" data-prompt="work">projects &rarr;</button>
+            <button type="button" class="chat-prompt-chip" data-prompt="memes">02 archive &rarr;</button>
+            <button type="button" class="chat-prompt-chip" data-prompt="work">03 work &rarr;</button>
           </div>
 
           <form class="chat-composer" id="chat-composer">
@@ -268,7 +268,7 @@
               autocomplete="off"
             />
             <button type="submit" class="chat-send-btn" aria-label="Send email message">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
               </svg>
@@ -288,40 +288,32 @@
           <div class="split-resizer-bar" aria-hidden="true"></div>
         </div>
 
-        <!-- RIGHT COLUMN: ZOOM-SCALED WHITE BIO SHEET (NO BALL) -->
-        <main class="bio-card morph-spotlight-anchor" id="bio-card">
+        <!-- RIGHT COLUMN: FIELD PAPER BIO LEDGER CARD -->
+        <main class="bio-card" id="bio-card">
           <div class="bio-card-body">
             <div class="bio-top-row">
-              <div class="selfie-box" tabindex="0">
-                <div class="selfie-stars-wrap">
-                  <svg class="selfie-star selfie-star--pink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 1l2.8 7.5L22 12l-7.2 3.5L12 23l-2.8-7.5L2 12l7.2-3.5L12 1z"/>
-                  </svg>
-                  <svg class="selfie-star selfie-star--gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2l2.2 6.8H21l-5.5 4 2.1 6.8-5.6-4.1-5.6 4.1 2.1-6.8-5.5-4h6.8L12 2z"/>
-                  </svg>
-                  <div class="bio-portrait-frame morph-portrait-anchor">
-                    <img
-                      src="assets/profile-card.webp"
-                      alt="Portrait of Daipayan Ghosal wearing glasses and a cream jacket"
-                      class="bio-portrait-img"
-                      width="640"
-                      height="640"
-                    />
-                  </div>
+              <div class="selfie-box">
+                <div class="bio-portrait-frame">
+                  <img
+                    src="assets/profile-card.webp"
+                    alt="Portrait of Daipayan Ghosal wearing glasses and a cream jacket"
+                    class="bio-portrait-img"
+                    width="640"
+                    height="640"
+                  />
                 </div>
                 <a href="https://www.instagram.com/awjana.uronto.bostu/" target="_blank" rel="noopener" class="bio-handle-tag">@awjana.uronto.bostu</a>
               </div>
 
               <div class="bio-disclaimer">
                 <div>
-                  MY LIFE IS ENCRYPTED.<br />
-                  EVEN I DON'T KNOW WHAT'S GOING ON.
+                  01 / BIO LEDGER<br />
+                  MY LIFE IS ENCRYPTED. EVEN I DON'T KNOW WHAT'S GOING ON.
                 </div>
                 <div class="bio-meta-strip">
-                  <span class="bio-meta-pill">scorpio</span>
-                  <span class="bio-meta-pill">entj-a · 8w7</span>
-                  <span class="bio-meta-pill">22.57°n 88.36°e</span>
+                  <span class="bio-meta-pill">SCORPIO</span>
+                  <span class="bio-meta-pill">ENTJ-A · 8W7</span>
+                  <span class="bio-meta-pill">22.57°N 88.36°E</span>
                 </div>
               </div>
             </div>
@@ -356,13 +348,13 @@
 
               <p>
                 i play guitar because arguing wasn't enough noise, and honestly:
-                <span class="highlight-pink">i have a bright future — it's just behind a paywall.</span>
+                <span class="highlight-signal">i have a bright future — it's just behind a paywall.</span>
               </p>
             </div>
           </div>
 
-          <!-- Canary Yellow Ticker -->
-          <div class="marquee-bar" aria-label="Organizations and credentials ticker">
+          <!-- Hairline Mist Partner Logo Strip (pointer-grabbable, no auto loop) -->
+          <div class="marquee-bar" aria-label="Organizations and credentials strip">
             <div class="marquee-prefix">WORKED WITH</div>
             <div class="marquee-viewport" id="marquee-viewport">
               <div class="marquee-track" id="marquee-track">
@@ -377,18 +369,6 @@
                 <img src="assets/logos/checkmarx-official.svg" alt="Checkmarx" class="ticker-logo is-compact" draggable="false" />
                 <img src="assets/logos/springer-official.svg" alt="Springer Nature" class="ticker-logo is-compact" draggable="false" />
                 <img src="assets/logos/kahon-official.png" alt="Kahon Story" class="ticker-logo is-kahon" draggable="false" />
-
-                <img src="assets/logos/wipro-brand.svg" alt="" aria-hidden="true" class="ticker-logo is-tall" draggable="false" />
-                <img src="assets/logos/saviynt-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
-                <img src="assets/logos/okta-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
-                <img src="assets/logos/qualys-official.svg" alt="" aria-hidden="true" class="ticker-logo" draggable="false" />
-                <img src="assets/logos/eccouncil-official.png" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
-                <img src="assets/logos/microsoft-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
-                <img src="assets/logos/workday-official.svg" alt="" aria-hidden="true" class="ticker-logo is-tall" draggable="false" />
-                <img src="assets/logos/servicenow-brand.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
-                <img src="assets/logos/checkmarx-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
-                <img src="assets/logos/springer-official.svg" alt="" aria-hidden="true" class="ticker-logo is-compact" draggable="false" />
-                <img src="assets/logos/kahon-official.png" alt="" aria-hidden="true" class="ticker-logo is-kahon" draggable="false" />
               </div>
             </div>
           </div>
@@ -397,7 +377,7 @@
 
       <div class="hero-morph-hint">
         <button type="button" class="morph-portal-btn" data-goto-stage="shelf">
-          <span>next act · photos &amp; meme poster shelf</span>
+          <span>02 archive · photos &amp; meme shelf</span>
           <span aria-hidden="true">&rarr;</span>
         </button>
       </div>
@@ -405,42 +385,45 @@
   </section>
 
   <!-- ========================================================================
-       STAGE 1: PHOTOS & MEMES POSTER SHELF (SHARVARI MARATHE LAYOUT)
+       STAGE 1: ARCHIVAL PHOTOS & MEMES SHELF
        ======================================================================== -->
-  <section class="shelf-stage stage-view" id="stage-shelf" data-stage="shelf" aria-label="Photos and verified memes poster shelf" hidden>
+  <section class="shelf-stage stage-view" id="stage-shelf" data-stage="shelf" aria-label="Photos and verified memes archive shelf" hidden>
     <div class="shelf-lamp-glow" aria-hidden="true"></div>
 
     <header class="shelf-topbar">
-      <h2 class="shelf-title morph-header-anchor">daipayan's meme wall</h2>
+      <div class="shelf-title-group">
+        <span class="shelf-eyebrow">02 / ARCHIVE LEDGER</span>
+        <h2 class="shelf-title">daipayan's meme wall</h2>
+      </div>
       <img src="assets/shelf/shelf-flower.svg" alt="" class="shelf-flower" />
       <div class="shelf-datetime" id="shelf-datetime"></div>
     </header>
 
     <div class="shelf-toolbar">
-      <div class="shelf-filter-strip" id="shelf-filter-bar" role="group" aria-label="Filter wall posters and memes">
-        <button type="button" class="shelf-filter-pill is-active" data-shelf-cat="all">all (50)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="photos">photos (7)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="posters">posters (3)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="top10">top 10 (10)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="cybersecurity_and_IAM">cyber &amp; iam (8)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="corporate_work_and_career">work &amp; india it (6)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="overthinking_and_existential_humour">overthinking (6)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="left_politics_and_social_commentary">left politics (4)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="Bengali_and_Indian_context">bengali &amp; indian (4)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="music_and_guitar">guitar (4)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="coding_AI_and_Linux">ai &amp; linux (4)</button>
-        <button type="button" class="shelf-filter-pill" data-shelf-cat="marriage_and_gaming">married &amp; gaming (4)</button>
+      <div class="shelf-filter-strip" id="shelf-filter-bar" role="group" aria-label="Filter archive prints">
+        <button type="button" class="shelf-filter-pill is-active" data-shelf-cat="all" aria-pressed="true">all (50)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="photos" aria-pressed="false">photos (7)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="posters" aria-pressed="false">posters (3)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="top10" aria-pressed="false">top 10 (10)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="cybersecurity_and_IAM" aria-pressed="false">cyber &amp; iam (8)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="corporate_work_and_career" aria-pressed="false">work &amp; india it (6)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="overthinking_and_existential_humour" aria-pressed="false">overthinking (6)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="left_politics_and_social_commentary" aria-pressed="false">left politics (4)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="Bengali_and_Indian_context" aria-pressed="false">bengali &amp; indian (4)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="music_and_guitar" aria-pressed="false">guitar (4)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="coding_AI_and_Linux" aria-pressed="false">ai &amp; linux (4)</button>
+        <button type="button" class="shelf-filter-pill" data-shelf-cat="marriage_and_gaming" aria-pressed="false">married &amp; gaming (4)</button>
       </div>
 
       <div class="shelf-actions">
-        <span class="shelf-action-btn is-secondary" id="shelf-count-hint" style="cursor:default;">50 / 50 prints</span>
+        <span class="shelf-action-btn is-secondary dpy-tabular" id="shelf-count-hint" style="cursor:default;">50 / 50 prints</span>
         <button type="button" class="shelf-action-btn" id="btn-shuffle-shelf">shuffle wall</button>
         <button type="button" class="shelf-action-btn is-secondary" id="btn-open-creator-zine">about &amp; timeline</button>
-        <button type="button" class="shelf-action-btn is-secondary" id="btn-toggle-lamp">lamp mode</button>
+        <button type="button" class="shelf-action-btn is-secondary" id="btn-toggle-lamp" aria-pressed="false">lamp mode</button>
       </div>
     </div>
 
-    <div class="shelf-viewport morph-spotlight-anchor" id="shelf-viewport" aria-label="Horizontal panning poster exhibition">
+    <div class="shelf-viewport" id="shelf-viewport" aria-label="Horizontal panning archive exhibition">
       <div class="shelf-bays-row" id="shelf-bays-row"></div>
     </div>
 
@@ -451,35 +434,36 @@
         <button type="button" class="shelf-action-btn is-secondary" id="btn-pan-right" aria-label="Pan shelf right">pan &rarr;</button>
       </div>
 
-      <button type="button" class="shelf-action-btn" data-goto-stage="work">03 featured projects &rarr;</button>
+      <button type="button" class="shelf-action-btn" data-goto-stage="work">03 featured work &rarr;</button>
     </div>
   </section>
 
   <!-- ========================================================================
-       STAGE 2: PROJECTS & CAREER ARCHITECTURE (RITAM BISWAS LAYOUT)
+       STAGE 2: WORK & SYSTEMS — FIELD-LEDGER RAILS + NIGHT FOREST PANELS
        ======================================================================== -->
   <section class="work-stage stage-view" id="stage-work" data-stage="work" aria-label="Featured security and engineering projects" hidden>
     <div class="rv-shell">
 
-      <!-- Sticky Dark Pill Architectural Bar -->
+      <!-- Sticky Night Forest Architectural Nav Rail -->
       <nav class="rv-navbar" aria-label="Projects sections">
-        <button type="button" class="rv-nav-brand morph-header-anchor" data-goto-stage="hero">
+        <button type="button" class="rv-nav-brand" data-goto-stage="hero">
+          <span class="rv-brand-dot" aria-hidden="true"></span>
           <span>DG</span>
-          <span style="opacity:0.55; font-weight:400;">· KOLKATA</span>
+          <span style="opacity:0.65; font-weight:400;">· 22.57°N 88.36°E</span>
         </button>
 
         <div class="rv-nav-links">
           <a href="#rv-featured" class="rv-nav-link">Featured</a>
-          <a href="#rv-projects" class="rv-nav-link">Projects</a>
-          <a href="#rv-kahon" class="rv-nav-link">Side Quest</a>
-          <a href="#rv-experience" class="rv-nav-link">Experience</a>
-          <button type="button" class="rv-nav-link" data-goto-stage="shelf" style="color:#ed7454;">&larr; Shelf</button>
+          <a href="#rv-projects" class="rv-nav-link">Systems</a>
+          <a href="#rv-kahon" class="rv-nav-link">Archive</a>
+          <a href="#rv-experience" class="rv-nav-link">Timeline</a>
+          <button type="button" class="rv-nav-link is-back" data-goto-stage="shelf">&larr; 02 Archive</button>
         </div>
       </nav>
 
-      <!-- TIER 1: FEATURED PROJECT (ZENO TREATMENT FOR VULNINVESTIGATOR) -->
+      <!-- TIER 1: FEATURED PROJECT (VULNINVESTIGATOR — VERIFIED METRICS) -->
       <section class="rv-section" id="rv-featured">
-        <p class="rv-kicker">SHIPPED SECURITY FLAGSHIP</p>
+        <p class="rv-kicker">01 / SHIPPED SECURITY FLAGSHIP</p>
         <h2 class="rv-h2">
           <span>Featured</span>
           <span class="rv-inline-icon" aria-hidden="true"><img src="assets/logos/googlegemini.svg" alt="" /></span>
@@ -488,7 +472,7 @@
         <div class="rv-heading-line"></div>
 
         <div
-          class="rv-feature-visual morph-spotlight-anchor morph-stagger"
+          class="rv-feature-visual morph-stagger"
           style="--morph-idx:0;"
           data-modal="vulninvestigator"
           tabindex="0"
@@ -496,7 +480,7 @@
           aria-label="Inspect VulnInvestigator case study"
         >
           <div class="rv-feature-corners">
-            <div class="rv-feature-corner-cap">Context-first prioritization across NVD API v2, CISA KEV &amp; ATT&amp;CK STIX.</div>
+            <div class="rv-feature-corner-cap">Context-first prioritization across 8,328 CVEs, 1,768 CISA KEV matches &amp; MITRE ATT&amp;CK STIX.</div>
             <div class="rv-feature-wordmark">VulnInvestigator</div>
           </div>
 
@@ -509,7 +493,7 @@
             <div class="mockup-cve-row">
               <span class="mockup-cve-id">CVE-2024-21762</span>
               <span>FortiOS OOB write · Active edge</span>
-              <span class="mockup-score is-warm">92.1 KEV</span>
+              <span class="mockup-score is-cobalt">92.1 KEV</span>
             </div>
             <div class="risk-weights-bar">
               <div class="rw-cvss"></div>
@@ -517,14 +501,14 @@
               <div class="rw-asset"></div>
               <div class="rw-exp"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--ink-muted);">
-              <span>CVSS 35%</span><span>KEV 30%</span><span>Asset 20%</span><span>Exposure 15%</span>
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-family:var(--font-mono); font-size:10px; color:#536257; font-variant-numeric:tabular-nums;">
+              <span>CVSS 0.26</span><span>KEV 0.37</span><span>Asset 0.19</span><span>Exposure 0.19</span>
             </div>
           </div>
 
           <div class="rv-feature-bottom-corners">
-            <span>Driven by exploit evidence</span>
-            <span>Kendall's tau = 0.57 · nDCG@10 = 0.58</span>
+            <span>CRITIC Weights · 8,328 CVEs · 1,768 KEV</span>
+            <strong>Kendall's τ = 0.623 · nDCG@10 = 0.6448</strong>
           </div>
         </div>
 
@@ -538,18 +522,18 @@
 
         <p class="rv-summary">
           Built to stop teams from drowning in undifferentiated CVSS 9.8 alerts. VulnInvestigator correlates
-          <strong>NVD API v2 telemetry</strong>, <strong>CISA KEV active exploitation signals</strong>, and
+          <strong>8,328 NVD API v2 CVEs</strong>, <strong>1,768 CISA KEV active exploitation signals</strong>, and
           <strong>MITRE ATT&amp;CK STIX</strong> techniques into citation-checked Gemini dossiers achieving
-          <strong>Kendall's tau = 0.57</strong> and <strong>nDCG@10 = 0.58</strong>.
+          <strong>Kendall's τ = 0.623</strong> and <strong>nDCG@10 = 0.6448</strong>.
         </p>
 
         <div class="rv-stats-grid">
           <div class="rv-stat-card morph-stagger" style="--morph-idx:1;">
             <div class="rv-stat-card-top">
               <img src="assets/logos/python.svg" alt="" class="brand-chip-img is-sq" />
-              <span>Composite Scoring Model</span>
+              <span>CRITIC Scoring Model</span>
             </div>
-            <p class="rv-stat-card-body">Weights CVSS (35%), CISA KEV status (30%), asset tier (20%), and network exposure (15%).</p>
+            <p class="rv-stat-card-body">Objective weights across CVSS (0.26), CISA KEV status (0.37), asset criticality (0.19), and network exposure (0.19).</p>
           </div>
 
           <div class="rv-stat-card morph-stagger" style="--morph-idx:2;">
@@ -565,15 +549,15 @@
               <img src="assets/logos/googlegemini.svg" alt="" class="brand-chip-img is-sq" />
               <span>Grounded Gemini Briefs</span>
             </div>
-            <p class="rv-stat-card-body">Deterministic citation checks eliminate hallucinated CVE patch commands before remediation.</p>
+            <p class="rv-stat-card-body">Heuristic citation validation checks CVE, hostname, and telemetry references before remediation.</p>
           </div>
 
           <div class="rv-stat-card morph-stagger" style="--morph-idx:4;">
             <div class="rv-stat-card-top">
               <img src="assets/logos/react.svg" alt="" class="brand-chip-img is-sq" />
-              <span>Tested Python + React Stack</span>
+              <span>Verified Benchmark Suite</span>
             </div>
-            <p class="rv-stat-card-body">Verified TypeScript triage queue with live exportable advisories and clean responsive views.</p>
+            <p class="rv-stat-card-body">Evaluated across 8,328 CVEs with Spearman ρ = 0.8023, nDCG@20 = 0.6418, and React 19 + Python 3.12 UI.</p>
           </div>
         </div>
 
@@ -584,9 +568,9 @@
         </div>
       </section>
 
-      <!-- TIER 2: SELECTED PROJECTS & ENTERPRISE SYSTEMS (DARK SPLIT CARDS) -->
+      <!-- TIER 2: SELECTED PROJECTS & ENTERPRISE SYSTEMS -->
       <section class="rv-section" id="rv-projects">
-        <p class="rv-kicker">THERE'S MORE</p>
+        <p class="rv-kicker">02 / SELECTED SYSTEMS</p>
         <h2 class="rv-h2">
           <span>Selected</span>
           <span class="rv-inline-icon" aria-hidden="true"><img src="assets/logos/owasp.svg" alt="" /></span>
@@ -600,9 +584,9 @@
           <article class="rv-proj-card morph-stagger" style="--morph-idx:1;" data-modal="threat-lab" tabindex="0">
             <div class="rv-proj-card-left">
               <div>
-                <p class="rv-proj-card-kicker">AI RED &amp; BLUE TEAM · OWASP LLM TOP 10</p>
+                <p class="rv-proj-card-kicker">AI RED &amp; BLUE TEAM · OWASP LLM TOP 10 (2025)</p>
                 <h3 class="rv-proj-card-headline">
-                  Harden DeepSeek-R1 across 40 adversarial probes with <span class="rv-coral">dual-filter DLP &amp; TF-IDF guardrails</span>.
+                  Evaluate DeepSeek-R1 across 40 probes (32 adversarial, 8 benign) with <span class="rv-signal-em">dual-filter DLP &amp; TF-IDF guardrails</span>.
                 </h3>
               </div>
               <div class="rv-proj-tags">
@@ -635,7 +619,7 @@
               <div>
                 <p class="rv-proj-card-kicker">WIPRO LIMITED · OCT 2025 – PRESENT</p>
                 <h3 class="rv-proj-card-headline">
-                  Automate Workday-to-Okta lifecycles and <span class="rv-coral">preventative SoD governance</span> in Saviynt EIC.
+                  Automate Workday-to-Okta lifecycles and <span class="rv-signal-em">preventative SoD governance</span> in Saviynt EIC.
                 </h3>
               </div>
               <div class="rv-proj-tags">
@@ -660,7 +644,7 @@
                     <span>ITGC SNOW</span>
                   </div>
                 </div>
-                <div style="font-family:var(--font-mono); font-size:11px; color:var(--ink-muted);">Saviynt L200 Architect · Zero-Standing Privilege Access Reviews</div>
+                <div style="font-family:var(--font-mono); font-size:10.5px; color:#536257;">Saviynt L200 Architect · Zero-Standing Privilege Access Reviews</div>
               </div>
             </div>
           </article>
@@ -671,7 +655,7 @@
               <div>
                 <p class="rv-proj-card-kicker">WIPRO LIMITED · JUN 2022 – OCT 2025</p>
                 <h3 class="rv-proj-card-headline">
-                  Standardize SDLC security gates with <span class="rv-coral">Checkmarx SAST &amp; Qualys VMDR</span> triage.
+                  Standardize SDLC security gates with <span class="rv-signal-em">Checkmarx SAST &amp; Qualys VMDR</span> triage.
                 </h3>
               </div>
               <div class="rv-proj-tags">
@@ -682,7 +666,7 @@
             </div>
             <div class="rv-proj-card-right" aria-hidden="true">
               <div class="rv-mockup-frame">
-                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--ink-muted); border-bottom:1px solid #e4e4e7; padding-bottom:6px;">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px; color:#536257; border-bottom:1px solid #C6D0C5; padding-bottom:6px;">
                   <span>SDLC Delivery Gate</span><span>CI/CD Verified</span>
                 </div>
                 <div class="cred-chip-cloud">
@@ -700,7 +684,7 @@
               <div>
                 <p class="rv-proj-card-kicker">GENAI CHALLENGE · 46 TESTS PASSING</p>
                 <h3 class="rv-proj-card-headline">
-                  Decode hyperlocal CPCB NAQI stations into <span class="rv-coral">diurnal PM2.5 clean-air windows</span>.
+                  Decode hyperlocal CPCB NAQI stations into <span class="rv-signal-em">diurnal PM2.5 clean-air windows</span>.
                 </h3>
               </div>
               <div class="rv-proj-tags">
@@ -711,13 +695,13 @@
             </div>
             <div class="rv-proj-card-right" aria-hidden="true">
               <div class="rv-mockup-frame">
-                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--ink-muted);">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px; color:#536257;">
                   <span>Diurnal PM2.5 Curve</span><span>Inversion 06:30</span>
                 </div>
                 <svg viewBox="0 0 280 68" fill="none" style="width:100%; height:68px;">
-                  <line x1="0" y1="48" x2="280" y2="48" stroke="#16a34a" stroke-opacity="0.45" stroke-dasharray="4 4" />
-                  <path d="M4 52 C 52 50, 80 14, 130 20 C 180 26, 210 48, 276 38 L 276 66 L 4 66 Z" fill="#dcfce7" />
-                  <path d="M4 52 C 52 50, 80 14, 130 20 C 180 26, 210 48, 276 38" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="0" y1="48" x2="280" y2="48" stroke="#087C32" stroke-opacity="0.45" stroke-dasharray="4 4" />
+                  <path d="M4 52 C 52 50, 80 14, 130 20 C 180 26, 210 48, 276 38 L 276 66 L 4 66 Z" fill="#DDE4DA" />
+                  <path d="M4 52 C 52 50, 80 14, 130 20 C 180 26, 210 48, 276 38" stroke="#087C32" stroke-width="2.2" stroke-linecap="round" />
                 </svg>
               </div>
             </div>
@@ -729,7 +713,7 @@
               <div>
                 <p class="rv-proj-card-kicker">BILINGUAL CREATOR WORKSPACE · VERCEL</p>
                 <h3 class="rv-proj-card-headline">
-                  Unify Avro Bengali phonetics with <span class="rv-coral">35+ syntax-highlighted code languages</span>.
+                  Unify Avro Bengali phonetics with <span class="rv-signal-em">35+ syntax-highlighted code languages</span>.
                 </h3>
               </div>
               <div class="rv-proj-tags">
@@ -740,11 +724,11 @@
             </div>
             <div class="rv-proj-card-right" aria-hidden="true">
               <div class="rv-mockup-frame is-terminal">
-                <div style="font-family:var(--font-mono); font-size:11px; color:#a1a1aa; border-bottom:1px solid #27272a; padding-bottom:6px;">
+                <div style="font-family:var(--font-mono); font-size:10.5px; color:#B7C4B9; border-bottom:1px solid #355442; padding-bottom:6px;">
                   Tiptap v3 + Avro Phonetic + Dictation
                 </div>
-                <div style="font-family:var(--font-mono); font-size:13px; padding:8px 0;">
-                  <span style="color:#f472b6;">const</span> studio = <span style="color:#60a5fa;">Tiptap.init</span>({ langs: <span style="color:#fde047;">35</span>, bn: <span style="color:#4ade80;">true</span> });
+                <div style="font-family:var(--font-mono); font-size:12.5px; padding:8px 0;">
+                  <span style="color:#D95736;">const</span> studio = <span style="color:#8BA4F0;">Tiptap.init</span>({ langs: <span style="color:#F2F0E6;">35</span>, bn: <span style="color:#75E69A;">true</span> });
                 </div>
               </div>
             </div>
@@ -753,9 +737,9 @@
         </div>
       </section>
 
-      <!-- TIER 3: MORE THAN EXPECTED (KAHON STORY & RESEARCH ASYMMETRIC BENTO) -->
+      <!-- TIER 3: KAHON STORY & RESEARCH ARCHIVE -->
       <section class="rv-section" id="rv-kahon">
-        <p class="rv-kicker">A SIDE-QUEST FLEX</p>
+        <p class="rv-kicker">03 / SIDE-QUEST ARCHIVE</p>
         <h2 class="rv-h2">
           <span>More Than</span>
           <span class="rv-inline-icon" aria-hidden="true"><img src="assets/logos/kahon-official.png" alt="" /></span>
@@ -766,32 +750,32 @@
         <p class="rv-summary">
           What began as a late-night passion project archiving classic Bengali radio plays and audio stories grew into
           <strong>@kahonstory</strong> — alongside <strong>4 peer-reviewed computer-vision publications</strong> in
-          Springer Nature and IEEE/international proceedings.
+          Springer Nature and international conference proceedings.
         </p>
 
         <div class="rv-highlight-grid">
           <div class="rv-dark-card">
-            <div style="display:flex; align-items:center; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:#fbbf24;">
+            <div style="display:flex; align-items:center; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px; color:#75E69A; letter-spacing:0.06em;">
               <span>AUDIO SANCTUARY</span><span>LIVE ARCHIVE</span>
             </div>
             <div style="display:flex; align-items:center; gap:12px;">
-              <img src="assets/logos/kahon-official.png" alt="Kahon Story" style="width:54px; height:54px; border-radius:10px; object-fit:cover;" />
+              <img src="assets/logos/kahon-official.png" alt="Kahon Story" style="width:52px; height:52px; border-radius:6px; object-fit:cover; border:1px solid #355442;" />
               <div>
-                <div style="font-size:16px; font-weight:700;">@kahonstory Player</div>
-                <div style="font-size:12.5px; color:#a1a1aa;">Dynamic album palette extraction + synced YouTube Data API library.</div>
+                <div style="font-family:var(--font-display); font-size:16px; font-weight:700;">@kahonstory Player</div>
+                <div style="font-size:12.5px; color:#B7C4B9;">Dynamic album palette extraction + synced YouTube Data API library.</div>
               </div>
             </div>
-            <div class="audio-progress"><span></span></div>
+            <div class="audio-progress" role="progressbar" aria-label="Archive progress preview" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><span></span></div>
             <a href="https://kahonstory.com" target="_blank" rel="noopener" class="rv-btn-white" style="align-self:flex-start;">Launch kahonstory.com &nearr;</a>
           </div>
 
           <div class="rv-highlight-col">
             <div class="rv-dark-card">
               <div style="display:flex; align-items:center; gap:14px;">
-                <img src="assets/logos/springer-official.svg" alt="Springer Nature" style="height:20px; background:#ffffff; padding:4px 8px; border-radius:6px;" />
+                <img src="assets/logos/springer-official.svg" alt="Springer Nature" style="height:20px; background:#F2F0E6; padding:4px 8px; border-radius:4px;" />
                 <div>
-                  <div style="font-size:15px; font-weight:700;">Peer-Reviewed Research &amp; Story Sanctuary</div>
-                  <div style="font-size:12.5px; color:#a1a1aa;">Chaotic metaheuristic segmentation &amp; clustering published in Springer NCA.</div>
+                  <div style="font-family:var(--font-display); font-size:15px; font-weight:700;">Peer-Reviewed Research</div>
+                  <div style="font-size:12.5px; color:#B7C4B9;">Chaotic metaheuristic segmentation &amp; clustering published in Springer NCA.</div>
                 </div>
               </div>
             </div>
@@ -815,7 +799,7 @@
 
       <!-- TIER 4: EXPERIENCE TIMELINE & CREDENTIALS -->
       <section class="rv-section" id="rv-experience">
-        <p class="rv-kicker">TIMELINE &amp; CREDENTIALS</p>
+        <p class="rv-kicker">04 / TIMELINE &amp; CREDENTIALS</p>
         <h2 class="rv-h2">
           <span>Experience &amp;</span>
           <span class="rv-inline-icon" aria-hidden="true"><img src="assets/logos/springer-official.svg" alt="" /></span>
@@ -827,12 +811,11 @@
           <img
             src="assets/profile-card.webp"
             alt="Daipayan Ghosal"
-            class="morph-portrait-anchor"
-            style="width:56px; height:56px; border-radius:12px; object-fit:cover; border:1px solid var(--proj-border);"
+            style="width:52px; height:52px; border-radius:6px; object-fit:cover; border:1px solid #C6D0C5;"
           />
           <div>
-            <div style="font-size:16px; font-weight:700;">Daipayan Ghosal · Ghatal &rarr; Midnapore &rarr; Kolkata</div>
-            <div style="font-size:13px; color:var(--proj-text-2);">Cyber Security Analyst (IAM / AppSec) at Wipro Limited</div>
+            <div style="font-family:var(--font-display); font-size:16px; font-weight:700;">Daipayan Ghosal · Ghatal &rarr; Midnapore &rarr; Kolkata</div>
+            <div style="font-size:13px; color:#536257;">Cyber Security Analyst (IAM / AppSec) at Wipro Limited</div>
           </div>
         </div>
 
@@ -879,7 +862,7 @@
               <h3 class="rv-exp-title">B.C.A. Honours (81.75%) · Midnapore College (Autonomous)</h3>
               <p class="rv-exp-desc">Vidyasagar University · Foundations in algorithms, OS, and applied computer vision.</p>
             </div>
-            <span class="work-tag">81.75%</span>
+            <span class="work-tag dpy-tabular">81.75%</span>
           </div>
         </div>
 
@@ -891,9 +874,9 @@
         </div>
 
         <div class="rv-cta-row">
-          <a href="assets/Daipayan_Ghosal_Resume.pdf" download="Daipayan_Ghosal_Resume.pdf" class="rv-btn-primary">Download Resume PDF</a>
-          <button type="button" class="rv-btn-secondary" data-goto-stage="shelf">&larr; Back to Photos &amp; Memes Wall</button>
-          <button type="button" class="rv-btn-secondary" data-goto-stage="hero">&uarr; Back to Main Bio</button>
+          <a href="assets/Daipayan_Ghosal_Resume.pdf" download="Daipayan_Ghosal_Resume.pdf" class="rv-btn-primary">Download Resume PDF (498 KB)</a>
+          <button type="button" class="rv-btn-secondary" data-goto-stage="shelf">&larr; Back to Archive Shelf</button>
+          <button type="button" class="rv-btn-secondary" data-goto-stage="hero">&uarr; Back to Bio</button>
         </div>
       </section>
 
@@ -911,12 +894,12 @@
   </section>
 
   <!-- ========================================================================
-       PERSISTENT MORPHING STAGE CAPSULE (ALWAYS ACCESSIBLE)
+       PERSISTENT NIGHT FOREST STAGE DOCK
        ======================================================================== -->
-  <div class="floating-capsule" id="morph-stage-dock" role="navigation" aria-label="Stage morph switcher and quick actions">
+  <div class="floating-capsule" id="morph-stage-dock" role="navigation" aria-label="Stage switcher and quick actions">
     <div class="dock-nav-group">
       <button type="button" class="dock-stage-btn is-active" data-goto-stage="hero">01 <span class="dock-stage-label-long">bio</span></button>
-      <button type="button" class="dock-stage-btn" data-goto-stage="shelf">02 <span class="dock-stage-label-long">shelf</span></button>
+      <button type="button" class="dock-stage-btn" data-goto-stage="shelf">02 <span class="dock-stage-label-long">archive</span></button>
       <button type="button" class="dock-stage-btn" data-goto-stage="work">03 <span class="dock-stage-label-long">work</span></button>
     </div>
     <span class="dock-sep" aria-hidden="true"></span>
@@ -939,13 +922,13 @@
   <!-- TOAST -->
   <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
 
-  <!-- UNIFIED EDITORIAL LIGHTBOX / CASE-STUDY / ZINE MODAL -->
-  <div class="modal-backdrop" id="work-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- UNIFIED EDITORIAL MODAL -->
+  <div class="modal-backdrop" id="work-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
     <div class="modal-sheet">
       <div class="modal-top">
         <div>
           <span class="work-tag" id="modal-tag">case study</span>
-          <h2 id="modal-title" style="margin: 10px 0 4px; font-size: 22px; font-weight: 700;"></h2>
+          <h2 id="modal-title" style="margin: 10px 0 4px; font-size: 22px; font-weight: 800;"></h2>
         </div>
         <button type="button" class="modal-close-btn" id="modal-close" aria-label="Close modal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -961,7 +944,7 @@
 
       <p id="modal-summary" style="margin: 0; font-size: 14.5px; line-height: 1.58; color: var(--ink-body);"></p>
 
-      <!-- Embedded Interactive Creator Life Timeline & Off-Duty Fandom Console -->
+      <!-- Embedded Creator Life Timeline & Fandom Console -->
       <div class="modal-creator-panel" id="modal-creator-panel" hidden>
         <div class="ptl-chapters" role="tablist" aria-label="Life timeline chapters">
           <button type="button" class="ptl-tab is-active" data-tl="0"><span class="ptl-tab-era">2003 – 2019</span><span class="ptl-tab-city">01 · Ghatal</span></button>
@@ -978,7 +961,7 @@
         </div>
 
         <div>
-          <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); margin-bottom:6px;">OFF-DUTY FANDOM CONSOLE</div>
+          <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); margin-bottom:6px; letter-spacing:0.06em;">OFF-DUTY FANDOM CONSOLE</div>
           <div class="fandom-tabs">
             <button type="button" class="fandom-tab-btn is-active" data-fandom="barca"><img src="assets/logos/fcbarca-official.png" alt="" /><span>Barça</span></button>
             <button type="button" class="fandom-tab-btn" data-fandom="f1"><img src="assets/icons/mercedes-f1.svg" alt="" /><span>Mercedes F1</span></button>
@@ -986,8 +969,8 @@
             <button type="button" class="fandom-tab-btn" data-fandom="spd"><img src="assets/icons/powerrangers-emblem.svg" alt="" /><span>S.P.D.</span></button>
             <button type="button" class="fandom-tab-btn" data-fandom="bong"><img src="assets/icons/kolkata-bong.svg" alt="" /><span>Proud Bong</span></button>
           </div>
-          <div style="margin-top:8px; padding:10px 12px; background:var(--bg-card); border-radius:10px; font-size:12.5px;">
-            <strong id="fandom-stat-line" style="display:block; font-family:var(--font-mono); margin-bottom:3px;"></strong>
+          <div style="margin-top:8px; padding:10px 12px; background:var(--dpy-white); border:1px solid var(--border-hairline); border-radius:6px; font-size:12.5px;">
+            <strong id="fandom-stat-line" style="display:block; font-family:var(--font-mono); margin-bottom:3px; font-size:11px;"></strong>
             <span id="fandom-copy-line" style="color:var(--ink-body);"></span>
           </div>
         </div>
@@ -998,18 +981,30 @@
     </div>
   </div>
 
-  <!-- ATS Print Resume Fallback -->
+  <!-- ATS Print Resume Fallback (Synced with 2-Page PDF) -->
   <div class="print-resume-ledger" aria-hidden="true">
-    <h1>Daipayan Ghosal — LLM Security, AppSec &amp; IAM Analyst</h1>
-    <p>Kolkata, India | daipayanghosal@outlook.com | +91 9832670677 | daipayanghosal.github.io</p>
-    <h2>Experience</h2>
-    <p><strong>Wipro Limited — Cyber Security Analyst (IAM / IGA)</strong> (Oct 2025 – Present): Saviynt EIC IGA, Workday-Okta JML lifecycle automation, preventative SoD compliance, ServiceNow ITGC.</p>
-    <p><strong>Wipro Limited — Cyber Security Analyst (AppSec &amp; DevSecOps)</strong> (Jun 2022 – Oct 2025): Application risk reviews, Checkmarx SAST remediation, CI/CD security gating.</p>
-    <h2>Education, Certifications &amp; Publications</h2>
-    <p>M.Tech (WILP, 2023–2027) BITS Pilani | BCA (81.75%) Midnapore College | Saviynt IGA Level 200 Architect &amp; Level 100 | Qualys VMDR | EC-Council CEH v12 | Azure SC-200 (In Progress) | 4 Peer-Reviewed Springer &amp; Conference Papers.</p>
+    <h1>Daipayan Ghosal — LLM &amp; AI Security, AppSec &amp; IAM Analyst</h1>
+    <p>Kolkata, India | +91 9832670677 | daipayanghosal@outlook.com | daipayanghosal.github.io</p>
+    <h2>01 / Summary</h2>
+    <p>Cybersecurity Analyst and published applied-ML researcher with 4+ years of enterprise experience at Wipro spanning AppSec (Secure SDLC, Checkmarx SAST, CI/CD hardening), Vulnerability Management, and IGA/IAM. Anchored by 4 peer-reviewed Springer and international conference publications.</p>
+    <h2>02 / Experience — Wipro Limited (Jun 2022 – Present)</h2>
+    <ul>
+      <li><strong>Cyber Security Analyst — IAM / IGA (Oct 2025 – Present):</strong> Saviynt IGA (L100 &amp; L200), Workday-Okta JML lifecycle automation, dynamic RBAC/ABAC &amp; preventative SoD, ServiceNow ITGC audit trails.</li>
+      <li><strong>Cyber Security Analyst — AppSec &amp; DevSecOps (Jun 2022 – Oct 2025):</strong> Checkmarx SAST, manual source reviews, Secure SDLC gates, CI/CD security hardening, vulnerability metrics &amp; SOP standardization.</li>
+    </ul>
+    <h2>03 / Selected Projects</h2>
+    <ul>
+      <li><strong>VulnInvestigator:</strong> Contextual prioritization across 8,328 CVEs (1,768 KEV), CRITIC weights (CVSS 0.26, KEV 0.37, Asset 0.19, Exposure 0.19), Kendall's τ = 0.6230, nDCG@10 = 0.6448.</li>
+      <li><strong>LLM Security &amp; Adversarial Threat Modeling Lab:</strong> 40 OWASP Top 10 (2025) probes (32 adversarial, 8 benign), dual-filter TF-IDF guardrail (0% simulated ASR, 0.15ms overhead). https://github.com/daipayanghosal/llm-adversarial-threat-lab</li>
+      <li><strong>NirvanAir:</strong> Server-side API secret isolation, strict CORS, CWE-209/CWE-79 protections, 46 automated tests (Vitest 28 + Pytest 18).</li>
+    </ul>
+    <h2>04 / Publications, Certifications &amp; Education</h2>
+    <p>4 Peer-Reviewed Springer / Conference Papers (2021–2023): 10.1007/s00521-023-08486-0 · 10.1007/978-3-031-22485-0_28 · 10.1134/S1054661821040118 · 10.18690/978-961-286-516-0.5.</p>
+    <p>Certifications: Azure SC-200 (In Progress) · Saviynt IGA L200 Architect (2026) · Saviynt IGA L100 (2026) · Qualys VMDR (2024) · EC-Council CEH v12 (2023).</p>
+    <p>Education: M.Tech WILP, BITS Pilani (2023–2027 Ongoing) | BCA, Midnapore College (2019–2022, 81.75%, First Class with Honours).</p>
   </div>
 
-  <script src="js/memes-data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/memes-data.js?v=dpy1"></script>
+  <script src="js/app.js?v=dpy1"></script>
 </body>
 </html>

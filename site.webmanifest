@@ -4,8 +4,8 @@
   "description": "Portfolio of Daipayan Ghosal — Cybersecurity Analyst & IGA Architect at Wipro. Specializing in Saviynt EIC, Okta IAM, AppSec, and LLM threat defense.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#F2F0E6",
+  "theme_color": "#F2F0E6",
   "icons": [
     {
       "src": "assets/profile-card.webp",

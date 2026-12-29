@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PORTFOLIO INTERACTIVITY — MORPH DECK, SHARVARI SHELF & RITAM CASE STUDIES
+   PORTFOLIO INTERACTIVITY — DAIPAYAN v1.0
    ========================================================================== */
 
 (function () {
@@ -23,11 +23,11 @@
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(function () {
       toastEl.classList.remove("is-visible");
-    }, 2600);
+    }, 2400);
   }
 
   /* ------------------------------------------------------------------------
-     2. Intelligent PowerPoint-Style Morph Stage Navigation
+     2. Stage Navigation (Clean, Zero Blur Morphs)
      ------------------------------------------------------------------------ */
   const stageEls = {};
   STAGE_ORDER.forEach(function (name) {
@@ -44,7 +44,9 @@
   function updateStageNavStates(name) {
     stageNavBtns.forEach(function (btn) {
       if (btn.classList.contains("dock-stage-btn") || btn.classList.contains("stage-pill-btn")) {
-        btn.classList.toggle("is-active", btn.getAttribute("data-goto-stage") === name);
+        const isCurrent = btn.getAttribute("data-goto-stage") === name;
+        btn.classList.toggle("is-active", isCurrent);
+        btn.setAttribute("aria-current", isCurrent ? "page" : "false");
       }
     });
   }
@@ -141,6 +143,7 @@
     resizer.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
+      e.stopPropagation();
       const chatPanel = document.getElementById("chat-panel");
       if (!chatPanel) return;
       const current = chatPanel.getBoundingClientRect().width;
@@ -150,20 +153,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Inline Sticker Bounce Press
-     ------------------------------------------------------------------------ */
-  Array.prototype.slice
-    .call(document.querySelectorAll(".inline-logo-sticker"))
-    .forEach(function (sticker) {
-      sticker.addEventListener("click", function () {
-        sticker.classList.remove("is-pressed");
-        void sticker.offsetWidth;
-        sticker.classList.add("is-pressed");
-      });
-    });
-
-  /* ------------------------------------------------------------------------
-     5. WhatsApp Chat Stream, Emoji Reactions, Copy Email & Prompt Morphs
+     4. Interactive Chat Stream, Reactions, Copy Email & Prompt Responses
      ------------------------------------------------------------------------ */
   const chatStream = document.getElementById("chat-stream");
   const copyEmailBtn = document.getElementById("btn-chat-copy-email");
@@ -223,6 +213,7 @@
           badge.type = "button";
           badge.className = "bubble-reaction-badge";
           badge.title = "Remove reaction";
+          badge.setAttribute("aria-label", "Remove reaction " + emoji);
           badge.addEventListener("click", function () {
             if (badge.parentNode) badge.parentNode.removeChild(badge);
           });
@@ -290,9 +281,9 @@
       replies.forEach(function (msg, idx) {
         window.setTimeout(function () {
           appendChatBubble("in", msg);
-        }, idx * 240);
+        }, idx * 200);
       });
-    }, 400);
+    }, 320);
   }
 
   const promptResponses = {
@@ -308,7 +299,7 @@
       "also: my life is encrypted. even i don't know what's going on."
     ],
     kahon: [
-      "@kahonstory is my storytelling sanctuary — 280+ Bengali audio stories, 39 playlists, and 540+ archive hours at kahonstory.com."
+      "@kahonstory is my storytelling archive — 280+ Bengali audio stories, 39 playlists, and 540+ archive hours at kahonstory.com."
     ],
     cert: [
       "Saviynt IGA L200 Architect + L100, Qualys VMDR, EC-Council CEH v12, Azure SC-200 in progress + 4 Springer/conference papers."
@@ -323,18 +314,18 @@
       appendChatBubble("out", chip.textContent.trim());
 
       if (key === "memes") {
-        appendTypingThenReply(["morphing onto the photos & meme poster shelf!"]);
+        appendTypingThenReply(["opening the photos & meme archive."]);
         window.setTimeout(function () {
           transitionToStage("shelf");
-        }, 280);
+        }, 260);
         return;
       }
 
       if (key === "work") {
-        appendTypingThenReply(["morphing into featured projects & systems!"]);
+        appendTypingThenReply(["opening featured projects & systems."]);
         window.setTimeout(function () {
           transitionToStage("work");
-        }, 280);
+        }, 260);
         return;
       }
 
@@ -345,7 +336,7 @@
         return;
       }
 
-      appendTypingThenReply(promptResponses[key] || ["use the dock below to morph between stages!"]);
+      appendTypingThenReply(promptResponses[key] || ["use the dock below to switch between stages."]);
     });
   });
 
@@ -355,13 +346,13 @@
       const text = composerInput.value.trim();
       if (!text) {
         composerInput.focus();
-        showToast("Type a quick message, or click Copy email above");
+        showToast("Type a message, or click Copy email above");
         return;
       }
       appendChatBubble("out", text);
       composerInput.value = "";
       appendTypingThenReply([
-        "opening your email client addressed to " + EMAIL + " with that message!"
+        "opening your email client addressed to " + EMAIL + " with that message."
       ]);
       window.location.href =
         "mailto:" +
@@ -374,72 +365,37 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Grabbable / Momentum Yellow Marquee Ticker
+     5. Pointer-Grabbable Partner Logo Ledger Strip (Zero Infinite Ambient Loop)
      ------------------------------------------------------------------------ */
   const marqueeViewport = document.getElementById("marquee-viewport");
-  const marqueeTrack = document.getElementById("marquee-track");
 
-  if (marqueeViewport && marqueeTrack) {
-    let tx = 0;
-    let tvx = -46;
-    let loopW = marqueeTrack.scrollWidth / 2 || 800;
+  if (marqueeViewport) {
     let grabbing = false;
-    let lastMx = 0;
-    let lastMt = performance.now();
-
-    function measureLoop() {
-      if (marqueeTrack.scrollWidth > 0) loopW = marqueeTrack.scrollWidth / 2;
-    }
-
-    if (window.ResizeObserver) new ResizeObserver(measureLoop).observe(marqueeTrack);
-    window.addEventListener("load", measureLoop);
+    let startX = 0;
+    let startScroll = 0;
 
     marqueeViewport.addEventListener("pointerdown", function (e) {
       grabbing = true;
-      lastMx = e.clientX;
-      lastMt = performance.now();
+      startX = e.clientX;
+      startScroll = marqueeViewport.scrollLeft;
       if (marqueeViewport.setPointerCapture) marqueeViewport.setPointerCapture(e.pointerId);
     });
 
     marqueeViewport.addEventListener("pointermove", function (e) {
       if (!grabbing) return;
-      const now = performance.now();
-      const dt = Math.max(0.008, (now - lastMt) / 1000);
-      const dx = e.clientX - lastMx;
-      tx += dx;
-      tvx = Math.max(-900, Math.min(900, dx / dt));
-      lastMx = e.clientX;
-      lastMt = now;
+      marqueeViewport.scrollLeft = startScroll - (e.clientX - startX);
     });
 
     function endMarqueeGrab() {
       grabbing = false;
     }
+
     marqueeViewport.addEventListener("pointerup", endMarqueeGrab);
     marqueeViewport.addEventListener("pointercancel", endMarqueeGrab);
-
-    let lastFrame = performance.now();
-    function tickTicker(now) {
-      const dt = Math.min(0.05, Math.max(0.004, (now - lastFrame) / 1000));
-      lastFrame = now;
-      if (!REDUCED_MOTION) {
-        if (!grabbing) {
-          tx += tvx * dt;
-          tvx += (-46 - tvx) * Math.min(1, dt * 3.2);
-        }
-        if (loopW > 0) {
-          while (tx <= -loopW) tx += loopW;
-          while (tx > 0) tx -= loopW;
-        }
-        marqueeTrack.style.transform = "translate3d(" + tx.toFixed(1) + "px, 0, 0)";
-      }
-      window.requestAnimationFrame(tickTicker);
-    }
-    window.requestAnimationFrame(tickTicker);
   }
 
   /* ------------------------------------------------------------------------
-     7. Stage 1: Sharvari-Style Photos & Memes Poster Shelf Engine
+     6. Stage 1: Archival Photos & Memes Exhibition Shelf Engine
      ------------------------------------------------------------------------ */
   const PERSONAL_PHOTOS = [
     {
@@ -540,24 +496,24 @@
       id: "poster-paywall",
       kind: "typographic-paywall",
       category: "posters",
-      category_label: "poster · 402 future",
+      category_label: "402 · future",
       headline: "i have a bright future.\nunfortunately, it's behind a paywall.",
       title: "Future Behind a Paywall (Admit One)",
       why: "Tried promo code CHAI_PLZ, still asking for two plates of fuchka to unlock.",
       local_src: "assets/play-guitar.webp",
-      platform: "zine print",
+      platform: "archive print",
       era: "2026"
     },
     {
       id: "poster-encrypted",
       kind: "typographic-encrypted",
       category: "posters",
-      category_label: "poster · 02:14 am",
+      category_label: "02:14 am",
       headline: "my life is encrypted.\neven i don't know what's going on.",
       title: "My Life Is Encrypted (Note to Self)",
       why: "Step 1: make chai. Step 2: survive purely on vibes, plot twists, and midnight music.",
       local_src: "assets/ig-slytherin.webp",
-      platform: "zine print",
+      platform: "archive print",
       era: "nocturnal"
     },
     {
@@ -568,7 +524,7 @@
       title: "Ghatal -> Midnapore -> Kolkata (Life Timeline & Fandom)",
       why: "Tap to inspect the 4-chapter life timeline plus Barça, Mercedes F1, Slytherin, S.P.D. & Proud Bong rituals.",
       local_src: "assets/profile-card.webp",
-      platform: "creator zine",
+      platform: "creator ledger",
       era: "2003–Present"
     }
   ];
@@ -576,41 +532,30 @@
   const VERIFIED_MEMES = Array.isArray(window.PORTFOLIO_MEMES) ? window.PORTFOLIO_MEMES : [];
   const ALL_SHELF_ITEMS = PERSONAL_PHOTOS.concat(GRAPHIC_POSTERS, VERIFIED_MEMES);
 
-  const FRAME_CLASSES = [
-    "frame-taped",
-    "frame-pin",
-    "frame-macwin",
-    "frame-bleed",
-    "frame-wavy"
-  ];
-
-  /* Exact collision-free bay slots matching Sharvari's multi-height staggered shelf aesthetic */
   const BAY_SLOTS_STANDARD = [
-    { left: 26, top: 14, width: 244, z: 7, maxJit: 8 },
-    { left: 320, top: 24, width: 256, z: 9, maxJit: 8 },
-    { left: 626, top: 12, width: 248, z: 6, maxJit: 8 },
-    { left: 86, top: 278, width: 236, z: 3, maxJit: 6 },
-    { left: 422, top: 286, width: 246, z: 2, maxJit: 6 },
-    { left: 742, top: 274, width: 236, z: 4, maxJit: 6 }
+    { left: 26, top: 14, width: 244, z: 7, maxJit: 6 },
+    { left: 320, top: 24, width: 254, z: 9, maxJit: 6 },
+    { left: 624, top: 12, width: 248, z: 6, maxJit: 6 },
+    { left: 86, top: 274, width: 236, z: 3, maxJit: 5 },
+    { left: 422, top: 282, width: 246, z: 2, maxJit: 5 },
+    { left: 742, top: 270, width: 236, z: 4, maxJit: 5 }
   ];
 
-  /* Bay 0 reserves right side x:772..1085 for the tall About & Timeline Creator card */
   const BAY_SLOTS_INTRO = [
-    { left: 18, top: 14, width: 230, z: 7, maxJit: 8 },
-    { left: 278, top: 24, width: 240, z: 8, maxJit: 8 },
-    { left: 544, top: 12, width: 204, z: 6, maxJit: 8 },
-    { left: 270, top: 282, width: 232, z: 3, maxJit: 6 },
-    { left: 522, top: 288, width: 220, z: 2, maxJit: 6 }
+    { left: 18, top: 14, width: 230, z: 7, maxJit: 6 },
+    { left: 276, top: 24, width: 240, z: 8, maxJit: 6 },
+    { left: 542, top: 12, width: 204, z: 6, maxJit: 6 },
+    { left: 268, top: 278, width: 232, z: 3, maxJit: 5 },
+    { left: 520, top: 284, width: 220, z: 2, maxJit: 5 }
   ];
 
-  /* Last Bay keeps right corner clear at x >= 880 for the Striped Desk Lamp dark-mode toggle */
   const BAY_SLOTS_LAMP = [
-    { left: 24, top: 14, width: 242, z: 7, maxJit: 8 },
-    { left: 312, top: 24, width: 254, z: 8, maxJit: 8 },
-    { left: 604, top: 12, width: 240, z: 6, maxJit: 8 },
-    { left: 48, top: 280, width: 236, z: 3, maxJit: 6 },
-    { left: 332, top: 286, width: 244, z: 2, maxJit: 6 },
-    { left: 602, top: 278, width: 224, z: 4, maxJit: 6 }
+    { left: 24, top: 14, width: 242, z: 7, maxJit: 6 },
+    { left: 312, top: 24, width: 252, z: 8, maxJit: 6 },
+    { left: 604, top: 12, width: 240, z: 6, maxJit: 6 },
+    { left: 48, top: 276, width: 236, z: 3, maxJit: 5 },
+    { left: 332, top: 282, width: 244, z: 2, maxJit: 5 },
+    { left: 602, top: 274, width: 224, z: 4, maxJit: 5 }
   ];
 
   const shelfStageEl = document.getElementById("stage-shelf");
@@ -635,15 +580,15 @@
   function updateClock() {
     if (!shelfDatetimeEl) return;
     const now = new Date();
-    const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-    const dateStr = now.getDate() + " " + months[now.getMonth()];
+    const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const dateStr = String(now.getDate()).padStart(2, "0") + " " + months[now.getMonth()];
     const timeStr =
       String(now.getHours()).padStart(2, "0") +
       ":" +
       String(now.getMinutes()).padStart(2, "0") +
       ":" +
       String(now.getSeconds()).padStart(2, "0");
-    shelfDatetimeEl.innerHTML = "<span>" + dateStr + "</span><br /><span>" + timeStr + "</span>";
+    shelfDatetimeEl.innerHTML = "<span>" + dateStr + " · IST</span><br /><span>" + timeStr + "</span>";
   }
   updateClock();
   window.setInterval(updateClock, 1000);
@@ -653,7 +598,7 @@
       if (shelfBaysRow) shelfBaysRow.style.transform = "";
       return;
     }
-    const availH = Math.max(360, window.innerHeight - 245);
+    const availH = Math.max(360, window.innerHeight - 255);
     const scale = Math.min(1, Math.max(0.56, availH / 605));
     shelfBaysRow.style.transform = "scale(" + scale.toFixed(3) + ")";
   }
@@ -663,8 +608,11 @@
     if (!shelfStageEl) return;
     const next = !shelfStageEl.classList.contains("is-lamp-active");
     shelfStageEl.classList.toggle("is-lamp-active", next);
-    if (btnToggleLamp) btnToggleLamp.textContent = next ? "lamp off" : "lamp mode";
-    showToast(next ? "Desk lamp switched to dark studio mode" : "Bright gallery wall restored");
+    if (btnToggleLamp) {
+      btnToggleLamp.textContent = next ? "lamp off" : "lamp mode";
+      btnToggleLamp.setAttribute("aria-pressed", next ? "true" : "false");
+    }
+    showToast(next ? "Night Forest lamp mode active" : "Field Paper wall restored");
   }
 
   if (btnToggleLamp) btnToggleLamp.addEventListener("click", toggleLampMode);
@@ -699,24 +647,40 @@
   }
 
   function createPosterNode(item, slot, idxInShelf, bayIdx) {
+    const catalogId = "ARC-" + String(idxInShelf + 1).padStart(2, "0");
+
     if (item.kind === "typographic-paywall" || item.kind === "typographic-encrypted") {
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "shelf-poster frame-bleed";
+      card.className = "shelf-poster";
       card.style.left = slot.left + "px";
       card.style.top = slot.top + "px";
       card.style.width = slot.width + "px";
       card.style.zIndex = String(slot.z);
-      card.style.setProperty("--poster-rot", (((idxInShelf % 5) - 2) * 0.9).toFixed(1) + "deg");
 
       const inner = document.createElement("div");
       inner.className =
         "poster-surface shelf-typographic-poster " +
         (item.kind === "typographic-paywall" ? "is-paywall" : "is-encrypted");
 
+      const head = document.createElement("div");
+      head.style.display = "flex";
+      head.style.alignItems = "center";
+      head.style.justifyContent = "space-between";
+      head.style.gap = "8px";
+
       const tag = document.createElement("span");
       tag.className = "poster-cap-badge";
       tag.textContent = item.category_label;
+
+      const cid = document.createElement("span");
+      cid.style.fontFamily = "var(--font-mono)";
+      cid.style.fontSize = "9px";
+      cid.style.opacity = "0.75";
+      cid.textContent = catalogId;
+
+      head.appendChild(tag);
+      head.appendChild(cid);
 
       const h3 = document.createElement("p");
       h3.className = "shelf-typographic-headline";
@@ -726,9 +690,9 @@
       tap.style.fontFamily = "var(--font-mono)";
       tap.style.fontSize = "10px";
       tap.style.opacity = "0.78";
-      tap.textContent = "tap to read";
+      tap.textContent = "inspect note ->";
 
-      inner.appendChild(tag);
+      inner.appendChild(head);
       inner.appendChild(h3);
       inner.appendChild(tap);
       card.appendChild(inner);
@@ -738,22 +702,38 @@
       return card;
     }
 
-    const frameCls = FRAME_CLASSES[(idxInShelf + bayIdx) % FRAME_CLASSES.length];
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "shelf-poster " + frameCls;
+    card.className = "shelf-poster";
 
-    const maxJit = slot.maxJit || 6;
+    const maxJit = slot.maxJit || 5;
     const jitterY = ((idxInShelf * 17 + bayIdx * 11) % (maxJit * 2 + 1)) - maxJit;
-    const jitterRot = (((idxInShelf * 7) % 9) - 4) * 0.5;
     card.style.left = slot.left + "px";
     card.style.top = Math.max(4, slot.top + jitterY) + "px";
     card.style.width = slot.width + "px";
     card.style.zIndex = String(slot.z);
-    card.style.setProperty("--poster-rot", jitterRot.toFixed(2) + "deg");
 
     const surface = document.createElement("div");
     surface.className = "poster-surface";
+
+    const metaHead = document.createElement("div");
+    metaHead.className = "poster-meta-head";
+    const idSpan = document.createElement("span");
+    idSpan.textContent = catalogId;
+    const kindSpan = document.createElement("span");
+    let shortMeta = "ARCHIVE";
+    if (item.kind === "photo") {
+      shortMeta = "PHOTO";
+    } else if (item.kind === "creator-trigger") {
+      shortMeta = "DOSSIER";
+    } else if (item.era) {
+      const yearMatch = String(item.era).match(/\b(19|20)\d{2}(?:-\d{2}-\d{2})?\b/);
+      shortMeta = yearMatch ? yearMatch[0] : "MEME";
+    }
+    kindSpan.textContent = shortMeta;
+    metaHead.appendChild(idSpan);
+    metaHead.appendChild(kindSpan);
+    surface.appendChild(metaHead);
 
     const img = document.createElement("img");
     img.src = item.local_src;
@@ -787,19 +767,22 @@
 
   function appendProp(bay, src, cls, styleObj, altText, onClick) {
     const wrap = document.createElement(onClick ? "button" : "div");
-    if (onClick) wrap.type = "button";
+    if (onClick) {
+      wrap.type = "button";
+      wrap.setAttribute("aria-label", altText || "Toggle lamp mode");
+    }
     wrap.className = "shelf-prop " + cls;
     Object.keys(styleObj).forEach(function (k) {
       wrap.style[k] = styleObj[k];
     });
     const img = document.createElement("img");
     img.src = src;
-    img.alt = altText || "";
+    img.alt = onClick ? "" : (altText || "");
     wrap.appendChild(img);
     if (onClick) {
       const hint = document.createElement("span");
       hint.className = "shelf-prop-hint";
-      hint.textContent = "click lamp";
+      hint.textContent = "lamp toggle";
       wrap.appendChild(hint);
       wrap.addEventListener("click", onClick);
     }
@@ -814,11 +797,11 @@
     const img = document.createElement("img");
     img.src = "assets/profile-card.webp";
     img.alt = "Portrait of Daipayan Ghosal";
-    img.className = "shelf-about-photo morph-portrait-anchor";
+    img.className = "shelf-about-photo";
 
     const eyebrow = document.createElement("div");
     eyebrow.className = "shelf-about-eyebrow";
-    eyebrow.textContent = "about the creator · scorpio · entj-a";
+    eyebrow.textContent = "dossier · scorpio · entj-a";
 
     const h3 = document.createElement("h3");
     h3.className = "shelf-about-title";
@@ -827,7 +810,7 @@
     const p = document.createElement("p");
     p.className = "shelf-about-copy";
     p.textContent =
-      "tap this card to open the 4-chapter life timeline, 2000s nostalgia, and off-duty fandom console.";
+      "open the 4-chapter life timeline, 2000s nostalgia, and off-duty fandom console.";
 
     const cta = document.createElement("span");
     cta.className = "shelf-about-cta";
@@ -851,7 +834,9 @@
     currentShelfList = shelfVisibleItems;
 
     shelfFilterPills.forEach(function (p) {
-      p.classList.toggle("is-active", p.getAttribute("data-shelf-cat") === catKey);
+      const isActive = p.getAttribute("data-shelf-cat") === catKey;
+      p.classList.toggle("is-active", isActive);
+      p.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
     if (shelfCountHint) {
       shelfCountHint.textContent = shelfVisibleItems.length + " / " + ALL_SHELF_ITEMS.length + " prints";
@@ -859,12 +844,10 @@
 
     shelfBaysRow.innerHTML = "";
     const list = shelfVisibleItems;
+    if (list.length === 0) return;
 
-    /* Chunk into collision-free bays matching Sharvari's rhythm */
     let cursor = 0;
     let bayIdx = 0;
-
-    if (list.length === 0) return;
 
     while (cursor < list.length) {
       const remaining = list.length - cursor;
@@ -874,8 +857,7 @@
         : remaining <= BAY_SLOTS_STANDARD.length;
 
       let slots = BAY_SLOTS_STANDARD;
-      if (isFirst && isLast) slots = BAY_SLOTS_INTRO;
-      else if (isFirst) slots = BAY_SLOTS_INTRO;
+      if (isFirst) slots = BAY_SLOTS_INTRO;
       else if (isLast) slots = BAY_SLOTS_LAMP;
 
       const bay = document.createElement("div");
@@ -888,12 +870,10 @@
       }
       cursor += take;
 
-      /* Tall About Card behind Bay 0 shelf */
       if (isFirst) {
         bay.appendChild(createAboutShelfCard());
       }
 
-      /* Wooden plank at z = 50 (in front of leaning posters, behind props!) */
       const plankWrap = document.createElement("div");
       plankWrap.className = "shelf-plank-layer";
       const plankImg = document.createElement("img");
@@ -902,7 +882,6 @@
       plankWrap.appendChild(plankImg);
       bay.appendChild(plankWrap);
 
-      /* Foreground ink-outlined props */
       if (isFirst) {
         appendProp(bay, "assets/shelf/shelf-books.svg", "", { left: "16px", top: "366px", width: "126px" });
         appendProp(bay, "assets/shelf/shelf-plant.svg", "", { left: "152px", top: "242px", width: "112px" });
@@ -914,14 +893,13 @@
         appendProp(bay, "assets/shelf/shelf-chai.svg", "", { left: "706px", top: "436px", width: "88px" });
       }
 
-      /* Always place the Striped Desk Lamp toggle cleanly on the last bay */
       if (isLast || cursor >= list.length) {
         appendProp(
           bay,
           "assets/shelf/shelf-lamp.svg",
           "is-lamp",
           { left: isFirst ? "940px" : "888px", top: "252px", width: "164px" },
-          "Toggle dark studio lamp light",
+          "Toggle Night Forest lamp mode",
           toggleLampMode
         );
       }
@@ -944,11 +922,10 @@
     btnShuffleShelf.addEventListener("click", function () {
       randomSeedList = shuffleArray(ALL_SHELF_ITEMS);
       renderShelfWall(activeShelfFilter);
-      showToast("Reshuffled poster exhibition layout");
+      showToast("Archive order reshuffled");
     });
   }
 
-  /* Horizontal Shelf Drag Pan + Pan Buttons */
   if (shelfViewport) {
     let panning = false;
     let panStartX = 0;
@@ -985,12 +962,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Intelligent Boundary Wheel & Keyboard Stage Morphing
+     7. Boundary Wheel Navigation
      ------------------------------------------------------------------------ */
   window.addEventListener(
     "wheel",
     function (e) {
-      const modalOpen = document.getElementById("work-modal").classList.contains("is-open");
+      const modalEl = document.getElementById("work-modal");
+      const modalOpen = modalEl && modalEl.classList.contains("is-open");
       if (modalOpen || isMorphing) return;
 
       const now = performance.now();
@@ -1041,7 +1019,7 @@
   );
 
   /* ------------------------------------------------------------------------
-     9. Unified Lightbox, Creator Life Timeline & Ritam Project Dossiers
+     8. Unified Modal, Creator Timeline & Project Dossiers
      ------------------------------------------------------------------------ */
   const timelineChapters = [
     {
@@ -1111,12 +1089,12 @@
       tag: "Threat intelligence · Live web app",
       title: "VulnInvestigator",
       summary:
-        "Contextual vulnerability prioritization correlating NVD API v2, CISA KEV active exploitation feeds, and MITRE ATT&CK STIX telemetry with evidence-grounded Google Gemini dossiers.",
+        "Contextual vulnerability prioritization across 8,328 CVEs (1,768 CISA KEV matches), correlating NVD API v2, CISA KEV active exploitation feeds, and MITRE ATT&CK STIX telemetry with evidence-grounded Google Gemini dossiers.",
       points: [
-        "Composite risk weights: 35% CVSS, 30% CISA KEV active exploit signal, 20% asset criticality, 15% network exposure.",
-        "Benchmark validation: Kendall's tau = 0.57 and nDCG@10 = 0.58 across triage queues.",
-        "Citation-checked Gemini threat brief generator mapped to MITRE ATT&CK T1190 and CWE taxonomy.",
-        "Stack: React 19, TypeScript, Vite 8, Python / SQLite cache, Google Gemini API."
+        "CRITIC composite risk weights: CVSS 0.26 (0.2571), CISA KEV 0.37 (0.3668), asset criticality 0.19 (0.1855), network exposure 0.19 (0.1906).",
+        "Verified evaluation.json benchmark: Kendall's τ = 0.623, nDCG@10 = 0.6448, Spearman ρ = 0.8023, nDCG@20 = 0.6418.",
+        "Citation-checked Gemini threat brief generator mapped to MITRE ATT&CK STIX techniques and CWE taxonomy.",
+        "Stack: React 19, TypeScript, Vite 8, Python 3.12 / SQLite cache, Google Gemini & Ollama RAG."
       ],
       links: [
         { label: "Open live app", url: "https://daipayanghosal.github.io/VulnInvestigator/" },
@@ -1127,10 +1105,10 @@
       tag: "AI Red & Blue Team · Open source",
       title: "LLM Adversarial Threat Lab",
       summary:
-        "Adversarial threat modeling workbench evaluating DeepSeek-R1 against OWASP LLM Top 10 vectors (LLM01–LLM10), protected by a dual-filter guardrail and reversible PII tokenizer.",
+        "Adversarial threat modeling workbench evaluating DeepSeek-R1 against OWASP Top 10 for LLMs (2025) vectors (LLM01–LLM10), protected by a dual-filter guardrail and reversible PII tokenizer.",
       points: [
-        "Tested across 40 structured probes covering prompt injection, CoT extraction, and data exfiltration.",
-        "Pre-inference & post-inference dual guardrail with TF-IDF logistic gate achieving 0% simulated ASR at 0.15ms overhead.",
+        "Evaluated across 40 structured OWASP Top 10 (2025) probes (32 adversarial, 8 benign controls) covering prompt injection, CoT hijacking, and agentic tool misuse.",
+        "Pre-inference & post-inference dual guardrail with TF-IDF logistic gate achieving 0% simulated ASR, 0% FPR, and 0.15ms mean overhead.",
         "Reversible DLP tokenizer masks emails, API keys, and tokens prior to model execution."
       ],
       links: [
@@ -1147,7 +1125,7 @@
       summary:
         "Leading enterprise Identity Governance & Administration operations across Saviynt EIC, Okta Workforce Identity, Workday HR sources, and ServiceNow ITGC audit trails.",
       points: [
-        "Build RBAC role models, preventative Segregation of Duties (SoD) rules, and periodic access reviews in Saviynt IGA.",
+        "Build RBAC/ABAC role models, preventative Segregation of Duties (SoD) rules, and periodic access reviews in Saviynt IGA.",
         "Engineer automated Joiner-Mover-Leaver workflows linking Workday HR events with Okta IAM.",
         "Connect ServiceNow workflows for auditable ITGC provisioning trails."
       ],
@@ -1172,7 +1150,7 @@
         "Hyperlocal air quality and sustainable living advisor blending CPCB NAQI and Open-Meteo telemetry with Google Gemini 2.5 Flash recommendations.",
       points: [
         "Models diurnal PM2.5 inversion peaks (06:30 local warnings) alongside WHO clean-air threshold guidance.",
-        "Backed by Leaflet spatial views, Recharts curves, and a 46-test Vitest + Pytest suite."
+        "Backed by Leaflet spatial views, Recharts curves, and 46 automated tests (Vitest 28 + Pytest 18, 100% pass rate)."
       ],
       links: [
         { label: "Open live app", url: "https://daipayanghosal.github.io/NirvanAir/" },
@@ -1194,7 +1172,7 @@
       ]
     },
     research: {
-      tag: "Springer & IEEE · 2019 – 2026 Credentials",
+      tag: "Springer & Conference · 2021 – 2026 Credentials",
       title: "Peer-Reviewed Research & Verified Credentials",
       summary:
         "Four peer-reviewed Springer Nature & conference publications in computational intelligence alongside Saviynt L200/L100, Qualys VMDR, CEH v12 & SC-200 credentials.",
@@ -1212,6 +1190,7 @@
     }
   };
 
+  /* Fixed ID bindings matching index.html (#modal-points & #modal-links) */
   const modalBackdrop = document.getElementById("work-modal");
   const modalTag = document.getElementById("modal-tag");
   const modalTitle = document.getElementById("modal-title");
@@ -1219,8 +1198,8 @@
   const modalMediaImg = document.getElementById("modal-media-img");
   const modalSummary = document.getElementById("modal-summary");
   const modalCreatorPanel = document.getElementById("modal-creator-panel");
-  const modalList = document.getElementById("modal-list");
-  const modalActions = document.getElementById("modal-actions");
+  const modalPoints = document.getElementById("modal-points");
+  const modalLinks = document.getElementById("modal-links");
   const modalCloseBtn = document.getElementById("modal-close");
 
   const ptlTabs = Array.prototype.slice.call(document.querySelectorAll(".ptl-tab[data-tl]"));
@@ -1273,8 +1252,8 @@
       modalMediaBox.hidden = true;
       modalMediaImg.src = "";
     }
-    if (modalList) modalList.innerHTML = "";
-    if (modalActions) modalActions.innerHTML = "";
+    if (modalPoints) modalPoints.innerHTML = "";
+    if (modalLinks) modalLinks.innerHTML = "";
   }
 
   function openCreatorZineModal(triggerEl) {
@@ -1283,20 +1262,20 @@
     resetModalPanels();
     selectCreatorChapter(0);
     selectFandom("barca");
-    if (modalTag) modalTag.textContent = "creator zine · timeline & off-duty console";
+    if (modalTag) modalTag.textContent = "creator dossier · timeline & off-duty console";
     if (modalTitle) modalTitle.textContent = "Daipayan · Ghatal -> Midnapore -> Kolkata";
     if (modalSummary) {
       modalSummary.textContent =
         "Flip between the four chapters behind the bio or test the weekend fandom presets below.";
     }
     if (modalCreatorPanel) modalCreatorPanel.hidden = false;
-    if (modalActions) {
+    if (modalLinks) {
       const pdfLink = document.createElement("a");
       pdfLink.href = "assets/Daipayan_Ghosal_Resume.pdf";
       pdfLink.setAttribute("download", "Daipayan_Ghosal_Resume.pdf");
       pdfLink.className = "pill-resume-btn";
       pdfLink.textContent = "Download Resume PDF";
-      modalActions.appendChild(pdfLink);
+      modalLinks.appendChild(pdfLink);
     }
     modalBackdrop.classList.add("is-open");
     modalBackdrop.setAttribute("aria-hidden", "false");
@@ -1325,19 +1304,23 @@
     }
     if (modalSummary) modalSummary.textContent = m.why || "";
 
-    if (modalList) {
+    if (modalPoints) {
       const notes = [];
       if (m.sarcasm_type) notes.push("Sarcasm style: " + m.sarcasm_type);
-      if (m.platform) notes.push("Origin: " + m.platform + (m.creator ? " (@" + m.creator + ")" : "") + (m.era ? " · " + m.era : ""));
+      if (m.platform) {
+        notes.push(
+          "Origin: " + m.platform + (m.creator ? " (@" + m.creator + ")" : "") + (m.era ? " · " + m.era : "")
+        );
+      }
       if (m.shareability) notes.push("Shareability: " + m.shareability + " · Workplace note: " + m.workplace_safety);
       notes.forEach(function (line) {
         const li = document.createElement("li");
         li.textContent = line;
-        modalList.appendChild(li);
+        modalPoints.appendChild(li);
       });
     }
 
-    if (modalActions) {
+    if (modalLinks) {
       if (currentShelfList.length > 1) {
         const prevBtn = document.createElement("button");
         prevBtn.type = "button";
@@ -1355,8 +1338,8 @@
           const nextIdx = (listIdx + 1) % currentShelfList.length;
           openPosterModal(currentShelfList[nextIdx], triggerEl, nextIdx);
         });
-        modalActions.appendChild(prevBtn);
-        modalActions.appendChild(nextBtn);
+        modalLinks.appendChild(prevBtn);
+        modalLinks.appendChild(nextBtn);
       }
       if (m.source_url) {
         const srcBtn = document.createElement("a");
@@ -1365,7 +1348,7 @@
         srcBtn.rel = "noopener";
         srcBtn.className = "pill-resume-btn";
         srcBtn.textContent = "Open source ->";
-        modalActions.appendChild(srcBtn);
+        modalLinks.appendChild(srcBtn);
       }
       if (m.template_url && m.template_url !== m.source_url) {
         const tmplBtn = document.createElement("a");
@@ -1374,7 +1357,7 @@
         tmplBtn.rel = "noopener";
         tmplBtn.className = "mini-link-btn";
         tmplBtn.textContent = "Template ->";
-        modalActions.appendChild(tmplBtn);
+        modalLinks.appendChild(tmplBtn);
       }
     }
 
@@ -1393,15 +1376,15 @@
     if (modalTitle) modalTitle.textContent = item.title;
     if (modalSummary) modalSummary.textContent = item.summary;
 
-    if (modalList) {
+    if (modalPoints) {
       item.points.forEach(function (pt) {
         const li = document.createElement("li");
         li.textContent = pt;
-        modalList.appendChild(li);
+        modalPoints.appendChild(li);
       });
     }
 
-    if (modalActions) {
+    if (modalLinks) {
       item.links.forEach(function (lnk, idx) {
         const a = document.createElement("a");
         a.href = lnk.url;
@@ -1413,7 +1396,7 @@
         }
         a.className = idx === 0 ? "pill-resume-btn" : "mini-link-btn";
         a.textContent = lnk.label;
-        modalActions.appendChild(a);
+        modalLinks.appendChild(a);
       });
     }
 
@@ -1451,14 +1434,23 @@
     });
   }
 
+  /* Fixed keyboard navigation: only skip text fields & contenteditable, NOT clickable DIV cards */
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       closeModal();
       return;
     }
     const modalOpen = modalBackdrop && modalBackdrop.classList.contains("is-open");
-    const activeTag = document.activeElement ? document.activeElement.tagName : "";
-    if (modalOpen || activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "DIV") {
+    const activeEl = document.activeElement;
+    const activeTag = activeEl ? activeEl.tagName : "";
+    const isEditable =
+      activeTag === "INPUT" ||
+      activeTag === "TEXTAREA" ||
+      activeTag === "SELECT" ||
+      (activeEl && activeEl.isContentEditable) ||
+      (activeEl && activeEl.id === "split-resizer");
+
+    if (modalOpen || isEditable) {
       return;
     }
     if (e.key === "ArrowRight") {
@@ -1474,19 +1466,19 @@
     }
   });
 
-  /* Sticky Pill "say hi" */
+  /* Persistent Dock "say hi" */
   const pillSayHi = document.getElementById("pill-say-hi");
   if (pillSayHi) {
     pillSayHi.addEventListener("click", function () {
       if (activeStage !== "hero") transitionToStage("hero");
       window.setTimeout(function () {
         if (composerInput) composerInput.focus();
-      }, 320);
+      }, 280);
       copyEmail(null);
     });
   }
 
-  /* Initial Random Arrangement on Poster Shelf */
+  /* Initial Render */
   randomSeedList = shuffleArray(ALL_SHELF_ITEMS);
   renderShelfWall("all");
   updateStageNavStates("hero");

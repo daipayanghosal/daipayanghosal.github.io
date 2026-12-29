@@ -1,42 +1,28 @@
-# Daipayan Ghosal — Executive Dossier
+# Daipayan Ghosal — Portfolio & Field Ledger
 
-An elegant, editorial, high-impact executive portfolio for **Daipayan Ghosal** (Cybersecurity Analyst & AI Governance Researcher).
+Personal portfolio, interactive archive shelf, and engineering dossier for **Daipayan Ghosal** (Cyber Security Analyst & IGA Architect at Wipro Limited).
 
-Live website: **[https://daipayanghosal.github.io](https://daipayanghosal.github.io)**
+Live site: **[https://daipayanghosal.github.io](https://daipayanghosal.github.io)**
 
----
+## Design System — DAIPAYAN v1.0
 
-## 🌟 Key Highlights
+- **Surface strategy**: `light-editorial` primary on **Field Paper (`#F2F0E6`)** and **Mist (`#DDE4DA`)** surfaces, anchored by **Night Forest (`#071B10`)**, **Pine (`#123522`)**, and **Graphite (`#202522`)** contrast panels.
+- **Signal accent**: **Signal Green** (`#087C32` on light for WCAG AA contrast, `#00A83B` on dark with `#04170B` ink). Semantic accents Oxide (`#D95736` / `#A6381D`) and Cobalt (`#3157D5`) are used sparingly.
+- **Typography**: `Manrope` (600–800 display/headings), `IBM Plex Sans` (400–600 body/UI), `IBM Plex Mono` (400–500 metadata, coordinates, indices, and tabular numerals).
+- **Signature motif**: Archival field-ledger rails (`1px` vertical/horizontal rules) and specimen index markers (`01 Bio`, `02 Archive`, `03 Work`).
 
-### 1. Executive Editorial Design
-- Designed specifically for senior cybersecurity leadership, enterprise CISOs, recruiters, and academic collaborators.
-- Bespoke typography pairing **Instrument Serif** editorial headings with **Space Grotesk** body and **JetBrains Mono** data telemetry.
-- Subtle ambient aurora mesh background glow with zero tracking and zero runtime dependencies.
+## Stages
 
-### 2. Comprehensive Portfolio Sections
-1. **Executive Overview & Hero**: Core metrics (3+ Yrs at Wipro, 4 Springer Publications, 100% ITGC Audit & SoD Compliance, Saviynt Certified Architect L200).
-2. **VulnInvestigator (Flagship Project)**: Evidence-grounded GenAI for vulnerability-to-threat investigation and contextual risk prioritisation with live deployment at `https://daipayanghosal.github.io/VulnInvestigator`.
-3. **Enterprise Identity & Access Governance (IGA)**: Saviynt Cloud IGA Level 200 architecture, Okta, JML lifecycle automation, RBAC/ABAC models, and ITGC compliance.
-4. **AI Security & LLM Governance**: Threat modeling against the OWASP Top 10 for LLMs, prompt injection defense, model inversion mitigation, and RAG security.
-5. **Core Competencies**: IAM & Governance, Application Security & DevSecOps, Threat Research & SecOps, AI & Deep Learning.
-6. **Professional Experience**: Wipro Limited (Cybersecurity Analyst / Saviynt IGA Architect).
-7. **Published Research**: 4 peer-reviewed Springer publications in Neural Computing & Computer Vision with verifiable DOIs.
-8. **Certifications & Credentials**: Saviynt Certified Architect (L200), EC-Council C|EH, Qualys VMDR, Microsoft SC-200, Zero Trust, and Bachelor of Computer Applications (BCA: 81.75%).
-9. **Executive Contact**: Direct email, LinkedIn, Google Scholar, and GitHub channels.
+1. **01 Bio (`#stage-hero`)**: Himalayan field backdrop scrimmed in Night Forest, interactive WhatsApp-style chat with prompt chips, email copy, mailto composer, resizable split handle, and bio ledger card with downloadable 2-page A4 CV PDF.
+2. **02 Archive (`#stage-shelf`)**: 50-item horizontal panning exhibition shelf (7 personal photos, 3 posters, 40 curated memes), 12 category filters, shuffle, live clock, pan controls, and Night Forest lamp mode.
+3. **03 Work (`#stage-work`)**: Sticky Night Forest navigation rail, VulnInvestigator flagship dossier (`8,328 CVEs`, `1,768 KEV`, `Kendall's τ = 0.623`, `nDCG@10 = 0.6448`, CRITIC weights `0.26 / 0.37 / 0.19 / 0.19`), LLM Adversarial Threat Lab (`40` OWASP LLM Top 10 2025 probes), Enterprise IAM/IGA, AppSec/DevSecOps, NirvanAir, ChronoCanvas, `@kahonstory`, 4 Springer/conference publications, and experience/education timeline.
 
-### 3. Navigation & Productivity
-- **Retractable Side Navbar Drawer**: Accessible across desktop and mobile with smooth section jumps and active scrollspy.
-- **Raycast/Linear-Style Command Palette (⌘K or Ctrl+K)**: Instant keyboard-driven navigation across all sections, resume print, and external links.
-- **1-Click Executive Resume**: Pre-formatted, print-optimized stylesheet (`Ctrl+P` / `window.print()`).
-- **Fully Responsive**: Zero horizontal overflow on mobile viewports (< 768px).
+## Local Development
 
----
-
-## 🚀 Local Development
-
-Built with pure vanilla HTML5, CSS3, and ES6 JavaScript. Zero build steps required:
+Pure static HTML5, CSS3, and ES6 JavaScript with zero build step:
 
 ```bash
 python -m http.server 8000
 ```
-Then visit `http://localhost:8000` in your web browser.
+
+Then open `http://localhost:8000`.
