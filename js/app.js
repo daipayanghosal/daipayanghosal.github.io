@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DAIPAYAN GHOSAL — CLEAN ARCHITECTURAL INTERACTIVITY
+   DAIPAYAN GHOSAL — MORPH DECK CONTROLLER & WORKBENCH INTERACTIVITY
    ========================================================================== */
 
 (function () {
@@ -10,7 +10,7 @@
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. Toast Notification Helper
+     1. Toast Helper
      ------------------------------------------------------------------------ */
   const toastEl = document.getElementById("status-toast");
   let toastTimer = null;
@@ -26,7 +26,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Copy Email Buttons & Contact Form
+     2. Copy Email & Contact Form
      ------------------------------------------------------------------------ */
   function copyEmail(triggerEl) {
     function markCopied() {
@@ -103,71 +103,349 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Active Sticky Navbar Link Tracking + Card Reveal on Scroll
+     3. View-Transition Morph Engine (Desktop Wheel + Mobile Touch + Keys)
      ------------------------------------------------------------------------ */
-  const navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-link[href^='#']"));
-  const sectionTargets = navLinks
-    .map(function (lnk) {
-      return document.querySelector(lnk.getAttribute("href"));
-    })
-    .filter(Boolean);
+  const MORPH_VT_MAP = {
+    frame: "morph-stage-frame",
+    cta: "morph-cta"
+  };
 
-  if (window.IntersectionObserver && sectionTargets.length) {
-    const navObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          const id = "#" + entry.target.id;
-          navLinks.forEach(function (lnk) {
-            lnk.classList.toggle("is-active", lnk.getAttribute("href") === id);
-          });
-        });
-      },
-      { rootMargin: "-25% 0px -60% 0px" }
-    );
-    sectionTargets.forEach(function (sec) {
-      navObserver.observe(sec);
-    });
-  }
+  const slides = Array.prototype.slice.call(document.querySelectorAll(".morph-slide"));
+  const navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-link[data-go-slide]"));
+  const morphDots = Array.prototype.slice.call(document.querySelectorAll(".morph-dot[data-go-slide]"));
+  const goButtons = Array.prototype.slice.call(document.querySelectorAll("[data-go-slide]"));
+  const prevBtn = document.getElementById("btn-prev-slide");
+  const nextBtn = document.getElementById("btn-next-slide");
+  const mobileCoordEl = document.getElementById("nav-mobile-coord");
+  const viewportEl = document.getElementById("morph-viewport");
 
-  const revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal-card"));
-  function revealPassedOrVisible() {
-    const cutoff = (window.innerHeight || 900) + 60;
-    revealEls.forEach(function (el) {
-      if (el.classList.contains("is-revealed")) return;
-      if (el.getBoundingClientRect().top <= cutoff) {
-        el.classList.add("is-revealed");
+  let currentSlideIdx = 0;
+  let isMorphing = false;
+  let morphCooldownUntil = 0;
+
+  function assignSlideMorphNames(slide) {
+    if (!slide) return;
+    Object.keys(MORPH_VT_MAP).forEach(function (role) {
+      const el = slide.querySelector('[data-morph="' + role + '"]');
+      if (el && el.offsetWidth > 0 && el.offsetHeight > 0) {
+        el.style.viewTransitionName = MORPH_VT_MAP[role];
       }
     });
   }
 
-  if (REDUCED_MOTION || !window.IntersectionObserver) {
-    revealEls.forEach(function (el) {
-      el.classList.add("is-revealed");
+  function clearSlideMorphNames(slide) {
+    if (!slide) return;
+    slide.querySelectorAll("[data-morph]").forEach(function (el) {
+      el.style.viewTransitionName = "";
     });
-  } else {
-    const revealObserver = new IntersectionObserver(
-      function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px 80px 0px", threshold: 0.01 }
-    );
-    revealEls.forEach(function (el) {
-      revealObserver.observe(el);
-    });
-    window.addEventListener("scroll", revealPassedOrVisible, { passive: true });
-    window.addEventListener("hashchange", revealPassedOrVisible);
-    window.addEventListener("load", revealPassedOrVisible);
-    revealPassedOrVisible();
   }
 
+  function syncChromeForSlide(idx) {
+    const targetSlide = slides[idx];
+    const label = targetSlide ? targetSlide.getAttribute("data-label") || "" : "";
+    const numStr = String(idx + 1).padStart(2, "0");
+    const totalStr = String(slides.length).padStart(2, "0");
+
+    navLinks.forEach(function (el) {
+      el.classList.toggle("is-active", Number(el.getAttribute("data-go-slide")) === idx);
+    });
+    morphDots.forEach(function (el) {
+      el.classList.toggle("is-active", Number(el.getAttribute("data-go-slide")) === idx);
+    });
+    if (mobileCoordEl) {
+      mobileCoordEl.textContent = numStr + " / " + totalStr + " · " + label.toUpperCase();
+    }
+    if (prevBtn) prevBtn.disabled = idx <= 0;
+    if (nextBtn) nextBtn.disabled = idx >= slides.length - 1;
+
+    if (targetSlide && targetSlide.id && window.history && window.history.replaceState) {
+      const desiredHash = "#" + targetSlide.id;
+      if (window.location.hash !== desiredHash) {
+        window.history.replaceState(null, "", desiredHash);
+      }
+    }
+  }
+
+  function goToSlide(targetIdx, options) {
+    const opts = options || {};
+    const clamped = Math.max(0, Math.min(slides.length - 1, targetIdx));
+    if (clamped === currentSlideIdx || isMorphing) return;
+
+    const prevSlide = slides[currentSlideIdx];
+    const nextSlide = slides[clamped];
+    if (!prevSlide || !nextSlide) return;
+
+    const dir = clamped > currentSlideIdx ? 1 : -1;
+    document.documentElement.style.setProperty("--morph-dir", String(dir));
+    morphCooldownUntil = performance.now() + 620;
+
+    function applySwitch(useGlideFallback) {
+      clearSlideMorphNames(prevSlide);
+      prevSlide.classList.remove("is-active", "is-morph-enter");
+      prevSlide.hidden = true;
+
+      nextSlide.hidden = false;
+      nextSlide.classList.add("is-active");
+      const inner = nextSlide.querySelector(".morph-slide-inner");
+      if (inner) inner.scrollTop = 0;
+
+      if (useGlideFallback && !REDUCED_MOTION) {
+        nextSlide.classList.remove("is-morph-enter");
+        void nextSlide.offsetWidth;
+        nextSlide.classList.add("is-morph-enter");
+      }
+
+      assignSlideMorphNames(nextSlide);
+      currentSlideIdx = clamped;
+      syncChromeForSlide(clamped);
+    }
+
+    if (opts.instant || REDUCED_MOTION || typeof document.startViewTransition !== "function") {
+      applySwitch(!opts.instant);
+      return;
+    }
+
+    // Ensure outgoing elements carry valid view-transition-names before snapshot
+    assignSlideMorphNames(prevSlide);
+    isMorphing = true;
+
+    const safetyUnlock = window.setTimeout(function () {
+      isMorphing = false;
+    }, 700);
+
+    try {
+      const vt = document.startViewTransition(function () {
+        applySwitch(false);
+      });
+      vt.finished
+        .catch(function () {
+          /* ignore aborted transitions */
+        })
+        .finally(function () {
+          window.clearTimeout(safetyUnlock);
+          isMorphing = false;
+        });
+    } catch (_err) {
+      window.clearTimeout(safetyUnlock);
+      isMorphing = false;
+      applySwitch(true);
+    }
+  }
+
+  // Expose helper safely for automated/deep checks without polluting UX
+  window.__morphTo = function (idx) {
+    goToSlide(idx);
+  };
+
+  goButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      goToSlide(Number(btn.getAttribute("data-go-slide")));
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function () {
+      goToSlide(currentSlideIdx - 1);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function () {
+      goToSlide(currentSlideIdx + 1);
+    });
+  }
+
+  function slideCanScrollInternally(deltaY) {
+    const activeSlide = slides[currentSlideIdx];
+    const inner = activeSlide ? activeSlide.querySelector(".morph-slide-inner") : null;
+    if (!inner) return false;
+    if (inner.scrollHeight <= inner.clientHeight + 4) return false;
+    if (deltaY > 0) {
+      return inner.scrollTop + inner.clientHeight < inner.scrollHeight - 4;
+    }
+    return inner.scrollTop > 4;
+  }
+
+  // Desktop Wheel / Trackpad Morph (replaces continuous page scrolling)
+  let wheelAccum = 0;
+  let wheelResetTimer = null;
+
+  window.addEventListener(
+    "wheel",
+    function (e) {
+      if (modalBackdrop && modalBackdrop.classList.contains("is-open")) return;
+      if (e.ctrlKey || e.metaKey) return;
+      if (e.target && e.target.closest && e.target.closest("#marquee-viewport") && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        return;
+      }
+
+      const primaryDelta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (slideCanScrollInternally(primaryDelta)) return;
+
+      e.preventDefault();
+      if (performance.now() < morphCooldownUntil || isMorphing) return;
+
+      wheelAccum += primaryDelta;
+      window.clearTimeout(wheelResetTimer);
+      wheelResetTimer = window.setTimeout(function () {
+        wheelAccum = 0;
+      }, 160);
+
+      if (Math.abs(wheelAccum) >= 34) {
+        const dir = wheelAccum > 0 ? 1 : -1;
+        wheelAccum = 0;
+        goToSlide(currentSlideIdx + dir);
+      }
+    },
+    { passive: false }
+  );
+
+  // Mobile & Tablet Touch Swipe Morph (both vertical swipe and horizontal swipe)
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchInMarquee = false;
+
+  if (viewportEl) {
+    viewportEl.addEventListener(
+      "touchstart",
+      function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchInMarquee = Boolean(e.target && e.target.closest && e.target.closest("#marquee-viewport"));
+      },
+      { passive: true }
+    );
+
+    viewportEl.addEventListener(
+      "touchend",
+      function (e) {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        if (modalBackdrop && modalBackdrop.classList.contains("is-open")) return;
+        if (performance.now() < morphCooldownUntil || isMorphing) return;
+
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        if (!touchInMarquee && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          goToSlide(currentSlideIdx + (dx < 0 ? 1 : -1));
+          return;
+        }
+
+        if (Math.abs(dy) > 42 && Math.abs(dy) >= Math.abs(dx)) {
+          const dir = dy < 0 ? 1 : -1;
+          if (!slideCanScrollInternally(dir)) {
+            goToSlide(currentSlideIdx + dir);
+          }
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // Keyboard Navigation
+  document.addEventListener("keydown", function (e) {
+    if (modalBackdrop && modalBackdrop.classList.contains("is-open")) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+    if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      goToSlide(currentSlideIdx + 1);
+    } else if (e.key === "ArrowUp" || e.key === "PageUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      goToSlide(currentSlideIdx - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      goToSlide(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      goToSlide(slides.length - 1);
+    }
+  });
+
+  function resolveHashToIndex() {
+    const h = window.location.hash;
+    if (!h) return 0;
+    const idx = slides.findIndex(function (s) {
+      return "#" + s.id === h;
+    });
+    return idx >= 0 ? idx : 0;
+  }
+
+  window.addEventListener("hashchange", function () {
+    const idx = resolveHashToIndex();
+    if (idx !== currentSlideIdx) goToSlide(idx);
+  });
+
+  // Initial slide hydration + prevent any document body scroll drift
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  const startIdx = resolveHashToIndex();
+  slides.forEach(function (s, i) {
+    const active = i === startIdx;
+    s.hidden = !active;
+    s.classList.toggle("is-active", active);
+  });
+  currentSlideIdx = startIdx;
+  syncChromeForSlide(startIdx);
+  window.requestAnimationFrame(function () {
+    assignSlideMorphNames(slides[currentSlideIdx]);
+  });
+
   /* ------------------------------------------------------------------------
-     4. Grabbable / Momentum Canary Yellow Logo Marquee Ticker
+     4. Selected Systems Master-Detail Morph Workbench (Slide 03)
+     ------------------------------------------------------------------------ */
+  const sysTabs = Array.prototype.slice.call(document.querySelectorAll(".sys-tab[data-sys-idx]"));
+  const sysPanels = Array.prototype.slice.call(document.querySelectorAll(".sys-detail-panel[data-sys-panel]"));
+  const inspectActiveBtn = document.getElementById("btn-inspect-active-sys");
+  let activeSysIdx = 0;
+
+  function switchSystemPanel(idx) {
+    if (idx === activeSysIdx || !sysPanels[idx]) return;
+
+    function updatePanel() {
+      sysTabs.forEach(function (tab, i) {
+        const sel = i === idx;
+        tab.classList.toggle("is-selected", sel);
+        tab.setAttribute("aria-selected", sel ? "true" : "false");
+      });
+      sysPanels.forEach(function (panel, i) {
+        const show = i === idx;
+        const surface = panel.querySelector(".plate-preview-surface");
+        if (surface) {
+          surface.style.viewTransitionName = show ? "morph-sys-surface" : "";
+        }
+        panel.hidden = !show;
+        panel.classList.toggle("is-active", show);
+      });
+      if (inspectActiveBtn && sysTabs[idx]) {
+        inspectActiveBtn.setAttribute("data-modal", sysTabs[idx].getAttribute("data-modal-key") || "threat-lab");
+      }
+      activeSysIdx = idx;
+    }
+
+    if (REDUCED_MOTION || typeof document.startViewTransition !== "function") {
+      updatePanel();
+      return;
+    }
+
+    const currSurface = sysPanels[activeSysIdx] && sysPanels[activeSysIdx].querySelector(".plate-preview-surface");
+    if (currSurface) currSurface.style.viewTransitionName = "morph-sys-surface";
+    try {
+      document.startViewTransition(updatePanel);
+    } catch (_err) {
+      updatePanel();
+    }
+  }
+
+  sysTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      switchSystemPanel(Number(tab.getAttribute("data-sys-idx")));
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     5. Grabbable / Momentum Official Stack Marquee Ticker (Slide 01)
      ------------------------------------------------------------------------ */
   const marqueeViewport = document.getElementById("marquee-viewport");
   const marqueeTrack = document.getElementById("marquee-track");
@@ -215,7 +493,7 @@
     function tickTicker(now) {
       const dt = Math.min(0.05, Math.max(0.004, (now - lastFrame) / 1000));
       lastFrame = now;
-      if (!REDUCED_MOTION) {
+      if (!REDUCED_MOTION && currentSlideIdx === 0) {
         if (!grabbing) {
           tx += tvx * dt;
           tvx += (-46 - tvx) * Math.min(1, dt * 3.2);
@@ -232,7 +510,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Case Study, Career & Publication DOI Dossier Modal
+     6. Case Study, Career & Publication DOI Dossier Modal
      ------------------------------------------------------------------------ */
   const workModalData = {
     vulninvestigator: {
@@ -395,7 +673,7 @@
           a.target = "_blank";
           a.rel = "noopener";
         }
-        a.className = idx === 0 ? "btn-dark" : "btn-secondary";
+        a.className = idx === 0 ? "btn-signal" : "btn-outline";
         a.textContent = lnk.label;
         modalActions.appendChild(a);
       });
@@ -413,15 +691,15 @@
     if (lastTriggerEl && lastTriggerEl.focus) lastTriggerEl.focus();
   }
 
-  Array.prototype.slice.call(document.querySelectorAll("[data-modal]")).forEach(function (card) {
-    card.addEventListener("click", function (e) {
+  Array.prototype.slice.call(document.querySelectorAll("[data-modal]")).forEach(function (trigger) {
+    trigger.addEventListener("click", function (e) {
       if (e.target.closest("a")) return;
-      openModal(card.getAttribute("data-modal"), card);
+      openModal(trigger.getAttribute("data-modal"), trigger);
     });
-    card.addEventListener("keydown", function (e) {
+    trigger.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openModal(card.getAttribute("data-modal"), card);
+        openModal(trigger.getAttribute("data-modal"), trigger);
       }
     });
   });

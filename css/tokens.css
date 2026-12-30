@@ -1,0 +1,104 @@
+/* ==========================================================================
+   DAIPAYAN DESIGN SYSTEM TOKENS (v1.0)
+   Source: Desktop/Projects/Design Asset/daipayan-design-system/tokens/tokens.css
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand palette */
+  --dpy-signal: #00A83B;
+  --dpy-night-forest: #071B10;
+  --dpy-pine: #123522;
+  --dpy-pine-raised: #193F2B;
+  --dpy-graphite: #202522;
+  --dpy-field-paper: #F2F0E6;
+  --dpy-mist: #DDE4DA;
+  --dpy-oxide: #D95736;
+  --dpy-cobalt: #3157D5;
+
+  /* Light editorial canvas tokens (default portfolio surface) */
+  --dpy-bg: var(--dpy-field-paper);
+  --dpy-surface: #E8EADF;
+  --dpy-surface-raised: #FFFFFF;
+  --dpy-text: #17221A;
+  --dpy-text-muted: #536257;
+  --dpy-border: #C6D0C5;
+  --dpy-primary: #087C32;
+  --dpy-primary-ink: #FFFFFF;
+  --dpy-danger: var(--dpy-oxide);
+  --dpy-info: var(--dpy-cobalt);
+  --dpy-focus: #075E29;
+
+  /* Dark technical plate tokens (paired within editorial canvas) */
+  --dpy-plate-bg: var(--dpy-night-forest);
+  --dpy-plate-surface: var(--dpy-pine);
+  --dpy-plate-raised: var(--dpy-pine-raised);
+  --dpy-plate-text: var(--dpy-field-paper);
+  --dpy-plate-muted: #B7C4B9;
+  --dpy-plate-border: #355442;
+  --dpy-plate-signal-ink: #04170B;
+
+  /* Typography */
+  --dpy-font-display: "Manrope", "Arial", sans-serif;
+  --dpy-font-body: "IBM Plex Sans", "Arial", sans-serif;
+  --dpy-font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  /* Type scale */
+  --dpy-text-xs: 0.75rem;
+  --dpy-text-sm: 0.875rem;
+  --dpy-text-md: 1rem;
+  --dpy-text-lg: 1.25rem;
+  --dpy-text-xl: clamp(1.35rem, 2vw, 1.85rem);
+  --dpy-text-2xl: clamp(1.75rem, 3.6vw, 2.75rem);
+  --dpy-text-display: clamp(1.75rem, 3.8vw, 3.1rem);
+
+  /* Spacing: 4px base */
+  --dpy-space-1: 0.25rem;
+  --dpy-space-2: 0.5rem;
+  --dpy-space-3: 0.75rem;
+  --dpy-space-4: 1rem;
+  --dpy-space-5: 1.25rem;
+  --dpy-space-6: 1.5rem;
+  --dpy-space-8: 2rem;
+  --dpy-space-10: 2.5rem;
+  --dpy-space-12: 3rem;
+
+  /* Geometry (restraint per DESIGN.md) */
+  --dpy-radius-sm: 2px;
+  --dpy-radius-md: 6px;
+  --dpy-radius-lg: 10px;
+  --dpy-radius-pill: 999px;
+  --dpy-border-width: 1px;
+  --dpy-content-max: 58rem; /* 928px architectural column */
+
+  /* Elevation: intentionally restrained */
+  --dpy-shadow-1: 0 2px 8px rgb(7 27 16 / 0.08);
+  --dpy-shadow-2: 0 12px 32px rgb(7 27 16 / 0.16);
+
+  /* Motion */
+  --dpy-duration-fast: 120ms;
+  --dpy-duration-normal: 220ms;
+  --dpy-duration-morph: 520ms;
+  --dpy-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dpy-ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--dpy-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--dpy-signal);
+  color: #04170B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

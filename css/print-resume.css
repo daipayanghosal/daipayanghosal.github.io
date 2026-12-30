@@ -16,7 +16,10 @@
     transition: none !important;
   }
 
+  html,
   body {
+    height: auto !important;
+    overflow: visible !important;
     background: #FAF9F4 !important;
     color: #17221A !important;
     font-size: 9.5pt !important;
